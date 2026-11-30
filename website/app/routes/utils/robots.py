@@ -18,6 +18,7 @@ SITEMAP_PAGES = (
     'main.guestbook',
     'contact.contact',
     'extras.pdf_generator',
+    'extras.qr_generator',
     'main.widgets',
 )
 

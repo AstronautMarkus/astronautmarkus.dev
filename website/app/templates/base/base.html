@@ -112,6 +112,10 @@
                             src="{{ icon('page_white_acrobat.png') }}" alt=""
                             class="nav-icon">{% if current_lang == 'en' %}PDF Generator{% else %}Generador de PDF{%
                         endif %}</a>
+                    <a href="{{ url_for('extras.qr_generator') }}"><img
+                            src="{{ icon('qr.png') }}" alt=""
+                            class="nav-icon">{% if current_lang == 'en' %}QR Generator{% else %}Generador de QR{%
+                        endif %}</a>
                     <a href="{{ url_for('main.widgets') }}"><img
                             src="{{ icon('share.png') }}" alt=""
                             class="nav-icon">Widgets</a>

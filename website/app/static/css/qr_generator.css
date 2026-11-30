@@ -1,0 +1,222 @@
+/* ── QR Generator page ──────────────────────────────────────────────────
+   Cards, buttons and the tech list come from pdf_generator.css (loaded
+   alongside); this file only adds the form/preview layout.
+*/
+
+.qr-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 15px;
+    align-items: start;
+}
+
+.qr-preview-col {
+    position: sticky;
+    top: 10px;
+}
+
+/* ── Type picker ───────────────────────────────────────────────────────── */
+
+.qr-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.qr-types label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--mac-black);
+    background: var(--mac-grey-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+    padding: 3px 9px;
+    cursor: pointer;
+}
+
+.qr-types label:has(input:checked) {
+    background: var(--select-bg);
+    color: var(--select-text);
+}
+
+/* ── Fields ──────────────────────────────────────────────────────────── */
+
+.qr-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+/* display:grid above would otherwise override the hidden attribute */
+.qr-fields[hidden] {
+    display: none;
+}
+
+.qr-fields label,
+.qr-size {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--mac-black);
+}
+
+.qr-fields label.qr-check {
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.qr-fields .qr-wide {
+    grid-column: 1 / -1;
+}
+
+.qr-fields input:not([type="checkbox"]):not([type="radio"]),
+.qr-fields select,
+.qr-fields textarea,
+.qr-size select {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 11px;
+}
+
+.qr-fields textarea {
+    resize: vertical;
+}
+
+.qr-fields input[type="color"] {
+    height: 26px;
+    padding: 1px 2px;
+    cursor: pointer;
+}
+
+.qr-fields input[type="file"] {
+    font-size: 9.5px;
+}
+
+/* ── Preview ─────────────────────────────────────────────────────────── */
+
+.qr-preview {
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    /* checkerboard so a transparent background is visible */
+    background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 12px 12px;
+}
+
+.qr-preview svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.qr-status:empty {
+    display: none;
+}
+
+.qr-status,
+.qr-warning {
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--mac-black);
+    margin: 8px 0 0;
+}
+
+.qr-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.qr-warning[hidden] {
+    display: none;
+}
+
+.qr-size {
+    margin-top: 10px;
+}
+
+.qr-downloads {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.qr-downloads .pdfgen-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 10px;
+}
+
+.qr-downloads .pdfgen-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.qr-payload-label {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--mac-black);
+    margin-top: 12px;
+}
+
+.qr-payload {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: var(--mac-black);
+    background: var(--mac-grey-1);
+    border: 1px solid var(--line);
+    padding: 6px;
+    margin: 4px 0 0;
+    max-height: 140px;
+    overflow: auto;
+}
+
+.qr-payload:empty {
+    display: none;
+}
+
+/* ── Why section ─────────────────────────────────────────────────────── */
+
+.qr-prose p {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--mac-black);
+    margin: 0 0 8px;
+}
+
+.qr-prose p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .qr-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-preview-col {
+        position: static;
+        order: -1;
+    }
+
+    .qr-preview {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .qr-fields {
+        grid-template-columns: 1fr;
+    }
+}
