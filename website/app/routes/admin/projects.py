@@ -6,6 +6,7 @@ from app import db
 from app.i18n import t
 from app.models.models import PORTFOLIO_ROLES, PORTFOLIO_STATUSES, ExtraPortfolioImage, PortfolioProject
 from app.routes.admin import admin_bp
+from app.routes.admin.blog import _upload_ok, _wants_json
 from app.storage import storage
 from app.tech_stack import known_tech_names
 from app.utils import slugify, unique_slug
@@ -124,13 +125,32 @@ def projects_bulk_delete():
 @admin_bp.route('/projects/create', methods=['GET', 'POST'])
 @login_required
 def projects_create():
+    def failed(errors):
+        # The wizard (XHR) keeps its state and gallery queue; it only uploads photos after a clean create.
+        if _wants_json():
+            return jsonify({'error': ' '.join(errors)}), 400
+        for msg in errors:
+            flash(msg, 'error')
+        return _form_context(project=None, extra_images=[])
+
     if request.method == 'POST':
         title = request.form.get('title', '').strip()
         if not title:
-            flash(t('flash.title_required'), 'error')
-            return _form_context(project=None, extra_images=[])
+            return failed([t('flash.title_required')])
 
         has_es = request.form.get('has_es') == '1'
+
+        # Reject bad files before anything is created, so a project never exists half-uploaded.
+        errors = []
+        if not _upload_ok(request.files.get('cover_image'), ALLOWED_EXTENSIONS, MAX_IMAGE_BYTES):
+            errors.append(t('flash.cover_rejected'))
+        if not _upload_ok(request.files.get('markdown_file'), ALLOWED_MD, MAX_MD_BYTES):
+            errors.append(t('flash.en_md_rejected'))
+        if has_es and not _upload_ok(request.files.get('markdown_file_es'), ALLOWED_MD, MAX_MD_BYTES):
+            errors.append(t('flash.es_md_rejected'))
+        if errors:
+            return failed(errors)
+
         title_es = request.form.get('title_es', '').strip() or None
         description_es = request.form.get('description_es', '').strip() or None
         slug_input = request.form.get('slug', '').strip()
@@ -179,7 +199,10 @@ def projects_create():
 
         db.session.commit()
         flash(t('flash.project_created', title=project.title), 'success')
-        return redirect(url_for('admin.projects_edit', project_id=project.id))
+        edit_url = url_for('admin.projects_edit', project_id=project.id)
+        if _wants_json():
+            return jsonify({'redirect': edit_url, 'images_url': url_for('admin.projects_add_image', project_id=project.id)})
+        return redirect(edit_url)
 
     return _form_context(project=None, extra_images=[])
 

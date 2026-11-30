@@ -376,7 +376,6 @@ ADMIN_STRINGS = {
     'projects.create_first': {'en': 'Create your first project →', 'es': 'Crea tu primer proyecto →'},
     'projects.edit_title': {'en': 'Edit Project', 'es': 'Editar proyecto'},
     'projects.new_title': {'en': 'New Project', 'es': 'Nuevo proyecto'},
-    'projects.details': {'en': 'Project Details', 'es': 'Detalles del proyecto'},
     'projects.excerpt_hint': {'en': 'Short excerpt shown in listings and meta tags.', 'es': 'Extracto breve mostrado en listados y meta tags.'},
     'projects.md_hint': {'en': '.md or .markdown — max 2 MB. Full, detailed write-up shown on the project page.', 'es': '.md o .markdown — máx. 2 MB. Redacción completa y detallada mostrada en la página del proyecto.'},
     'projects.enable_es': {'en': 'Enable Spanish content for this project', 'es': 'Habilitar contenido en español para este proyecto'},
@@ -401,9 +400,14 @@ ADMIN_STRINGS = {
     'projects.upload_replace_cover': {'en': 'Upload a new file to replace the current cover.', 'es': 'Sube un archivo nuevo para reemplazar la portada actual.'},
     'projects.new_cover_not_saved': {'en': 'New cover — not saved yet', 'es': 'Nueva portada — aún no guardada'},
     'projects.create_btn': {'en': 'Create Project', 'es': 'Crear proyecto'},
-    'projects.extra_images': {'en': 'Extra Images', 'es': 'Imágenes adicionales'},
     'projects.extra_images_hint': {'en': 'Also shown in the screenshots gallery. Copy a URL to embed it in your Markdown, or use the @filename.ext shorthand.', 'es': 'También se muestran en la galería de capturas. Copia una URL para incrustarla en tu Markdown, o usa el atajo @nombrearchivo.ext.'},
     'projects.no_extra_images': {'en': 'No extra images yet.', 'es': 'Aún no hay imágenes adicionales.'},
+    'projects.gallery_queue_hint': {'en': 'Photos upload right after the project is created successfully. They also appear in the screenshots gallery; reference them in your Markdown as ![alt](@file-name.jpg).', 'es': 'Las fotos se suben justo después de crear el proyecto sin errores. También aparecen en la galería de capturas; referéncialas en tu Markdown como ![alt](@nombre-archivo.jpg).'},
+    'projects.wizard_creating': {'en': 'Creating project…', 'es': 'Creando proyecto…'},
+    'projects.wizard_uploading': {'en': 'Project created. Uploading photo {i} of {n}…', 'es': 'Proyecto creado. Subiendo foto {i} de {n}…'},
+    'projects.wizard_not_created': {'en': 'The project was not created, so no photos were uploaded.', 'es': 'El proyecto no se creó, así que no se subió ninguna foto.'},
+    'projects.wizard_partial': {'en': 'Project created, but these photos failed: {files}.', 'es': 'Proyecto creado, pero fallaron estas fotos: {files}.'},
+    'projects.wizard_open_project': {'en': 'Open the project to retry →', 'es': 'Abrir el proyecto para reintentar →'},
 
     # ── Proyectadas ──
     'proyectadas.title': {'en': 'Proyectadas (personal reflections)', 'es': 'Proyectadas (reflexiones personales)'},

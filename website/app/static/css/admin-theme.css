@@ -883,7 +883,7 @@ textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
 .modal-header, .modal-footer { border-color: var(--c-border); }
 .modal-title { font-size: 1rem; font-weight: 600; }
 
-/* ── Post wizard (admin/blog/post_form.html + js/post_wizard.js) ── */
+/* ── Wizard (admin/blog/post_form.html, admin/projects/form.html + js/wizard.js) ── */
 .wizard-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; list-style: none; border-bottom: 1px solid var(--c-border); }
 .wizard-step {
     display: flex; align-items: center; gap: 8px;

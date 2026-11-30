@@ -1,13 +1,15 @@
-/* post_wizard.js — step wizard for admin/blog/post_form.html.
+/* wizard.js — step wizard for admin/blog/post_form.html and admin/projects/form.html.
    Steps are just panels of one form, so any step can be opened and saved at any time.
+   A step counts as done when any element matching its data-done selector is filled in
+   (or, for non-fields, simply exists).
    Create mode: gallery photos are queued in the browser and uploaded only after the
-   post itself was created without errors. Edit mode: admin.js uploads them immediately. */
+   item itself was created without errors. Edit mode: admin.js uploads them immediately. */
 (function () {
     'use strict';
 
-    var wizard = document.getElementById('post-wizard');
-    var form = document.getElementById('post-form');
-    if (!wizard || !form) return;
+    var wizard = document.querySelector('.wizard');
+    var form = wizard && wizard.querySelector('form');
+    if (!form) return;
 
     var msg = wizard.dataset;
     var steps = Array.prototype.slice.call(wizard.querySelectorAll('.wizard-step'));
@@ -21,10 +23,12 @@
 
     /* ── Step navigation ─────────────────────────────────────────────────── */
     function stepDone(i) {
-        if (i === 0) return !!document.getElementById('title').value.trim();
-        if (i === 1) return document.getElementById('cover_image').files.length > 0 || !!document.getElementById('cover-current-wrap');
-        if (i === 2) return !!(document.getElementById('category_id').value || document.getElementById('tags').value.trim());
-        return queue.length > 0 || !!panels[3].querySelector('.img-item:not(.img-item-pending)');
+        var sel = panels[i].dataset.done;
+        return !!sel && Array.prototype.some.call(panels[i].querySelectorAll(sel), function (el) {
+            if (el.type === 'file') return el.files.length > 0;
+            if (el.matches('input, select, textarea')) return !!el.value.trim();
+            return true;
+        });
     }
 
     function refresh() {
@@ -150,7 +154,7 @@
         }, Promise.resolve()).then(function () { return failed; });
     }
 
-    // Step 1: create the post (without photos). Step 2: only if that passed, upload the gallery.
+    // Step 1: create the item (without photos). Step 2: only if that passed, upload the gallery.
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         submitBtn.disabled = true;
@@ -163,7 +167,7 @@
                 });
             })
             .then(function (data) {
-                // From here the post exists: never re-enable submit, or a retry would create a duplicate.
+                // From here the item exists: never re-enable submit, or a retry would create a duplicate.
                 return uploadQueue(data.images_url).then(function (failed) {
                     if (!failed.length) { window.location.href = data.redirect; return; }
                     setStatus(msg.msgPartial.replace('{files}', failed.join(', ')) + ' ', 'error');

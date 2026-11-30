@@ -26,7 +26,7 @@
 
 {% set action_url = url_for('admin.blog_post_edit', post_id=post.id) if is_edit else url_for('admin.blog_post_create') %}
 
-<!-- ── Wizard: 4 steps, all inside one form; post_wizard.js only switches visibility ── -->
+<!-- ── Wizard: 4 steps, all inside one form; wizard.js only switches visibility ── -->
 <div class="card wizard" id="post-wizard"
      data-msg-creating="{{ t('blog.wizard_creating') }}"
      data-msg-uploading="{{ t('blog.wizard_uploading') }}"
@@ -50,7 +50,7 @@
         data-mode="{{ 'edit' if is_edit else 'create' }}">
 
     <!-- ── 1. Content (per language) ───────────────────────── -->
-    <section class="wizard-panel active" data-step="0">
+    <section class="wizard-panel active" data-step="0" data-done="#title">
       <div class="lang-tabs">
         <button type="button" class="lang-tab active" data-target="panel-en">
           English <span class="lang-req">*</span>
@@ -173,7 +173,7 @@
     </section>
 
     <!-- ── 2. Cover ─────────────────────────────────────────── -->
-    <section class="wizard-panel" data-step="1">
+    <section class="wizard-panel" data-step="1" data-done="#cover_image, #cover-current-wrap">
       <div class="form-group">
         <label for="cover_image">{{ t('blog.header_cover_image') }}</label>
         {% if is_edit and post.cover_image_path %}
@@ -192,7 +192,7 @@
     </section>
 
     <!-- ── 3. Details ───────────────────────────────────────── -->
-    <section class="wizard-panel" data-step="2">
+    <section class="wizard-panel" data-step="2" data-done="#category_id, #tags">
       <div class="form-row">
         <div class="form-group">
           <label for="category_id">{{ t('blog.category') }}</label>
@@ -250,7 +250,7 @@
     </section>
 
     <!-- ── 4. Gallery ───────────────────────────────────────── -->
-    <section class="wizard-panel" data-step="3">
+    <section class="wizard-panel" data-step="3" data-done=".img-item:not(.img-item-pending)">
       <div id="ajax-flash-container"></div>
       {% if is_edit %}
       <span class="form-hint">{{ t('blog.gallery_edit_hint') }}</span>
@@ -303,7 +303,7 @@
 {% if ai_enabled %}
 <script src="{{ url_for('static', filename='js/blog_ai.js') }}"></script>
 {% endif %}
-<script src="{{ url_for('static', filename='js/post_wizard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/wizard.js') }}"></script>
 {% if is_edit %}
 <script>
 (function () {
