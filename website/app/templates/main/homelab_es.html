@@ -5,8 +5,8 @@
 {% endblock %}
 
 {% block title %}Homelab{% endblock %}
-{% block description %}Un recorrido por el homelab real de AstronautMarkus — dos ISP, un FortiGate 60D, una cadena de reverse proxy repartida en dos pisos, y el dream build en el que podría convertirse.{% endblock %}
-{% block keywords %}AstronautMarkus, homelab, FortiGate 60D, dual WAN, TP-Link, ProLiant DL360, Caddy reverse proxy, self-hosted{% endblock %}
+{% block description %}Un recorrido por el homelab real de AstronautMarkus — dos ISP, un FortiGate 60D que separa el lab en zonas DMZ e IoT, una cadena de reverse proxy con Caddy, y el dream build en el que podría convertirse.{% endblock %}
+{% block keywords %}AstronautMarkus, homelab, FortiGate 60D, dual WAN, TP-Link, Enterasys, FreePBX, ProLiant DL360, Caddy reverse proxy, self-hosted{% endblock %}
 
 {% block content %}
 
@@ -27,16 +27,15 @@
                 utilizando el plan de 2 Gbps. Mediante un transceptor a RJ45 SFP+, conecto desde el router a un switch de 2.5G pero con un gateway de 10G, para que la planta alta pueda aprovechar la velocidad de la línea sin depender del Wi-Fi.
             </p>
             <p>
-                Todo lo que cuelga del WAN1 pasa por un <strong>FortiGate 60D</strong> que encontré
-                por ahí — no daré más detalles — que por ahora solo ocupa la DMZ, conectado a un switch TP-Link de 24
-                puertos donde vive cada servidor y lab. El WAN2 de Mundo Pacífico, en cambio, va directo a un router
-                Huawei WiFi AX2 que hace de router principal para el resto de la casa, sin pasar por el firewall.
-                La arquitectura está pensada para repartir la carga a
-                propósito: un viejo Core 2 Duo no hace nada más que servir de reverse proxy con <strong>Caddy</strong>
-                para que ningún equipo sea un punto único de falla, un Ryzen 5 hace el trabajo pesado de verdad, y un
-                viejo HP ProLiant queda casi siempre en reposo como músculo de respaldo. Todo esto está repartido en
-                <strong>dos plantas</strong>: el rack principal vive en la sala central, y hay un segundo montaje más
-                chico arriba, en mi habitación.
+                Ambas líneas llegan a un <strong>FortiGate 60D</strong> que encontré por ahí — no daré más
+                detalles — que separa el lab en zonas: una DMZ donde los servidores cuelgan de un switch TP-Link de
+                24 puertos, y una zona IoT sobre un switch Enterasys PoE de capa 3, con una VLAN para servidores
+                chicos y otra para VoIP. Mundo Pacífico además alimenta la red principal de la casa directo desde
+                su router, por fuera del firewall, con el switch de 2.5G y un Huawei WiFi AX2 como access point. La arquitectura está
+                pensada para repartir la carga a propósito: un viejo Core 2 Duo no hace nada más que servir de
+                reverse proxy con <strong>Caddy</strong> para que ningún equipo sea un punto único de falla, un
+                Ryzen 5 hace el trabajo pesado de verdad, y un viejo HP ProLiant corre Proxmox, casi siempre en
+                reposo, como músculo de respaldo.
             </p>
         </div>
     </div>
@@ -49,101 +48,9 @@
     </div>
     <div class="homelab-card-body">
 
-        <div class="topology-canvas-hint">Arrastra los cuadros — el orden se guarda solo. Desliza hacia el costado para ver ambos pisos.</div>
+        <div class="topology-canvas-hint">Los cables están vivos. En pantallas chicas, desliza hacia el costado para ver todas las zonas.</div>
 
-        <div class="topology-canvas-wrap">
-            <div class="topology-canvas" id="homelab-topology">
-
-                <div class="topo-zone" style="left:20px; top:10px; width:640px; height:420px;">
-                    <span class="topo-zone-label">Planta Baja · Sala Central</span>
-                </div>
-                <div class="topo-zone" style="left:680px; top:10px; width:340px; height:420px;">
-                    <span class="topo-zone-label">Planta Alta · Habitación</span>
-                </div>
-
-                <svg class="topo-lines" id="homelab-topology-svg" width="1040" height="440"></svg>
-
-                <div class="topo-node wan" data-id="wan1" style="left:60px; top:30px;">
-                    <img src="{{ icon('information.png') }}" alt="">
-                    WAN1 · Entel
-                </div>
-                <div class="topo-node wan" data-id="wan2" style="left:400px; top:30px;">
-                    <img src="{{ icon('information.png') }}" alt="">
-                    WAN2 · Mundo Pacífico
-                </div>
-                <div class="topo-node security" data-id="fortigate" style="left:230px; top:110px;">
-                    <img src="{{ icon('prohibition_button.png') }}" alt="">
-                    FortiGate 60D
-                </div>
-                <div class="topo-node core" data-id="ax2main" style="left:400px; top:110px;">
-                    <img src="{{ icon('information.png') }}" alt="">
-                    AX2 Principal
-                </div>
-                <div class="topo-node" data-id="phone7911" style="left:540px; top:110px;">
-                    <img src="{{ icon('toolbox.png') }}" alt="">
-                    Cisco 7911
-                </div>
-                <div class="topo-node core" data-id="tplink" style="left:230px; top:180px;">
-                    <img src="{{ icon('share.png') }}" alt="">
-                    TP-Link 24p
-                </div>
-                <div class="topo-node" data-id="gateway" style="left:30px; top:280px;">
-                    <img src="{{ icon('share.png') }}" alt="">
-                    ThinkCentre (Gateway)
-                </div>
-                <div class="topo-node" data-id="bestia" style="left:210px; top:280px;">
-                    <img src="{{ icon('servers.png') }}" alt="">
-                    "La Bestia" (Ryzen)
-                </div>
-                <div class="topo-node" data-id="dl360" style="left:390px; top:280px;">
-                    <img src="{{ icon('servers.png') }}" alt="">
-                    HP DL360
-                </div>
-                <div class="topo-node" data-id="pi4" style="left:540px; top:280px;">
-                    <img src="{{ icon('pc_linux_os.png') }}" alt="">
-                    Pi 4B (repuesto)
-                </div>
-
-                <div class="topo-node core" data-id="patchpanel2f" style="left:720px; top:40px;">
-                    <img src="{{ icon('category.png') }}" alt="">
-                    Patch Panel
-                </div>
-                <div class="topo-node core" data-id="horaco" style="left:720px; top:100px;">
-                    <img src="{{ icon('share.png') }}" alt="">
-                    HORACO 2.5G
-                </div>
-                <div class="topo-node" data-id="macmini" style="left:690px; top:160px;">Mac Mini M1</div>
-                <div class="topo-node" data-id="sisterpc" style="left:850px; top:160px;">PC de mi Hermana</div>
-                <div class="topo-node core" data-id="linksys" style="left:850px; top:220px;">
-                    <img src="{{ icon('share.png') }}" alt="">
-                    Linksys SE3005
-                </div>
-                <div class="topo-node" data-id="camera2f" style="left:690px; top:290px;">
-                    <img src="{{ icon('photos.png') }}" alt="">
-                    Cámara IP
-                </div>
-                <div class="topo-node core" data-id="ax2ap" style="left:850px; top:290px;">
-                    <img src="{{ icon('information.png') }}" alt="">
-                    AX2 AP
-                </div>
-                <div class="topo-node" data-id="zero2w" style="left:690px; top:360px;">
-                    <img src="{{ icon('pc_linux_os.png') }}" alt="">
-                    Pi Zero 2W
-                </div>
-                <div class="topo-node" data-id="spa504g" style="left:850px; top:360px;">
-                    <img src="{{ icon('toolbox.png') }}" alt="">
-                    Cisco SPA504G
-                </div>
-
-            </div>
-        </div>
-
-        <div class="topology-legend-canvas">
-            <span><span class="swatch"></span>Enlace LAN est&aacute;ndar</span>
-            <span><span class="swatch direct"></span>Enlace directo Mundo Pac&iacute;fico &rarr; 2do piso</span>
-            <span><span class="swatch" style="border-top-style:dashed;"></span>Enlace inal&aacute;mbrico (WiFi)</span>
-            <button type="button" class="topology-reset-btn" id="homelab-topology-reset"><img src="{{ icon('arrow_refresh.png') }}" alt="" class="nav-icon"> Reiniciar orden</button>
-        </div>
+        {% include 'main/_homelab_topology.html' %}
 
         <table class="vlan-table">
             <tr>
@@ -154,22 +61,32 @@
             <tr>
                 <td class="vlan-id">WAN1</td>
                 <td>Entel · Huawei HG8145X6</td>
-                <td>Internet primario, CG-NAT evadido para tener IP pública alcanzable</td>
+                <td>Internet primario, CG-NAT evadido para tener IP pública alcanzable. Entra al FortiGate como wan-entel-zone.</td>
             </tr>
             <tr>
                 <td class="vlan-id">WAN2</td>
                 <td>Mundo Pacífico · FiberHome HG5853SF</td>
-                <td>Utilizado para uso doméstico y algo más, como VoIP para jugar con mi familia. Las computadoras usan este enlace para conectarse a internet utilizando adaptadores de 2.5G</td>
+                <td>Segundo enlace del FortiGate (wan-mundo-zone). Por fuera del firewall, el mismo router alimenta la red doméstica.</td>
+            </tr>
+            <tr>
+                <td class="vlan-id">Casa</td>
+                <td>192.168.1.0/24 · HORACO 2.5G + Huawei AX2 AP</td>
+                <td>La red de la casa, directo desde el router de Mundo Pacífico y sin pasar nunca por el FortiGate. El HORACO recibe un enlace 10G SFP+ y reparte 2.5G a los PC y al access point AX2. Las TV y la impresora van por WiFi, al router de Mundo o al AP según dónde están.</td>
             </tr>
             <tr>
                 <td class="vlan-id">DMZ</td>
-                <td>FortiGate 60D + TP-Link TL-SG1024</td>
-                <td>Todos los servidores y labs de la planta baja viven acá — todavía sin más segmentación</td>
+                <td>servers-zone · 10.10.0.0/16 · TP-Link TL-SG1024</td>
+                <td>Todo lo publicado en internet entra por Caddy en la ThinkCentre (10.10.10.10), que lo reparte al Proxmox del DL360 (10.10.10.11) y a La Bestia (10.10.10.12). Un AP Cisco emite una WiFi IoT de 2.4 GHz para la DMZ, y por ahí entra la Pi Zero 2W.</td>
             </tr>
             <tr>
-                <td class="vlan-id">2P</td>
-                <td>HORACO de 2,5 GbE / Transceptor SFP+ 10G</td>
-                <td>Directo desde el router ISP, para que la planta alta pueda aprovechar la velocidad de la línea sin depender del Wi-Fi. Al tener un enlace de 10G, es un backbone completo que sirve 2.5G al resto y usa el Linksys SE3005 como switch gigabit secundario para cosas que no necesitan más velocidad.</td>
+                <td class="vlan-id">LAN</td>
+                <td>internal · 192.168.10.0/24 · switch integrado, puertos 1–4</td>
+                <td>Configurada, pero todavía no hay nada conectado.</td>
+            </tr>
+            <tr>
+                <td class="vlan-id">IoT</td>
+                <td>internal7 · 10.20.10.0/24 · Enterasys B5G124-48P2</td>
+                <td>VLAN 10 para servidores chicos (Pi 4B) y VLAN 20 para VoIP: FreePBX en la ThinkPad X270 atiende al Cisco 7911G y al SPA504G.</td>
             </tr>
         </table>
     </div>
@@ -190,7 +107,7 @@
                     <img src="{{ icon('information.png') }}" class="icon" alt="">
                     WAN1 — Huawei HG8145X6
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">WAN</span>
                 <span class="homelab-item-role">ONT/Router Entel</span>
                 <div class="homelab-item-desc">
                     El ONT gigabit de Entel, conectado directo al WAN1 del firewall. Modificado para escapar del
@@ -211,7 +128,7 @@
                     <img src="{{ icon('information.png') }}" class="icon" alt="">
                     WAN2 — FiberHome HG5853SF
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">WAN</span>
                 <span class="homelab-item-role">ONT Mundo Pacífico</span>
                 <div class="homelab-item-desc">
                     Un ONT capaz de 10 Gigabit corriendo hoy un plan de 2 Gbps — supuestamente el internet residencial
@@ -233,15 +150,16 @@
                     <img src="{{ icon('prohibition_button.png') }}" class="icon" alt="">
                     FortiGate 60D
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">Perímetro</span>
                 <span class="homelab-item-role">Firewall</span>
                 <div class="homelab-item-desc">
-                    Lo encontré por ahí — hasta ahí lo dejo. Está entre el WAN1 y la DMZ, hoy con una sola zona de
-                    red mientras el resto del lab va creciendo hacia necesitar más segmentación.
+                    Lo encontré por ahí — hasta ahí lo dejo. Recibe ambos WAN (Entel en wan1, Mundo Pacífico en
+                    wan2) y separa lo de adentro en zonas: la DMZ para servidores, internal7 como zona IoT, y el
+                    switch LAN integrado, que todavía no tiene nada conectado.
                 </div>
                 <div class="homelab-item-specs">
-                    <span class="homelab-tag">WAN1</span>
-                    <span class="homelab-tag">DMZ</span>
+                    <span class="homelab-tag">Doble WAN</span>
+                    <span class="homelab-tag">DMZ + Zona IoT</span>
                     <span class="homelab-tag">Hallazgo de Segunda Mano</span>
                 </div>
             </div>
@@ -254,16 +172,60 @@
                     <img src="{{ icon('share.png') }}" class="icon" alt="">
                     TP-Link TL-SG1024
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">DMZ</span>
                 <span class="homelab-item-role">Switch Core</span>
                 <div class="homelab-item-desc">
                     Switch Gigabit de 24 puertos para montaje en rack, colgado del puerto DMZ del FortiGate. Todos los
-                    demás servidores y labs de la casa cuelgan de acá.
+                    servidores de la DMZ cuelgan de acá, más el access point Cisco.
                 </div>
                 <div class="homelab-item-specs">
                     <span class="homelab-tag">24 Puertos</span>
                     <span class="homelab-tag">Gigabit</span>
                     <span class="homelab-tag">Rack</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="homelab-item">
+            <img src="{{ cdn_url('images/homelab/cisco-1042n.jpg') }}" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Access point Cisco AIR-LAP1042N">
+            <div class="homelab-item-body">
+                <div class="homelab-item-title">
+                    <img src="{{ icon('information.png') }}" class="icon" alt="">
+                    Cisco AIR-LAP1042N-A-K9
+                </div>
+                <span class="homelab-item-floor">DMZ</span>
+                <span class="homelab-item-role">Access Point</span>
+                <div class="homelab-item-desc">
+                    Access point Cisco colgado del switch TP-Link de la DMZ, alimentado por su propio inyector PoE.
+                    Emite una WiFi IoT de 2.4 GHz para la DMZ, que es por donde se conecta la Pi Zero 2W (no tiene
+                    puerto Ethernet).
+                </div>
+                <div class="homelab-item-specs">
+                    <span class="homelab-tag">802.11n</span>
+                    <span class="homelab-tag">WiFi IoT 2.4 GHz</span>
+                    <span class="homelab-tag">Inyector PoE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="homelab-item">
+            <img src="{{ cdn_url('images/homelab/enterasys.jpg') }}" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch PoE de 48 puertos Enterasys B5G124-48P2">
+            <div class="homelab-item-body">
+                <div class="homelab-item-title">
+                    <img src="{{ icon('share.png') }}" class="icon" alt="">
+                    Enterasys B5G124-48P2
+                </div>
+                <span class="homelab-item-floor">Zona IoT</span>
+                <span class="homelab-item-role">Switch Capa 3</span>
+                <div class="homelab-item-desc">
+                    Switch PoE administrable de 48 puertos colgado del puerto 7 del FortiGate. Maneja las VLAN
+                    de la zona IoT — la VLAN 10 para servidores chicos y la VLAN 20 para VoIP — y alimenta los
+                    teléfonos IP por PoE.
+                </div>
+                <div class="homelab-item-specs">
+                    <span class="homelab-tag">48 Puertos</span>
+                    <span class="homelab-tag">PoE</span>
+                    <span class="homelab-tag">Capa 3</span>
                 </div>
             </div>
         </div>
@@ -275,7 +237,7 @@
                     <img src="{{ icon('share.png') }}" class="icon" alt="">
                     Lenovo ThinkCentre M70e
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">DMZ</span>
                 <span class="homelab-item-role">Gateway</span>
                 <div class="homelab-item-desc">
                     LGA775, Core 2 Duo E7500, 4 GB de RAM, 500 GB de disco — viejísimo, y apenas usa nada de eso,
@@ -297,7 +259,7 @@
                     <img src="{{ icon('servers.png') }}" class="icon" alt="">
                     "La Bestia" — Servidor Lab
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">DMZ</span>
                 <span class="homelab-item-role">Cómputo</span>
                 <div class="homelab-item-desc">
                     Ryzen 5 5500, 24 GB de RAM. Antes se pagaba solo vendiendo hosting de servidores de Minecraft —
@@ -318,7 +280,7 @@
                     <img src="{{ icon('servers.png') }}" class="icon" alt="">
                     HP ProLiant DL360
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">DMZ</span>
                 <span class="homelab-item-role">Hierro Viejo</span>
                 <div class="homelab-item-desc">
                     Un viejo titán — 64 GB de RAM y varios CPU — que la mayoría del tiempo está en reposo. No lo
@@ -327,6 +289,7 @@
                 <div class="homelab-item-specs">
                     <span class="homelab-tag">64 GB RAM</span>
                     <span class="homelab-tag">Multi-CPU</span>
+                    <span class="homelab-tag">Proxmox</span>
                     <span class="homelab-tag">Mayormente en Reposo</span>
                 </div>
             </div>
@@ -339,7 +302,7 @@
                     <img src="{{ icon('pc_linux_os.png') }}" class="icon" alt="">
                     Raspberry Pi 4B
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">Zona IoT</span>
                 <span class="homelab-item-role">Repuesto</span>
                 <div class="homelab-item-desc">
                     Antes era el servidor proxy, antes de escalar a la ThinkCentre. Se retiró de ese puesto y ahora
@@ -348,6 +311,7 @@
                 <div class="homelab-item-specs">
                     <span class="homelab-tag">Ex-Proxy</span>
                     <span class="homelab-tag">ARM/Linux</span>
+                    <span class="homelab-tag">VLAN 10</span>
                 </div>
             </div>
         </div>
@@ -359,11 +323,11 @@
                     <img src="{{ icon('share.png') }}" class="icon" alt="">
                     Linksys SE3005
                 </div>
-                <span class="homelab-item-floor">Planta Alta</span>
-                <span class="homelab-item-role">Switch Habitación</span>
+                <span class="homelab-item-floor">Sin Uso</span>
+                <span class="homelab-item-role">Retirado</span>
                 <div class="homelab-item-desc">
-                    Un switch Gigabit chico de 5 puertos en el bastidor de 2 postes de arriba, colgado del HORACO, que
-                    alimenta al access point Huawei AX2, al teléfono Cisco SPA504G y a la cámara IP de la planta alta.
+                    Un switch Gigabit chico de 5 puertos que alimentaba al access point y al SPA504G desde el bastidor
+                    de 2 postes de arriba. Ambos se movieron, así que sigue ahí pero hoy no hace nada.
                 </div>
                 <div class="homelab-item-specs">
                     <span class="homelab-tag">5 Puertos</span>
@@ -379,7 +343,7 @@
                     <img src="{{ icon('category.png') }}" class="icon" alt="">
                     Patch Panel — Habitación
                 </div>
-                <span class="homelab-item-floor">Planta Alta</span>
+                <span class="homelab-item-floor">Red Doméstica</span>
                 <span class="homelab-item-role">Cableado</span>
                 <div class="homelab-item-desc">
                     Reparte las tiradas Gigabit de la habitación y alimenta al switch HORACO de 2.5G a través del
@@ -394,38 +358,16 @@
         </div>
 
         <div class="homelab-item">
-            <img src="{{ cdn_url('images/homelab/huawei-ax2.jpg') }}" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Router WiFi 6 Huawei AX2">
-            <div class="homelab-item-body">
-                <div class="homelab-item-title">
-                    <img src="{{ icon('information.png') }}" class="icon" alt="">
-                    Huawei WiFi AX2 — Router Principal
-                </div>
-                <span class="homelab-item-floor">Planta Baja</span>
-                <span class="homelab-item-role">Router Principal</span>
-                <div class="homelab-item-desc">
-                    Router WiFi 6 de Huawei conectado directo al WAN2, sin pasar por el FortiGate, que sirve como
-                    router principal para la red doméstica. Proporciona conectividad inalámbrica de alta velocidad y
-                    es compatible con los últimos estándares de seguridad.
-                </div>
-                <div class="homelab-item-specs">
-                    <span class="homelab-tag">WiFi 6</span>
-                    <span class="homelab-tag">WAN2 Directo</span>
-                    <span class="homelab-tag">Seguridad Avanzada</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="homelab-item">
             <img src="{{ cdn_url('images/homelab/huawei-ax2.jpg') }}" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Router WiFi 6 Huawei AX2 en modo access point">
             <div class="homelab-item-body">
                 <div class="homelab-item-title">
                     <img src="{{ icon('information.png') }}" class="icon" alt="">
                     Huawei WiFi AX2 — Access Point
                 </div>
-                <span class="homelab-item-floor">Planta Alta</span>
+                <span class="homelab-item-floor">Red Doméstica</span>
                 <span class="homelab-item-role">Access Point</span>
                 <div class="homelab-item-desc">
-                    Conectado por cable al switch Linksys de la planta alta y configurado en modo access point, para
+                    Conectado por cable al switch HORACO de 2.5G y configurado en modo access point, para
                     ampliar ahí la cobertura WiFi sin perder velocidad ni estabilidad respecto a la red principal.
                 </div>
                 <div class="homelab-item-specs">
@@ -443,11 +385,11 @@
                     <img src="{{ icon('share.png') }}" class="icon" alt="">
                     HORACO 2.5G
                 </div>
-                <span class="homelab-item-floor">Planta Alta</span>
+                <span class="homelab-item-floor">Red Doméstica</span>
                 <span class="homelab-item-role">Switch 2.5G</span>
                 <div class="homelab-item-desc">
                     Switch de 2.5G que recibe el backbone de 10G a través del transceptor SFP+ y reparte esa
-                    velocidad al Mac Mini M1, a la PC de mi hermana y, en cascada, al switch Linksys de la habitación.
+                    velocidad a la parte cableada de la red doméstica: el Mac Mini M1, los PC y el access point AX2.
                 </div>
                 <div class="homelab-item-specs">
                     <span class="homelab-tag">Switch 2.5G</span>
@@ -463,7 +405,7 @@
                     <img src="{{ icon('share.png') }}" class="icon" alt="">
                     Transceptor SFP+ 10G
                 </div>
-                <span class="homelab-item-floor">Planta Alta</span>
+                <span class="homelab-item-floor">Red Doméstica</span>
                 <span class="homelab-item-role">Enlace Backbone</span>
                 <div class="homelab-item-desc">
                     Transceptor SFP+ de 10G utilizado para conectarse al backbone de la red desde la planta alta.
@@ -482,15 +424,37 @@
                     <img src="{{ icon('pc_linux_os.png') }}" class="icon" alt="">
                     Raspberry Pi Zero 2 W
                 </div>
-                <span class="homelab-item-floor">Planta Alta</span>
-                <span class="homelab-item-role">Centralita VoIP (Asterisk)</span>
+                <span class="homelab-item-floor">DMZ</span>
+                <span class="homelab-item-role">Sin Rol Fijo</span>
                 <div class="homelab-item-desc">
-                    Utilizada como centralita telefónica con Asterisk. Se conecta a la red principal por WiFi al AX2
-                    de la planta alta, lo que le permite gestionar las llamadas VoIP de ese piso.
+                    Era la centralita telefónica con Asterisk, hasta que ese trabajo pasó a una ThinkPad X270 con
+                    FreePBX. Ahora vive en la DMZ sin un rol fijo, y como no tiene Ethernet, se conecta por la WiFi IoT 2.4 GHz del AP Cisco.
                 </div>
                 <div class="homelab-item-specs">
-                    <span class="homelab-tag">Asterisk</span>
-                    <span class="homelab-tag">WiFi</span>
+                    <span class="homelab-tag">Ex-Centralita</span>
+                    <span class="homelab-tag">ARM/Linux</span>
+                    <span class="homelab-tag">WiFi 2.4 GHz</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="homelab-item">
+            <img src="{{ cdn_url('images/homelab/x270.jpg') }}" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="ThinkPad X270 corriendo FreePBX">
+            <div class="homelab-item-body">
+                <div class="homelab-item-title">
+                    <img src="{{ icon('servers.png') }}" class="icon" alt="">
+                    ThinkPad X270 — FreePBX
+                </div>
+                <span class="homelab-item-floor">Zona IoT</span>
+                <span class="homelab-item-role">Centralita VoIP</span>
+                <div class="homelab-item-desc">
+                    Tomó el trabajo de telefonía que hacía la Pi Zero 2W. Corre FreePBX como servidor SIP en la
+                    VLAN 20, y ambos teléfonos IP se registran en ella.
+                </div>
+                <div class="homelab-item-specs">
+                    <span class="homelab-tag">FreePBX</span>
+                    <span class="homelab-tag">Servidor SIP</span>
+                    <span class="homelab-tag">VLAN 20</span>
                 </div>
             </div>
         </div>
@@ -502,16 +466,16 @@
                     <img src="{{ icon('toolbox.png') }}" class="icon" alt="">
                     Cisco 7911
                 </div>
-                <span class="homelab-item-floor">Planta Baja</span>
+                <span class="homelab-item-floor">Zona IoT</span>
                 <span class="homelab-item-role">Teléfono VoIP</span>
                 <div class="homelab-item-desc">
-                    Teléfono VoIP conectado directo al router de Mundo Pacífico (WAN2), sin pasar por el switch
-                    principal, para el servicio de telefonía de la planta baja.
+                    Teléfono VoIP en la VLAN 20 de la zona IoT, alimentado por PoE desde el Enterasys y registrado
+                    en el FreePBX de la ThinkPad X270.
                 </div>
                 <div class="homelab-item-specs">
                     <span class="homelab-tag">Ethernet</span>
                     <span class="homelab-tag">PoE</span>
-                    <span class="homelab-tag">WAN2 Directo</span>
+                    <span class="homelab-tag">VLAN 20</span>
                 </div>
             </div>
         </div>
@@ -523,10 +487,10 @@
                     <img src="{{ icon('toolbox.png') }}" class="icon" alt="">
                     Cisco SPA504G
                 </div>
-                <span class="homelab-item-floor">Planta Alta</span>
+                <span class="homelab-item-floor">Zona IoT</span>
                 <span class="homelab-item-role">Teléfono VoIP</span>
                 <div class="homelab-item-desc">
-                    Teléfono VoIP conectado al switch Linksys de la planta alta para el servicio de telefonía.
+                    Teléfono VoIP en la VLAN 20 de la zona IoT, también registrado en el FreePBX de la ThinkPad X270.
                 </div>
                 <div class="homelab-item-specs">
                     <span class="homelab-tag">Ethernet</span>
@@ -601,6 +565,7 @@
         <div>
             <div class="homelab-stack-title">HP ProLiant DL360</div>
             <div class="homelab-tag-list">
+                <span class="homelab-tag">Proxmox VE</span>
                 <span class="homelab-tag">Pruebas Puntuales</span>
                 <span class="homelab-tag">Cargas Pesadas</span>
             </div>
@@ -610,6 +575,14 @@
             <div class="homelab-tag-list">
                 <span class="homelab-tag">Repuesto en Frío</span>
                 <span class="homelab-tag">Ex-Proxy</span>
+            </div>
+        </div>
+        <div>
+            <div class="homelab-stack-title">ThinkPad X270 — FreePBX</div>
+            <div class="homelab-tag-list">
+                <span class="homelab-tag">FreePBX</span>
+                <span class="homelab-tag">Servidor SIP</span>
+                <span class="homelab-tag">VLAN 20</span>
             </div>
         </div>
     </div>
@@ -668,136 +641,4 @@
     </div>
 </section>
 
-{% endblock %}
-
-{% block extra_js %}
-<script>
-(function () {
-    var canvas = document.getElementById('homelab-topology');
-    if (!canvas) return;
-    var svg = document.getElementById('homelab-topology-svg');
-
-    var edges = [
-        ['wan1', 'fortigate', 'normal'],
-        ['wan2', 'ax2main', 'normal'],
-        ['wan2', 'phone7911', 'normal'],
-        ['wan2', 'patchpanel2f', 'direct'],
-        ['fortigate', 'tplink', 'normal'],
-        ['tplink', 'gateway', 'normal'],
-        ['tplink', 'bestia', 'normal'],
-        ['tplink', 'dl360', 'normal'],
-        ['tplink', 'pi4', 'normal'],
-        ['patchpanel2f', 'horaco', 'normal'],
-        ['horaco', 'macmini', 'normal'],
-        ['horaco', 'sisterpc', 'normal'],
-        ['horaco', 'linksys', 'normal'],
-        ['linksys', 'camera2f', 'normal'],
-        ['linksys', 'ax2ap', 'normal'],
-        ['linksys', 'spa504g', 'normal'],
-        ['ax2ap', 'zero2w', 'wifi']
-    ];
-
-    var STORE_KEY = 'homelab-topology-positions-v1';
-    var nodes = Array.prototype.slice.call(canvas.querySelectorAll('.topo-node'));
-    var byId = {};
-    nodes.forEach(function (n) { byId[n.dataset.id] = n; });
-
-    function loadSaved() {
-        try {
-            var raw = localStorage.getItem(STORE_KEY);
-            return raw ? JSON.parse(raw) : {};
-        } catch (e) { return {}; }
-    }
-    function savePos(id, left, top) {
-        try {
-            var data = loadSaved();
-            data[id] = { left: left, top: top };
-            localStorage.setItem(STORE_KEY, JSON.stringify(data));
-        } catch (e) { /* localStorage unavailable, skip persistence */ }
-    }
-
-    var saved = loadSaved();
-    nodes.forEach(function (n) {
-        var pos = saved[n.dataset.id];
-        if (pos) {
-            n.style.left = pos.left + 'px';
-            n.style.top = pos.top + 'px';
-        }
-    });
-
-    var lineEls = edges.map(function (edge) {
-        var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        var kind = edge[2];
-        line.setAttribute('stroke', kind === 'direct' ? '#b5651d' : '#7092b9');
-        line.setAttribute('stroke-width', kind === 'direct' ? '2.5' : '1.5');
-        if (kind === 'wifi') {
-            line.setAttribute('stroke-dasharray', '5,4');
-        }
-        svg.appendChild(line);
-        return { from: edge[0], to: edge[1], el: line };
-    });
-
-    function centerOf(node) {
-        return {
-            x: node.offsetLeft + node.offsetWidth / 2,
-            y: node.offsetTop + node.offsetHeight / 2
-        };
-    }
-
-    function redraw() {
-        lineEls.forEach(function (e) {
-            var a = byId[e.from], b = byId[e.to];
-            if (!a || !b) return;
-            var ca = centerOf(a), cb = centerOf(b);
-            e.el.setAttribute('x1', ca.x);
-            e.el.setAttribute('y1', ca.y);
-            e.el.setAttribute('x2', cb.x);
-            e.el.setAttribute('y2', cb.y);
-        });
-    }
-
-    var dragging = null, offsetX = 0, offsetY = 0;
-
-    nodes.forEach(function (node) {
-        node.addEventListener('pointerdown', function (ev) {
-            dragging = node;
-            node.classList.add('dragging');
-            node.setPointerCapture(ev.pointerId);
-            var rect = canvas.getBoundingClientRect();
-            offsetX = ev.clientX - rect.left - node.offsetLeft;
-            offsetY = ev.clientY - rect.top - node.offsetTop;
-        });
-        node.addEventListener('pointermove', function (ev) {
-            if (dragging !== node) return;
-            var rect = canvas.getBoundingClientRect();
-            var maxLeft = canvas.clientWidth - node.offsetWidth;
-            var maxTop = canvas.clientHeight - node.offsetHeight;
-            var left = Math.max(0, Math.min(maxLeft, ev.clientX - rect.left - offsetX));
-            var top = Math.max(0, Math.min(maxTop, ev.clientY - rect.top - offsetY));
-            node.style.left = left + 'px';
-            node.style.top = top + 'px';
-            redraw();
-        });
-        function endDrag() {
-            if (dragging !== node) return;
-            node.classList.remove('dragging');
-            savePos(node.dataset.id, node.offsetLeft, node.offsetTop);
-            dragging = null;
-        }
-        node.addEventListener('pointerup', endDrag);
-        node.addEventListener('pointercancel', endDrag);
-    });
-
-    var resetBtn = document.getElementById('homelab-topology-reset');
-    if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-            try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
-            location.reload();
-        });
-    }
-
-    redraw();
-    window.addEventListener('resize', redraw);
-})();
-</script>
 {% endblock %}

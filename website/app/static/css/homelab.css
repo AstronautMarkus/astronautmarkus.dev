@@ -145,132 +145,141 @@
     background: var(--scroll-track);
 }
 
-.topology-canvas {
+.topology-frame {
     position: relative;
-    width: 1040px;
-    height: 440px;
 }
 
-.topo-zone {
+.topology-fullscreen-btn {
     position: absolute;
-    border: 1px dashed var(--mac-grey-4);
-    border-radius: var(--radius-card);
-    background: rgba(255, 255, 255, 0.5);
-}
-
-.topo-zone-label {
-    position: absolute;
-    top: -9px;
-    left: 10px;
-    background: var(--badge-bg);
-    color: var(--mac-white);
+    top: 8px;
+    right: 8px;
+    z-index: 1;
     font-family: var(--font-chrome);
-    font-size: 8px;
+    font-size: 8.5px;
     font-weight: bold;
-    text-transform: var(--chrome-case);
-    letter-spacing: 0.5px;
-    padding: 2px 8px;
-    border-radius: 0;
-    white-space: nowrap;
-}
-
-.topo-lines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.topo-node {
-    position: absolute;
-    z-index: 3;
-    top: 0;
-    left: 0;
-    cursor: grab;
-    -webkit-user-select: none;
-    user-select: none;
-    touch-action: none;
+    color: var(--mac-black);
     background: var(--mac-grey-1);
     border: 1px solid var(--line);
     border-radius: var(--radius-tag);
-    padding: 5px 10px;
-    font-size: 9px;
-    font-weight: bold;
-    color: var(--mac-black);
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 5px;
     box-shadow: var(--shadow-flat-1);
-}
-
-.topo-node img {
-    width: 12px;
-    height: 12px;
-    pointer-events: none;
-}
-
-.topo-node.dragging {
-    cursor: grabbing;
-    box-shadow: var(--shadow-flat-2);
-    z-index: 4;
-}
-
-.topo-node.wan {
-    background: var(--rainbow-orange);
-    color: var(--mac-black);
-    border-color: var(--line);
-}
-
-.topo-node.security {
-    background: var(--rainbow-red);
-    color: var(--mac-white);
-    border-color: var(--line);
-}
-
-.topo-node.core {
-    background: var(--rainbow-blue);
-    color: var(--mac-white);
-    border-color: var(--line);
-}
-
-.topology-legend-canvas {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    font-size: 8.5px;
-    color: var(--mac-grey-6);
-    margin-top: 8px;
-    line-height: 1.5;
-}
-
-.topology-legend-canvas .swatch {
-    display: inline-block;
-    width: 18px;
-    height: 0;
-    border-top: 3px solid var(--mac-black);
-    vertical-align: middle;
-    margin-right: 4px;
-}
-
-.topology-legend-canvas .swatch.direct {
-    border-top-color: var(--rainbow-orange);
-}
-
-.topology-reset-btn {
-    font-family: var(--font-chrome);
-    font-size: 8.5px;
-    font-weight: bold;
-    color: var(--mac-black);
-    text-decoration: underline;
+    padding: 3px 8px;
     cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-    margin-left: auto;
+}
+
+/* Full screen: native :fullscreen, or the .is-fullscreen overlay where element fullscreen isn't supported. */
+.topology-frame:fullscreen,
+.topology-frame.is-fullscreen {
+    background: #FFFFFF;
+    display: flex;
+}
+.topology-frame.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+}
+.topology-frame:fullscreen .topology-canvas-wrap,
+.topology-frame.is-fullscreen .topology-canvas-wrap {
+    flex: 1;
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    background: #FFFFFF;
+}
+.topology-frame:fullscreen .topo-svg,
+.topology-frame.is-fullscreen .topo-svg {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+}
+
+.topo-svg {
+    display: block;
+    width: 100%;
+    min-width: 1050px;
+    max-width: 1300px;
+    height: auto;
+    margin: 0 auto;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+/* Diagram keeps the drawio palette in every theme, so colors are fixed on purpose. */
+.topo-svg text { font-size: 9.5px; fill: #374151; }
+.topo-svg text.n { font-size: 10.5px; font-weight: bold; fill: #1F2937; }
+.topo-svg .t-band { font-size: 14px; font-weight: bold; }
+.topo-svg .t-zone { font-size: 12.5px; font-weight: bold; fill: #FFFFFF; }
+.topo-svg .t-zsub { fill: #FFFFFF; }
+.topo-svg .t-vlan { font-size: 11px; font-weight: bold; }
+.topo-svg .t-cloud { font-size: 13px; }
+.topo-svg .c-wan { fill: #9B1C1C; }
+.topo-svg .c-home { fill: #5B3E96; }
+.topo-svg .c-dmz { fill: #9A4A0B; }
+.topo-svg .c-lan { fill: #1E3A8A; }
+.topo-svg .c-v10 { fill: #375623; }
+.topo-svg .c-v20 { fill: #843C0C; }
+.topo-svg .c-note { fill: #7A6A9E; font-style: italic; }
+.topo-svg .c-pill { fill: #4B5563; }
+.topo-svg .c-10g { fill: #1F6FB2; font-weight: bold; }
+.topo-svg .c-proxy { fill: #C55A11; font-style: italic; }
+.topo-svg .c-sip { fill: #7030A0; font-weight: bold; }
+.topo-svg .elabel {
+    paint-order: stroke;
+    stroke: #FFFFFF;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+/* Cables: base line + a "pulse" copy whose round zero-length dashes travel along it as packets. */
+.topo-svg .cable { fill: none; stroke-linejoin: round; }
+.topo-svg .cable.ok { stroke: #2E7D32; stroke-width: 2; }
+.topo-svg .cable.tengig { stroke: #1F6FB2; stroke-width: 4; }
+.topo-svg .cable.wifi {
+    stroke: #1F6FB2;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 5;
+    animation: topo-radio 0.6s linear infinite;
+}
+.topo-svg .cable.nolink { stroke: #9CA3AF; stroke-width: 2; stroke-dasharray: 2 3; }
+.topo-svg .cable.proxy,
+.topo-svg .cable.sip {
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+    animation: topo-march 0.8s linear infinite;
+}
+.topo-svg .cable.proxy { stroke: #C55A11; marker-end: url(#arr-proxy); }
+.topo-svg .cable.sip { stroke: #7030A0; marker-end: url(#arr-sip); }
+.topo-svg .cable.pulse {
+    stroke: #43A047;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 0 26;
+    animation: topo-flow 1.6s linear infinite;
+}
+.topo-svg .cable.tengig.pulse {
+    stroke: #E3F2FD;
+    stroke-width: 2.5;
+    stroke-dasharray: 0 14;
+    animation: topo-flow-fast 0.45s linear infinite;
+}
+.topo-svg .wave {
+    fill: none;
+    stroke: #1F6FB2;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    animation: topo-wave 1.6s ease-in-out infinite;
+}
+.topo-svg .wave.w2 { animation-delay: 0.3s; }
+
+@keyframes topo-flow { to { stroke-dashoffset: -26; } }
+@keyframes topo-flow-fast { to { stroke-dashoffset: -14; } }
+@keyframes topo-march { to { stroke-dashoffset: -10; } }
+@keyframes topo-radio { to { stroke-dashoffset: -5.1; } }
+@keyframes topo-wave { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .topo-svg .cable.pulse { display: none; }
+    .topo-svg .cable,
+    .topo-svg .wave { animation: none; }
 }
 
 /* VLAN breakdown table */
