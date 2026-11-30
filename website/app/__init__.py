@@ -257,7 +257,7 @@ def create_app():
 			.order_by(CvFile.uploaded_at.desc())
 			.first()
 		)
-		return url_for('serve_media', file_path=cv.file_path) if cv else None
+		return url_for('main.cv') if cv else None
 
 	@app.context_processor
 	def inject_globals():
