@@ -16,6 +16,79 @@
 
 <section class="welcome-card payday-card">
     <div class="card-header payday-header">
+        <img src="{{ icon('qr.png') }}" alt="" class="nav-icon"> Proyecto Destacado
+        <span class="payday-ribbon">GENERADOR DE QR</span>
+    </div>
+    <div class="payday-stripe"></div>
+    <div class="payday-body">
+        <div class="qrfeat-lead">
+            {# small SVG served from /static, so it needs no CloudFront upload #}
+            <a href="{{ url_for('extras.qr_generator') }}" class="qrfeat-code">
+                <img src="{{ url_for('static', filename='images/home/qr-generator.svg') }}" width="140" height="140"
+                     alt="Código QR con puntos redondeados en degradado morado a azul y esquinas rojas, que lleva al generador de QR">
+            </a>
+            <div class="payday-lead">
+                <p class="payday-intro">
+                    <strong>Generador de QR</strong> gratis y sin trampas, porque me cansé de las páginas que te "regalan" un QR con su propia URL adentro y después te cobran para que siga funcionando. Aquí lo que escribes va directo dentro del código, se genera entero en tu navegador y el servidor ni se entera. Este QR lo hice con la herramienta: escanéalo y te lleva a ella.
+                </p>
+                <div class="payday-tags">
+                    <span class="payday-tag">JavaScript</span>
+                    <span class="payday-tag">Client-side</span>
+                    <span class="payday-tag">Privacidad</span>
+                    <span class="payday-tag">Wi-Fi</span>
+                    <span class="payday-tag">vCard</span>
+                    <span class="payday-tag">SVG</span>
+                    <span class="payday-tag">UTF-8</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="payday-features">
+            <div class="payday-feature">
+                <img src="{{ icon('external.png') }}" alt="" class="payday-feature-icon">
+                <div>
+                    <div class="payday-feature-title">Tu enlace, tal cual</div>
+                    <div class="payday-feature-desc">Sin URL proxiada ni redirección: el QR lleva tu enlace y nunca vence, aunque este sitio desaparezca.</div>
+                </div>
+            </div>
+            <div class="payday-feature">
+                <img src="{{ icon('prohibition_button.png') }}" alt="" class="payday-feature-icon">
+                <div>
+                    <div class="payday-feature-title">Amnésico</div>
+                    <div class="payday-feature-desc">Se genera en tu navegador. Sin cuenta, sin base de datos, y el servidor nunca recibe lo que escribes.</div>
+                </div>
+            </div>
+            <div class="payday-feature">
+                <img src="{{ icon('photos.png') }}" alt="" class="payday-feature-icon">
+                <div>
+                    <div class="payday-feature-title">Con diseño</div>
+                    <div class="payday-feature-desc">Seis estilos de puntos, esquinas, colores, degradados y tu propio logo.</div>
+                </div>
+            </div>
+            <div class="payday-feature">
+                <img src="{{ icon('vcard.png') }}" alt="" class="payday-feature-icon">
+                <div>
+                    <div class="payday-feature-title">Wi-Fi, contactos y más</div>
+                    <div class="payday-feature-desc">Wi-Fi, vCard, email, SMS y teléfono, en PNG de hasta 4096 px o SVG para imprenta.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="payday-links">
+            <a href="{{ url_for('extras.qr_generator') }}" class="payday-link-btn">
+                <img src="{{ icon('rocket.png') }}" alt="">
+                Generar mi QR
+            </a>
+            <a href="{{ url_for('extras.qr_generator') }}#why" class="payday-link-btn source">
+                <img src="{{ icon('warning.png') }}" alt="">
+                ¿Por qué es gratis?
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="welcome-card payday-card">
+    <div class="card-header payday-header">
         <img src="{{ icon('medal_award_gold.png') }}" alt="" class="nav-icon"> Proyecto Destacado
         <span class="payday-ribbon">SHIRO LQ</span>
     </div>

@@ -311,9 +311,40 @@
     background: var(--select-bg);
 }
 
+/* QR generator featured card: square code beside the intro instead of a wide cover */
+.qrfeat-lead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.qrfeat-lead .payday-lead {
+    margin-bottom: 0;
+}
+
+.qrfeat-code {
+    flex: none;
+    width: 140px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+    padding: 4px;
+}
+
+.qrfeat-code img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 @media (max-width: 480px) {
     .payday-features {
         grid-template-columns: 1fr;
+    }
+
+    .qrfeat-lead {
+        flex-direction: column;
     }
 
     .payday-gallery-grid {
