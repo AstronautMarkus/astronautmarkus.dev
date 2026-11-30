@@ -3,44 +3,81 @@
 {% block title %}Portafolio{% endblock %}
 {% block description %}Páginas web, aplicaciones y proyectos personales construidos por AstronautMarkus.dev.{% endblock %}
 {% block keywords %}portafolio, proyectos, desarrollo web, python, flask, react{% endblock %}
+{% block sheet_class %} reader-sheet--wide{% endblock %}
 
 {% block content %}
 {% from "main/_portfolio_macros.html" import badges, tag_list %}
 
-<header>
-    <h1 class="reader-title">Portafolio</h1>
-    <p class="reader-lede">Páginas web, aplicaciones y proyectos personales que he construido a lo largo del tiempo.</p>
+<header class="reader-hero">
+    <div class="reader-hero-text">
+        <p class="reader-kicker">AstronautMarkus.Dev · Portafolio</p>
+        <h1 class="reader-title">Portafolio y proyectos de Marcos R.</h1>
+        <p class="reader-lede">Páginas web, aplicaciones y proyectos personales que he construido a lo largo del tiempo.</p>
+        <p class="reader-hero-note">Cada tarjeta abre una reseña completa con las tecnologías, mi rol y el estado actual del proyecto. Busca por nombre o filtra por tecnología para encontrar algo en particular.</p>
+        <div class="reader-actions">
+            {% if cv_url %}
+            <a href="{{ cv_url }}" class="reader-chip reader-chip--primary"><img
+                    src="{{ icon('page_white_acrobat.png') }}" alt="" class="nav-icon">Descargar CV</a>
+            {% endif %}
+            <a href="https://github.com/{{ config.GITHUB_USERNAME }}" class="reader-chip" target="_blank" rel="noopener noreferrer"><img
+                    src="{{ icon('open_source.png') }}" alt="" class="nav-icon">GitHub</a>
+            <a href="{{ url_for('contact.contact') }}" class="reader-chip"><img
+                    src="{{ icon('email.png') }}" alt="" class="nav-icon">Contacto</a>
+        </div>
+    </div>
+    {% if projects %}
+    <dl class="reader-stats">
+        <div><dt>Proyectos</dt><dd>{{ projects|length }}</dd></div>
+        <div><dt>Tecnologías</dt><dd>{{ tech_filters|length }}</dd></div>
+        <div><dt>En producción</dt><dd>{{ projects|selectattr('status', 'equalto', 'production')|list|length }}</dd></div>
+    </dl>
+    {% endif %}
 </header>
+
+{% if projects %}
+<div class="reader-toolbar">
+    <div class="reader-search" role="search" data-filter-search hidden>
+        <input type="search" placeholder="Buscar proyectos…" aria-label="Buscar proyectos" autocomplete="off">
+    </div>
+    <p class="reader-meta reader-count" aria-live="polite" data-filter-count
+       data-one="1 proyecto" data-many="{n} proyectos">{{ visible|length }} proyecto{{ '' if visible|length == 1 else 's' }}</p>
+</div>
 
 {% if tech_filters %}
 <nav class="reader-chips" aria-label="{{ t('portfolio.filter_label') }}">
-    <span class="reader-section-title">{{ t('portfolio.filter_label') }}</span>
-    <a href="{{ url_for('main.portfolio_list') }}" class="reader-chip" {% if not active_tech %}aria-current="page"{% endif %}>{{ t('portfolio.filter_all') }}</a>
+    <a href="{{ url_for('main.portfolio_list') }}" class="reader-chip" data-filter-tech=""
+       {% if not active_tech %}aria-current="page"{% endif %}>{{ t('portfolio.filter_all') }}</a>
     {% for tag in tech_filters %}
-    <a href="{{ url_for('main.portfolio_list', tech=tag.key) }}" class="reader-chip"
+    <a href="{{ url_for('main.portfolio_list', tech=tag.key) }}" class="reader-chip" data-filter-tech="{{ tag.key|lower }}"
        {% if active_tech == tag.key|lower %}aria-current="page"{% endif %}>{{ tag.name }} <span class="reader-chip-count">{{ tag.count }}</span></a>
     {% endfor %}
 </nav>
 {% endif %}
 
-{% if projects %}
-<ol class="reader-list">
+<ol class="reader-list" data-filter-list data-active="{{ active_tech }}">
     {% for project in projects %}
+    {% set tags = tags_by_project[project.id] %}
+    {% set lead = loop.first and project.featured %}
     {% set p_title = project.title_es if project.has_es and project.title_es else project.title %}
     {% set p_desc  = project.description_es if project.has_es and project.description_es else project.description %}
-    <li class="reader-item{% if project.featured %} reader-item--lead{% endif %}">
+    <li class="reader-item{% if lead %} reader-item--lead{% endif %}"
+        data-tech="|{{ tags|map(attribute='key')|map('lower')|join('|') }}|"
+        data-search="{{ [p_title, p_desc or '', tags|map(attribute='name')|join(' ')]|join(' ')|lower }}"
+        {% if project.id not in visible %}hidden{% endif %}>
         <div class="reader-item-body">
             {% if project.image_path %}
             <img src="{{ storage_url(project.image_path) }}" class="reader-item-cover" alt=""
-                 {% if not project.featured %}loading="lazy"{% endif %}>
+                 {% if not lead %}loading="lazy"{% endif %}>
+            {% else %}
+            <span class="reader-item-cover reader-item-cover--empty" aria-hidden="true"></span>
             {% endif %}
             <div class="reader-item-text">
                 {{ badges(project) }}
                 <h2 class="reader-item-title"><a href="{{ url_for('main.portfolio_detail', slug=project.slug) }}">{{ p_title }}</a></h2>
                 {% if p_desc %}
-                <p class="reader-item-excerpt">{{ p_desc | truncate(260 if project.featured else 160) }}</p>
+                <p class="reader-item-excerpt">{{ p_desc | truncate(260 if lead else 140) }}</p>
                 {% endif %}
-                {{ tag_list(tags_by_project[project.id]) }}
+                {{ tag_list(tags) }}
                 {% if project.project_url or project.github_repo_url %}
                 <div class="reader-actions">
                     {% if project.project_url %}
@@ -58,8 +95,13 @@
     </li>
     {% endfor %}
 </ol>
+<p class="reader-empty" data-filter-empty {% if visible %}hidden{% endif %}>Ningún proyecto coincide con este filtro.</p>
 {% else %}
 <p class="reader-empty">No hay proyectos todavía. Vuelve pronto.</p>
 {% endif %}
 
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/list_filter.js') }}"></script>
 {% endblock %}

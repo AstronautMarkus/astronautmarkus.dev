@@ -4,6 +4,7 @@ from email.utils import format_datetime
 
 from flask import abort, current_app, render_template, request, url_for
 from markupsafe import Markup, escape
+from sqlalchemy import or_
 
 from app import db
 from app.i18n import (
@@ -83,14 +84,32 @@ def _render_post_content(post: BlogPost, md_path: str | None, lang: str):
     return _number_figures(render_markdown(text), lang)
 
 
+PER_PAGE = 10  # page 1: the lead card + 9 (a full 3x3 grid on laptop widths)
+
+
+def _search(query, term: str):
+    """Posts whose title or excerpt, in either language, contains `term` (case-insensitive)."""
+    if not term:
+        return query
+    columns = (BlogPost.title, BlogPost.title_es, BlogPost.description, BlogPost.description_es)
+    return query.filter(or_(*(col.icontains(term, autoescape=True) for col in columns)))
+
+
+def _blog_stats() -> dict:
+    """Numbers for the list header; site-wide, so they don't change with the filter or search."""
+    published = BlogPost.query.filter_by(published=True)
+    latest = published.order_by(BlogPost.created_at.desc()).first()
+    return {'total_posts': published.count(), 'latest_post_at': latest.created_at if latest else None}
+
+
 @main_bp.get('/blog/')
 def blog_list():
     page       = request.args.get('page', 1, type=int)
     cat_id     = request.args.get('cat', None, type=int)
     tag_id     = request.args.get('tag', None, type=int)
-    per_page   = 8
+    term       = request.args.get('q', '').strip()[:100]
 
-    q = BlogPost.query.filter_by(published=True)
+    q = _search(BlogPost.query.filter_by(published=True), term)
     if cat_id:
         q = q.filter_by(category_id=cat_id)
     if tag_id:
@@ -98,7 +117,7 @@ def blog_list():
 
     pagination = (
         q.order_by(BlogPost.created_at.desc())
-         .paginate(page=page, per_page=per_page, error_out=False)
+         .paginate(page=page, per_page=PER_PAGE, error_out=False)
     )
 
     categories = BlogCategory.query.order_by(BlogCategory.name).all()
@@ -111,8 +130,10 @@ def blog_list():
         current_cat=cat_id,
         current_tag=tag_id,
         current_category=None,
+        search=term,
+        **_blog_stats(),
         pagination_endpoint='main.blog_list',
-        pagination_kwargs={'cat': cat_id, 'tag': tag_id},
+        pagination_kwargs={'cat': cat_id, 'tag': tag_id, 'q': term or None},
     )
 
 
@@ -120,13 +141,12 @@ def blog_list():
 def blog_category_detail(slug):
     category = BlogCategory.query.filter_by(slug=slug).first_or_404()
     page      = request.args.get('page', 1, type=int)
-    per_page  = 8
+    term      = request.args.get('q', '').strip()[:100]
 
     pagination = (
-        BlogPost.query
-        .filter_by(published=True, category_id=category.id)
+        _search(BlogPost.query.filter_by(published=True, category_id=category.id), term)
         .order_by(BlogPost.created_at.desc())
-        .paginate(page=page, per_page=per_page, error_out=False)
+        .paginate(page=page, per_page=PER_PAGE, error_out=False)
     )
 
     categories = BlogCategory.query.order_by(BlogCategory.name).all()
@@ -139,8 +159,10 @@ def blog_category_detail(slug):
         current_cat=category.id,
         current_tag=None,
         current_category=category,
+        search=term,
+        **_blog_stats(),
         pagination_endpoint='main.blog_category_detail',
-        pagination_kwargs={'slug': category.slug},
+        pagination_kwargs={'slug': category.slug, 'q': term or None},
     )
 
 

@@ -5,16 +5,43 @@
 {% block title %}Blog{% if cat_name %} · {{ cat_name }}{% endif %}{% endblock %}
 {% block description %}Notas de desarrollo, análisis profundos de sistemas y alguna que otra queja — AstronautMarkus.dev{% endblock %}
 {% block keywords %}blog, desarrollo, tecnología, python, flask, devops, linux, redes{% endblock %}
+{% block sheet_class %} reader-sheet--wide{% endblock %}
 
 {% block content %}
 
-<header>
-    {% if current_category %}
-    <p class="reader-kicker"><a href="{{ url_for('main.blog_list') }}">Blog</a></p>
+<header class="reader-hero">
+    <div class="reader-hero-text">
+        {% if current_category %}
+        <p class="reader-kicker"><a href="{{ url_for('main.blog_list') }}">Blog</a></p>
+        {% else %}
+        <p class="reader-kicker">AstronautMarkus.Dev · Blog</p>
+        {% endif %}
+        <h1 class="reader-title">{{ cat_name or 'Blog de Markus' }}</h1>
+        <p class="reader-lede">Notas de desarrollo, análisis profundos de sistemas y alguna que otra queja.</p>
+        <p class="reader-hero-note">Reseñas sobre lo que construyo y los sistemas que hay detrás. Busca en todas las publicaciones, navega por categoría o síguelas por RSS.</p>
+        <div class="reader-actions">
+            <a href="{{ url_for('main.blog_rss', lang=None if current_lang == 'en' else current_lang) }}" class="reader-chip reader-chip--primary"
+               type="application/rss+xml"><img src="{{ icon('rss.png') }}" alt="" class="nav-icon">Suscribirse por RSS</a>
+        </div>
+    </div>
+    {% if total_posts %}
+    <dl class="reader-stats">
+        <div><dt>Publicaciones</dt><dd>{{ total_posts }}</dd></div>
+        <div><dt>Categorías</dt><dd>{{ categories|length }}</dd></div>
+        <div><dt>Última publicación</dt><dd class="reader-stat-small"><time datetime="{{ latest_post_at.strftime('%Y-%m-%d') }}">{{ latest_post_at | dtfmt('%d %b %Y') }}</time></dd></div>
+    </dl>
     {% endif %}
-    <h1 class="reader-title">{{ cat_name or 'Blog' }}</h1>
-    <p class="reader-lede">Notas de desarrollo, análisis profundos de sistemas y alguna que otra queja.</p>
 </header>
+
+<div class="reader-toolbar">
+    <form class="reader-search" role="search" method="get" action="{{ request.path }}">
+        <input type="search" name="q" value="{{ search }}" placeholder="Buscar publicaciones…" aria-label="Buscar publicaciones…">
+        <button type="submit">Buscar</button>
+    </form>
+    {% if search %}
+    <p class="reader-meta reader-count"><span>{{ pagination.total }} resultado{{ '' if pagination.total == 1 else 's' }} para “{{ search }}”</span><a href="{{ request.path }}">Limpiar</a></p>
+    {% endif %}
+</div>
 
 {% if categories %}
 <nav class="reader-chips" aria-label="Categorías">
@@ -37,6 +64,8 @@
             {% if post.cover_image_path %}
             <img src="{{ storage_url(post.cover_image_path) }}" class="reader-item-cover" alt=""
                  {% if not lead %}loading="lazy"{% endif %}>
+            {% else %}
+            <span class="reader-item-cover reader-item-cover--empty" aria-hidden="true"></span>
             {% endif %}
             <div class="reader-item-text">
                 <p class="reader-meta">
@@ -45,7 +74,7 @@
                 </p>
                 <h2 class="reader-item-title">{{ p_title }}</h2>
                 {% if p_desc %}
-                <p class="reader-item-excerpt">{{ p_desc | truncate(260 if lead else 160) }}</p>
+                <p class="reader-item-excerpt">{{ p_desc | truncate(260 if lead else 140) }}</p>
                 {% endif %}
             </div>
         </a>
@@ -73,7 +102,7 @@
 {% endif %}
 
 {% else %}
-<p class="reader-empty">No hay publicaciones todavía. Vuelve pronto.</p>
+<p class="reader-empty">{% if search %}Ninguna publicación coincide con “{{ search }}”.{% else %}No hay publicaciones todavía. Vuelve pronto.{% endif %}</p>
 {% endif %}
 
 {% endblock %}

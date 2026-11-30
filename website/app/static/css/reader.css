@@ -233,35 +233,185 @@
     gap: 8px;
 }
 
-/* ── List ──────────────────────────────────────────────────────────────── */
+/* ── List header: intro on the left, live numbers on the right ──────── */
+
+.reader-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 48px;
+}
+
+.reader-hero-text {
+    flex: 1 1 520px;
+    max-width: 780px;
+}
+
+.reader-hero-note {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--mac-grey-6);
+}
+
+.reader-hero .reader-actions {
+    margin-top: 20px;
+}
+
+.reader-stats {
+    display: flex;
+    background: var(--mac-white);
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-flat-2);
+}
+
+/* column-reverse: the number reads first, the dt stays first for screen readers */
+.reader-stats > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 14px 22px;
+    text-align: center;
+}
+
+.reader-stats > div + div {
+    border-left: var(--divider);
+}
+
+.reader-stats dt {
+    font-family: var(--font-chrome);
+    font-size: var(--chrome-size);
+    font-weight: var(--chrome-weight);
+    text-transform: var(--chrome-case);
+    letter-spacing: 0.5px;
+    color: var(--mac-grey-6);
+}
+
+.reader-stats dd {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: var(--mac-black);
+    white-space: nowrap;
+}
+
+.reader-stats dd.reader-stat-small {
+    font-size: 16px;
+    line-height: 1.75; /* same box height as the 28px numbers */
+}
+
+@media (max-width: 640px) {
+    .reader-stats {
+        flex: 1 1 100%;
+    }
+
+    .reader-stats > div {
+        padding: 12px 8px;
+    }
+
+    .reader-stats dd {
+        font-size: 22px;
+    }
+}
+
+/* ── List: card grid (main/blog_list*.html, main/portfolio_list*.html) ── */
+
+/* list pages take 90% of the window so the grid has room (never under
+   1160px, so small laptops and phones get the full width); articles keep 760px */
+.reader-sheet--wide {
+    max-width: max(90%, 1160px);
+}
+
+.reader-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 28px;
+}
+
+.reader-search {
+    display: flex;
+    gap: 8px;
+    flex: 1 1 260px;
+    max-width: 440px;
+}
+
+.reader-search[hidden] {
+    display: none;
+}
+
+.reader-search input {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px; /* under 16px iOS zooms the page on focus */
+}
+
+.reader-count {
+    margin-left: auto;
+}
 
 .reader-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 28px;
+    margin-top: 16px;
 }
 
 .reader-list {
     list-style: none;
-    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+    margin-top: 24px;
 }
 
-.reader-item + .reader-item {
-    border-top: var(--divider);
+.reader-item {
+    display: flex;
+    min-width: 0;
+    background: var(--mac-white);
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-flat-2);
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* author display: flex would otherwise beat the hidden attribute (filters) */
+.reader-item[hidden] {
+    display: none;
+}
+
+.reader-item:hover,
+.reader-item:focus-within {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-flat-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reader-item {
+        transition: none;
+    }
+
+    .reader-item:hover,
+    .reader-item:focus-within {
+        transform: none;
+    }
 }
 
 /* The whole card is clickable: on the blog .reader-item-body is the link
    itself; on the portfolio the title link stretches over the card, so the
-   Visit/Source buttons can be links of their own (links can't nest).
-   row-reverse puts the thumbnail on the right. */
+   Visit/Source buttons can be links of their own (links can't nest). */
 .reader-item-body {
     position: relative;
     display: flex;
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    gap: 24px;
-    padding: 28px 0;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
     color: inherit;
     font-weight: normal;
     text-decoration: none;
@@ -269,27 +419,34 @@
 
 .reader-item-body:focus-visible {
     outline: var(--focus-ring);
-    outline-offset: var(--focus-offset);
+    outline-offset: calc(-1 * var(--focus-offset) - 2px);
 }
 
 .reader-item-text {
+    display: flex;
+    flex-direction: column;
     flex: 1;
     min-width: 0;
+    padding: 18px 20px 20px;
 }
 
 .reader-item-cover {
     flex: none;
     display: block;
-    width: 168px;
-    aspect-ratio: 4 / 3;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-tag);
+    border-bottom: var(--frame);
+}
+
+/* no cover: the theme's desktop pattern keeps every card the same shape */
+.reader-item-cover--empty {
+    background: var(--desktop-bg);
 }
 
 .reader-item-title {
     margin-top: 6px;
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1.25;
     color: var(--mac-black);
 }
@@ -306,9 +463,11 @@
     inset: 0;
 }
 
+/* margin-top: auto pins Visit/Source to the bottom of uneven cards */
 .reader-item-text .reader-actions {
     position: relative;
-    margin-top: 14px;
+    margin-top: auto;
+    padding-top: 16px;
 }
 
 .reader-item-body:hover .reader-item-title {
@@ -318,31 +477,39 @@
 
 .reader-item-excerpt {
     margin-top: 8px;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.6;
     color: var(--mac-grey-6);
 }
 
-.reader-item--lead .reader-item-body {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-}
-
-.reader-item--lead .reader-item-cover {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: var(--frame);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-flat-2);
+.reader-item--lead {
+    grid-column: 1 / -1;
 }
 
 .reader-item--lead .reader-item-title {
-    font-size: clamp(24px, 4vw, 30px);
+    font-size: clamp(24px, 3vw, 30px);
 }
 
 .reader-item--lead .reader-item-excerpt {
     font-size: 17px;
+}
+
+@media (min-width: 820px) {
+    .reader-item--lead .reader-item-body {
+        flex-direction: row;
+    }
+
+    .reader-item--lead .reader-item-cover {
+        width: 58%;
+        aspect-ratio: 16 / 10;
+        border-bottom: 0;
+        border-right: var(--frame);
+    }
+
+    .reader-item--lead .reader-item-text {
+        justify-content: center;
+        padding: 28px 32px;
+    }
 }
 
 .reader-pager {
@@ -775,13 +942,8 @@
         font-size: 16px;
     }
 
-    .reader-item-body {
+    .reader-list {
         gap: 16px;
-        padding: 22px 0;
-    }
-
-    .reader-item-cover {
-        width: 96px;
     }
 
     .reader-item-title {

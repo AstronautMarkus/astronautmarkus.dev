@@ -28,15 +28,17 @@ def portfolio_list():
 
     requested = request.args.get('tech', '').strip().lower()
     active_tech = requested if requested in counts else ''
-    if active_tech:
-        projects = [
-            p for p in projects
-            if any(tag['key'].lower() == active_tech for tag in tags_by_project[p.id])
-        ]
+    # Every project is rendered and the rest get `hidden`: list_filter.js re-filters
+    # in place, and without JS the ?tech= links still show the right subset.
+    visible = {
+        p.id for p in projects
+        if not active_tech or any(tag['key'].lower() == active_tech for tag in tags_by_project[p.id])
+    }
 
     return render_localized_template(
         'main/portfolio_list.html',
         projects=projects,
+        visible=visible,
         tags_by_project=tags_by_project,
         tech_filters=tech_filters,
         active_tech=active_tech,  # lowercase key; compare with tag.key|lower

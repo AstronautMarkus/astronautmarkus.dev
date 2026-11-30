@@ -43,7 +43,7 @@
     {% block bar_extra %}{% endblock %}
 </nav>
 
-<main class="reader-sheet" id="main">
+<main class="reader-sheet{% block sheet_class %}{% endblock %}" id="main">
     <div class="reader-main">
         {% block content %}{% endblock %}
     </div>

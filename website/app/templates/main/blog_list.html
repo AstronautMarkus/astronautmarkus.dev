@@ -3,16 +3,43 @@
 {% block title %}Blog{% if current_category %} · {{ current_category.name }}{% endif %}{% endblock %}
 {% block description %}Development notes, system deep-dives, and the occasional rant — AstronautMarkus.dev{% endblock %}
 {% block keywords %}blog, development, tech, python, flask, devops, linux, networking{% endblock %}
+{% block sheet_class %} reader-sheet--wide{% endblock %}
 
 {% block content %}
 
-<header>
-    {% if current_category %}
-    <p class="reader-kicker"><a href="{{ url_for('main.blog_list') }}">Blog</a></p>
+<header class="reader-hero">
+    <div class="reader-hero-text">
+        {% if current_category %}
+        <p class="reader-kicker"><a href="{{ url_for('main.blog_list') }}">Blog</a></p>
+        {% else %}
+        <p class="reader-kicker">AstronautMarkus.Dev · Blog</p>
+        {% endif %}
+        <h1 class="reader-title">{{ current_category.name if current_category else "Markus's Blog" }}</h1>
+        <p class="reader-lede">Development notes, system deep-dives, and the occasional rant.</p>
+        <p class="reader-hero-note">Write-ups on the things I build and the systems behind them. Search every post below, browse by category, or follow along through the RSS feed.</p>
+        <div class="reader-actions">
+            <a href="{{ url_for('main.blog_rss', lang=None if current_lang == 'en' else current_lang) }}" class="reader-chip reader-chip--primary"
+               type="application/rss+xml"><img src="{{ icon('rss.png') }}" alt="" class="nav-icon">Subscribe via RSS</a>
+        </div>
+    </div>
+    {% if total_posts %}
+    <dl class="reader-stats">
+        <div><dt>Posts</dt><dd>{{ total_posts }}</dd></div>
+        <div><dt>Categories</dt><dd>{{ categories|length }}</dd></div>
+        <div><dt>Latest post</dt><dd class="reader-stat-small"><time datetime="{{ latest_post_at.strftime('%Y-%m-%d') }}">{{ latest_post_at.strftime('%b %d, %Y') }}</time></dd></div>
+    </dl>
     {% endif %}
-    <h1 class="reader-title">{{ current_category.name if current_category else 'Blog' }}</h1>
-    <p class="reader-lede">Development notes, system deep-dives, and the occasional rant.</p>
 </header>
+
+<div class="reader-toolbar">
+    <form class="reader-search" role="search" method="get" action="{{ request.path }}">
+        <input type="search" name="q" value="{{ search }}" placeholder="Search posts…" aria-label="Search posts…">
+        <button type="submit">Search</button>
+    </form>
+    {% if search %}
+    <p class="reader-meta reader-count"><span>{{ pagination.total }} result{{ '' if pagination.total == 1 else 's' }} for “{{ search }}”</span><a href="{{ request.path }}">Clear</a></p>
+    {% endif %}
+</div>
 
 {% if categories %}
 <nav class="reader-chips" aria-label="Categories">
@@ -33,6 +60,8 @@
             {% if post.cover_image_path %}
             <img src="{{ storage_url(post.cover_image_path) }}" class="reader-item-cover" alt=""
                  {% if not lead %}loading="lazy"{% endif %}>
+            {% else %}
+            <span class="reader-item-cover reader-item-cover--empty" aria-hidden="true"></span>
             {% endif %}
             <div class="reader-item-text">
                 <p class="reader-meta">
@@ -41,7 +70,7 @@
                 </p>
                 <h2 class="reader-item-title">{{ post.title }}</h2>
                 {% if post.description %}
-                <p class="reader-item-excerpt">{{ post.description | truncate(260 if lead else 160) }}</p>
+                <p class="reader-item-excerpt">{{ post.description | truncate(260 if lead else 140) }}</p>
                 {% endif %}
             </div>
         </a>
@@ -69,7 +98,7 @@
 {% endif %}
 
 {% else %}
-<p class="reader-empty">No posts yet. Check back soon.</p>
+<p class="reader-empty">{% if search %}No posts match “{{ search }}”.{% else %}No posts yet. Check back soon.{% endif %}</p>
 {% endif %}
 
 {% endblock %}
