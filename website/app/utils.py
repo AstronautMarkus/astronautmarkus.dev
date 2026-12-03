@@ -255,15 +255,28 @@ def render_markdown(md: str) -> Markup:
 
 # ── Image shorthand expander ──────────────────────────────────────────────────
 
+# Code (fenced blocks, inline spans) is matched only so it is skipped: an @ there
+# is text like `ssh admin@10.20.20.1`, not a photo. Fences mirror render_markdown.
+_MEDIA_SHORTHAND = re.compile(
+    r'^(`{3,}).*?(?:^\1`*[ \t]*$|\Z)'
+    r'|^(~{3,}).*?(?:^\2~*[ \t]*$|\Z)'
+    r'|`[^`\n]+`'
+    r'|(!\[[^\]]*\]\()@([\w][\w.\-]*\.\w+)(?=\))',
+    re.MULTILINE | re.DOTALL,
+)
+
+
 def expand_media_shorthand(text: str, base_path: str) -> str:
     """
-    Replace ``@filename.ext`` shorthands in markdown with full /media/ URLs.
+    Replace ``@filename.ext`` shorthands in markdown images with full /media/ URLs.
 
     The raw markdown is stored as-is with the @ prefix. At serve time this
-    function rewrites every occurrence so the browser sees real URLs.
+    function rewrites them so the browser sees real URLs. Only the target of a
+    markdown image is touched; an @ anywhere else (text, links, inline code,
+    code blocks) is left as written.
 
-    Pattern matched:  @<filename>.<extension>
-    Expands to:       /media/<base_path>/<filename>.<extension>
+    Pattern matched:  ![alt](@<filename>.<extension>)
+    Expands to:       ![alt](/media/<base_path>/<filename>.<extension>)
 
     Example in the .md file (base_path='blog/posts/how-dns-works/images'):
         ![DNS Flow diagram](@dns-flow.png)
@@ -274,12 +287,11 @@ def expand_media_shorthand(text: str, base_path: str) -> str:
         ![Server setup](/media/blog/posts/how-dns-works/images/server-setup.jpg)
     """
     def _replace(m: re.Match) -> str:
-        filename = m.group(1)
-        path = f'{base_path}/{filename}'
-        return url_for('serve_media', file_path=path)
+        if m.group(3) is None:  # code block or inline code
+            return m.group(0)
+        return m.group(3) + url_for('serve_media', file_path=f'{base_path}/{m.group(4)}')
 
-    # Match @word[word/-/.]*.ext — must start with word char, must have extension
-    return re.sub(r'@([\w][\w\.\-]*\.\w+)', _replace, text)
+    return _MEDIA_SHORTHAND.sub(_replace, text)
 
 
 # ── Redirect targets ──────────────────────────────────────────────────────────
