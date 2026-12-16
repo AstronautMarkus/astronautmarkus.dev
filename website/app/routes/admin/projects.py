@@ -1,10 +1,14 @@
+from datetime import date
+
 from flask import flash, jsonify, redirect, render_template, request, url_for
 from flask_login import login_required
 from werkzeug.utils import secure_filename
 
 from app import db
 from app.i18n import t
-from app.models.models import PORTFOLIO_ROLES, PORTFOLIO_STATUSES, ExtraPortfolioImage, PortfolioProject
+from app.models.models import (
+    PORTFOLIO_CATEGORIES, PORTFOLIO_ROLES, PORTFOLIO_STATUSES, ExtraPortfolioImage, PortfolioProject,
+)
 from app.routes.admin import admin_bp
 from app.routes.admin.blog import _upload_ok, _wants_json
 from app.storage import storage
@@ -57,8 +61,24 @@ def _store_md(file, dest_path: str) -> bool:
     return True
 
 
+def _month(value: str):
+    """'YYYY-MM' from an <input type="month"> as the first day of that month; None when blank or malformed."""
+    try:
+        year, month = (int(part) for part in value.strip().split('-')[:2])
+        return date(year, month, 1)
+    except ValueError:
+        return None
+
+
+def _date_errors(form) -> list[str]:
+    started, finished = _month(form.get('started_on', '')), _month(form.get('finished_on', ''))
+    if started and finished and finished < started:
+        return [t('flash.project_dates_order')]
+    return []
+
+
 def _meta_fields(form) -> dict:
-    """Tech stack / status / role / featured from the project form, normalized for the model."""
+    """Tech stack / status / role / featured / category / client details from the project form, normalized for the model."""
     techs = []
     for name in form.get('tech_stack', '').split(','):
         name = name.strip()
@@ -66,7 +86,13 @@ def _meta_fields(form) -> dict:
             techs.append(name)
     status = form.get('status', '')
     role = form.get('role', '')
+    category = form.get('category', '')
     return {
+        'category': category if category in PORTFOLIO_CATEGORIES else 'software',
+        'client': form.get('client', '').strip()[:200] or None,
+        'location': form.get('location', '').strip()[:200] or None,
+        'started_on': _month(form.get('started_on', '')),
+        'finished_on': _month(form.get('finished_on', '')),
         'tech_stack': ', '.join(techs) or None,
         'status': status if status in PORTFOLIO_STATUSES else None,
         'role': role if role in PORTFOLIO_ROLES else None,
@@ -78,6 +104,7 @@ def _form_context(**context):
     return render_template(
         'admin/projects/form.html',
         tech_suggestions=known_tech_names(),
+        categories=PORTFOLIO_CATEGORIES,
         statuses=PORTFOLIO_STATUSES,
         roles=PORTFOLIO_ROLES,
         **context,
@@ -90,14 +117,25 @@ def _form_context(**context):
 @login_required
 def projects_list():
     q = request.args.get('q', '').strip()
+    category = request.args.get('category', '')
+    category = category if category in PORTFOLIO_CATEGORIES else ''
     page = max(request.args.get('page', 1, type=int), 1)
 
     query = PortfolioProject.query.order_by(PortfolioProject.created_at.desc())
     if q:
         query = query.filter(PortfolioProject.title.contains(q))
+    if category:
+        query = query.filter(PortfolioProject.category == category)
 
     pagination = query.paginate(page=page, per_page=PER_PAGE, error_out=False)
-    return render_template('admin/projects/list.html', pagination=pagination, projects=pagination.items, q=q)
+    return render_template(
+        'admin/projects/list.html',
+        pagination=pagination,
+        projects=pagination.items,
+        q=q,
+        category=category,
+        categories=PORTFOLIO_CATEGORIES,
+    )
 
 
 @admin_bp.post('/projects/bulk-delete')
@@ -148,6 +186,7 @@ def projects_create():
             errors.append(t('flash.en_md_rejected'))
         if has_es and not _upload_ok(request.files.get('markdown_file_es'), ALLOWED_MD, MAX_MD_BYTES):
             errors.append(t('flash.es_md_rejected'))
+        errors += _date_errors(request.form)
         if errors:
             return failed(errors)
 
@@ -219,8 +258,10 @@ def projects_edit(project_id):
 
     if request.method == 'POST':
         title = request.form.get('title', '').strip()
-        if not title:
-            flash(t('flash.title_required'), 'error')
+        errors = ([] if title else [t('flash.title_required')]) + _date_errors(request.form)
+        if errors:
+            for msg in errors:
+                flash(msg, 'error')
             return _form_context(project=project, extra_images=project.extra_images)
 
         has_es = request.form.get('has_es') == '1'

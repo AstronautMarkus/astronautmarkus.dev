@@ -2,7 +2,7 @@ from flask import abort, redirect, request, url_for
 
 from app import db
 from app.i18n import get_current_language, render_localized_template
-from app.models.models import PortfolioProject
+from app.models.models import PORTFOLIO_CATEGORIES, PortfolioProject
 from app.routes.main import main_bp
 from app.storage import storage
 from app.tech_stack import get_tags
@@ -26,13 +26,22 @@ def portfolio_list():
             entry['count'] += 1
     tech_filters = sorted(counts.values(), key=lambda tag: (-tag['count'], tag['name'].lower()))
 
+    # Only types that have projects get a chip, in PORTFOLIO_CATEGORIES order.
+    category_counts = {}
+    for p in projects:
+        category_counts[p.category] = category_counts.get(p.category, 0) + 1
+    category_filters = [(c, category_counts[c]) for c in PORTFOLIO_CATEGORIES if c in category_counts]
+
     requested = request.args.get('tech', '').strip().lower()
     active_tech = requested if requested in counts else ''
+    requested = request.args.get('category', '').strip().lower()
+    active_category = requested if requested in category_counts else ''
     # Every project is rendered and the rest get `hidden`: list_filter.js re-filters
-    # in place, and without JS the ?tech= links still show the right subset.
+    # in place, and without JS the ?category= / ?tech= links still show the right subset.
     visible = {
         p.id for p in projects
-        if not active_tech or any(tag['key'].lower() == active_tech for tag in tags_by_project[p.id])
+        if (not active_category or p.category == active_category)
+        and (not active_tech or any(tag['key'].lower() == active_tech for tag in tags_by_project[p.id]))
     }
 
     return render_localized_template(
@@ -42,6 +51,8 @@ def portfolio_list():
         tags_by_project=tags_by_project,
         tech_filters=tech_filters,
         active_tech=active_tech,  # lowercase key; compare with tag.key|lower
+        category_filters=category_filters,
+        active_category=active_category,
     )
 
 

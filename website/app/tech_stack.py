@@ -114,6 +114,46 @@ TECH_STACK = (
     )),
 )
 
+# Same shape as TECH_STACK, but only colors portfolio tags and feeds the admin
+# autocomplete: the About page never lists them. Move an entry up into
+# TECH_STACK to also show it there as a skill.
+PROJECT_TECHS = (
+    ('Networking', 'Redes', '#1565C0', (
+        ('Cisco', '#1BA0D7'),
+        ('MikroTik', '#293239'),
+        ('Ubiquiti', '#0559C9'),
+        ('UniFi', '#0559C9'),
+        ('pfSense', '#212121'),
+        ('OPNsense', '#D94F00'),
+        ('VLANs',),
+        ('Routing', None, 'Enrutamiento'),
+        ('Switching',),
+        ('Wi-Fi', '#2E7D32'),
+        ('WireGuard', '#88171A'),
+        ('Network Monitoring', None, 'Monitoreo de Red'),
+    )),
+    ('Cabling & Datacenter', 'Cableado & Datacenter', '#6D4C41', (
+        ('Structured Cabling', None, 'Cableado Estructurado'),
+        ('Cat6',),
+        ('Fiber Optics', None, 'Fibra Óptica'),
+        ('Patch Panels', None, 'Patch Panels'),
+        ('19" Rack', None, 'Rack 19"'),
+        ('Cable Management', None, 'Ordenamiento de Cables'),
+        ('UPS',),
+        ('PoE',),
+    )),
+    ('Servers & Storage', 'Servidores & Almacenamiento', '#37474F', (
+        ('Proxmox', '#E57000'),
+        ('VMware ESXi', '#607078'),
+        ('TrueNAS', '#0095D5'),
+        ('RAID',),
+        ('Windows Server', '#0078D4'),
+        ('Active Directory', '#0078D4'),
+        ('Backups', None, 'Respaldos'),
+        ('Hardware Repair', None, 'Reparación de Hardware'),
+    )),
+)
+
 
 def _luminance(hex_color: str) -> float:
     """WCAG relative luminance of a '#RRGGBB' color."""
@@ -132,14 +172,15 @@ def text_color(background: str) -> str:
 
 
 def known_tech_names() -> list[str]:
-    """English names of every tech in TECH_STACK, for admin autocompletion."""
-    return [tech[0] for _, _, _, techs in TECH_STACK for tech in techs]
+    """English names of every tech in TECH_STACK and PROJECT_TECHS, for admin autocompletion."""
+    return [tech[0] for _, _, _, techs in TECH_STACK + PROJECT_TECHS for tech in techs]
 
 
 def get_tags(names: list[str], lang: str) -> list[dict]:
     """Tags for `names` (English names, matched case-insensitively); unknown names get a neutral color."""
     known = {}
-    for group, localized in zip(TECH_STACK, get_tech_stack(lang)):
+    groups = TECH_STACK + PROJECT_TECHS
+    for group, localized in zip(groups, _localize(groups, lang)):
         for tech, tag in zip(group[3], localized['tags']):
             known[tech[0].lower()] = {'key': tech[0], **tag}
     fallback_bg = '#546E7A'
@@ -152,8 +193,12 @@ def get_tags(names: list[str], lang: str) -> list[dict]:
 
 def get_tech_stack(lang: str) -> list[dict]:
     """TECH_STACK localized for `lang`, with each tag's background and text color resolved."""
+    return _localize(TECH_STACK, lang)
+
+
+def _localize(stack, lang: str) -> list[dict]:
     groups = []
-    for title_en, title_es, default_color, techs in TECH_STACK:
+    for title_en, title_es, default_color, techs in stack:
         tags = []
         for tech in techs:
             name, color, name_es = (tech + (None, None))[:3]

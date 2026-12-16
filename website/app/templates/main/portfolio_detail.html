@@ -19,7 +19,7 @@
 {% block bar_extra %}<div class="read-progress" id="read-progress" aria-hidden="true"></div>{% endblock %}
 
 {% block content %}
-{% from "main/_portfolio_macros.html" import badges, tag_list %}
+{% from "main/_portfolio_macros.html" import badges, facts, tag_list %}
 
 <article class="article" data-copy="Copy" data-copied="Copied!">
 
@@ -28,6 +28,7 @@
         <h1 class="reader-title">{{ project.title }}</h1>
         {% if project.description %}<p class="reader-lede">{{ project.description }}</p>{% endif %}
         {{ badges(project) }}
+        {{ facts(project) }}
         {{ tag_list(tags) }}
         {% if project.project_url or project.github_repo_url %}
         <div class="reader-actions">
@@ -63,10 +64,10 @@
 
     {% if project.extra_images %}
     <section class="article-gallery">
-        <h2 class="reader-section-title">Project screenshots</h2>
+        <h2 class="reader-section-title">{{ 'Project screenshots' if project.is_software else 'Project photos' }}</h2>
         <div class="article-gallery-grid">
             {% for img in project.extra_images %}
-            <img src="{{ storage_url(img.image_path) }}" alt="Screenshot {{ loop.index }}" class="modal-image"
+            <img src="{{ storage_url(img.image_path) }}" alt="{{ 'Screenshot' if project.is_software else 'Photo' }} {{ loop.index }}" class="modal-image"
                  data-modal-group="portfolio-images" loading="lazy">
             {% endfor %}
         </div>

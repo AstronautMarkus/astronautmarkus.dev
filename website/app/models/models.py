@@ -24,7 +24,8 @@ class User(UserMixin, db.Model):
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
 
-PORTFOLIO_STATUSES = ('production', 'development', 'archived')
+PORTFOLIO_CATEGORIES = ('software', 'infrastructure', 'networking', 'hardware')
+PORTFOLIO_STATUSES = ('production', 'development', 'completed', 'archived')
 PORTFOLIO_ROLES = ('solo', 'team', 'lead')
 
 
@@ -50,7 +51,18 @@ class PortfolioProject(db.Model):
     status = db.Column(db.String(20), nullable=True)
     role = db.Column(db.String(20), nullable=True)
     featured = db.Column(db.Boolean, nullable=False, default=False, server_default='0')
+    # One of PORTFOLIO_CATEGORIES: code, or hands-on work such as racks, networks and servers.
+    category = db.Column(db.String(20), nullable=False, default='software', server_default='software')
+    # Mostly for on-site jobs; all optional. Dates keep only year and month (day is always 1).
+    client = db.Column(db.String(200), nullable=True)
+    location = db.Column(db.String(200), nullable=True)
+    started_on = db.Column(db.Date, nullable=True)
+    finished_on = db.Column(db.Date, nullable=True)
     created_at = db.Column(db.DateTime, nullable=False, default=db.func.current_timestamp())
+
+    @property
+    def is_software(self):
+        return self.category == 'software'
 
     @property
     def tech_list(self):

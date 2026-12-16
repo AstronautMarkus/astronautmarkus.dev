@@ -1,19 +1,19 @@
 {% extends "base/reader.html" %}
 
 {% block title %}Portfolio{% endblock %}
-{% block description %}Web, mobile, and desktop projects built by AstronautMarkus.dev.{% endblock %}
-{% block keywords %}portfolio, projects, web development, python, flask, react{% endblock %}
+{% block description %}Software, infrastructure and networking projects built by AstronautMarkus.dev.{% endblock %}
+{% block keywords %}portfolio, projects, web development, python, flask, react, infrastructure, networking, servers{% endblock %}
 {% block sheet_class %} reader-sheet--wide{% endblock %}
 
 {% block content %}
-{% from "main/_portfolio_macros.html" import badges, tag_list %}
+{% from "main/_portfolio_macros.html" import badges, facts, tag_list %}
 
 <header class="reader-hero">
     <div class="reader-hero-text">
         <p class="reader-kicker">AstronautMarkus.Dev · Portfolio</p>
         <h1 class="reader-title">Portfolio &amp; Projects by Marcos R.</h1>
-        <p class="reader-lede">Web pages, applications, and personal projects I've built over time.</p>
-        <p class="reader-hero-note">Each card opens a full write-up with the tech stack, my role and where the project stands today. Search by name or filter by technology to find something specific.</p>
+        <p class="reader-lede">Web pages, applications, infrastructure and networking work I've built over time.</p>
+        <p class="reader-hero-note">Each card opens a full write-up with the tech stack, my role and where the project stands today. Search by name or filter by type and technology to find something specific.</p>
         <div class="reader-actions">
             {% if cv_url %}
             <a href="{{ cv_url }}" class="reader-chip reader-chip--primary"><img
@@ -43,24 +43,36 @@
        data-one="1 project" data-many="{n} projects">{{ visible|length }} project{{ '' if visible|length == 1 else 's' }}</p>
 </div>
 
+{% if category_filters|length > 1 %}
+<nav class="reader-chips reader-chips--types" aria-label="{{ t('portfolio.category_filter_label') }}">
+    <a href="{{ url_for('main.portfolio_list', tech=active_tech or none) }}" class="reader-chip" data-filter-category=""
+       {% if not active_category %}aria-current="page"{% endif %}>{{ t('portfolio.filter_all') }}</a>
+    {% for category, count in category_filters %}
+    <a href="{{ url_for('main.portfolio_list', category=category, tech=active_tech or none) }}" class="reader-chip" data-filter-category="{{ category }}"
+       {% if active_category == category %}aria-current="page"{% endif %}>{{ t('portfolio.category.' ~ category) }} <span class="reader-chip-count">{{ count }}</span></a>
+    {% endfor %}
+</nav>
+{% endif %}
+
 {% if tech_filters %}
 <nav class="reader-chips" aria-label="{{ t('portfolio.filter_label') }}">
-    <a href="{{ url_for('main.portfolio_list') }}" class="reader-chip" data-filter-tech=""
+    <a href="{{ url_for('main.portfolio_list', category=active_category or none) }}" class="reader-chip" data-filter-tech=""
        {% if not active_tech %}aria-current="page"{% endif %}>{{ t('portfolio.filter_all') }}</a>
     {% for tag in tech_filters %}
-    <a href="{{ url_for('main.portfolio_list', tech=tag.key) }}" class="reader-chip" data-filter-tech="{{ tag.key|lower }}"
+    <a href="{{ url_for('main.portfolio_list', tech=tag.key, category=active_category or none) }}" class="reader-chip" data-filter-tech="{{ tag.key|lower }}"
        {% if active_tech == tag.key|lower %}aria-current="page"{% endif %}>{{ tag.name }} <span class="reader-chip-count">{{ tag.count }}</span></a>
     {% endfor %}
 </nav>
 {% endif %}
 
-<ol class="reader-list" data-filter-list data-active="{{ active_tech }}">
+<ol class="reader-list" data-filter-list data-active="{{ active_tech }}" data-active-category="{{ active_category }}">
     {% for project in projects %}
     {% set tags = tags_by_project[project.id] %}
     {% set lead = loop.first and project.featured %}
     <li class="reader-item{% if lead %} reader-item--lead{% endif %}"
         data-tech="|{{ tags|map(attribute='key')|map('lower')|join('|') }}|"
-        data-search="{{ [project.title, project.description or '', tags|map(attribute='name')|join(' ')]|join(' ')|lower }}"
+        data-category="{{ project.category }}"
+        data-search="{{ [project.title, project.description or '', project.client or '', project.location or '', tags|map(attribute='name')|join(' ')]|join(' ')|lower }}"
         {% if project.id not in visible %}hidden{% endif %}>
         <div class="reader-item-body">
             {% if project.image_path %}
@@ -75,6 +87,7 @@
                 {% if project.description %}
                 <p class="reader-item-excerpt">{{ project.description | truncate(260 if lead else 140) }}</p>
                 {% endif %}
+                {{ facts(project) }}
                 {{ tag_list(tags) }}
                 {% if project.project_url or project.github_repo_url %}
                 <div class="reader-actions">

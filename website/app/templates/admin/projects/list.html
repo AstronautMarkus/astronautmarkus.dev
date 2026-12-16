@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% from "admin/_macros.html" import pagination_bar, search_bar %}
+{% from "admin/_macros.html" import pagination_bar %}
 
 {% block title %}{{ t('projects.title') }}{% endblock %}
 {% block page_title %}{{ t('projects.title') }}{% endblock %}
@@ -9,7 +9,27 @@
 {% endblock %}
 
 {% block content %}
-{{ search_bar('admin.projects_list', q, placeholder=t('projects.search_ph')) }}
+<form method="get" action="{{ url_for('admin.projects_list') }}" class="admin-filter-bar">
+  <div class="form-group">
+    <label for="q">{{ t('common.search') }}</label>
+    <input type="text" id="q" name="q" value="{{ q }}" placeholder="{{ t('projects.search_ph') }}">
+  </div>
+  <div class="form-group">
+    <label for="category">{{ t('projects.category') }}</label>
+    <select id="category" name="category">
+      <option value="">{{ t('projects.all_categories') }}</option>
+      {% for value in categories %}
+      <option value="{{ value }}" {{ 'selected' if category == value else '' }}>{{ t('portfolio.category.' ~ value) }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="admin-filter-bar-actions">
+    <button type="submit" class="btn btn-primary btn-sm">{{ t('common.filter') }}</button>
+    {% if q or category %}
+    <a href="{{ url_for('admin.projects_list') }}" class="btn btn-ghost btn-sm">{{ t('common.clear') }}</a>
+    {% endif %}
+  </div>
+</form>
 
 <div class="card">
   {% if projects %}
@@ -24,6 +44,7 @@
           <th style="width:16px"><input type="checkbox" id="select-all"></th>
           <th style="width:52px">{{ t('blog.cover') }}</th>
           <th>{{ t('common.title') }}</th>
+          <th>{{ t('projects.category') }}</th>
           <th>{{ t('projects.project_col') }}</th>
           <th>{{ t('projects.github') }}</th>
           <th>{{ t('common.created') }}</th>
@@ -49,6 +70,7 @@
           <span class="lang-badge lang-badge-en">EN</span>
           {% if p.has_es %}<span class="lang-badge lang-badge-es">ES</span>{% endif %}
         </td>
+        <td data-label="{{ t('projects.category') }}" style="font-size:0.8rem">{{ t('portfolio.category.' ~ p.category) }}</td>
         <td data-label="{{ t('projects.project_col') }}">
           {% if p.project_url %}
             <a href="{{ p.project_url }}" target="_blank" rel="noopener noreferrer"
@@ -80,11 +102,11 @@
       </tbody>
     </table>
   </form>
-  {{ pagination_bar(pagination, 'admin.projects_list', q=q) }}
+  {{ pagination_bar(pagination, 'admin.projects_list', q=q, category=category) }}
   {% else %}
   <p class="empty-state">
-    {% if q %}
-    {{ t('projects.no_match', q=q) }} <a href="{{ url_for('admin.projects_list') }}">{{ t('common.clear_search') }}</a>
+    {% if q or category %}
+    {{ t('projects.no_match', q=q or t('portfolio.category.' ~ category)) }} <a href="{{ url_for('admin.projects_list') }}">{{ t('common.clear_search') }}</a>
     {% else %}
     {{ t('projects.no_projects') }}
     <a href="{{ url_for('admin.projects_create') }}">{{ t('projects.create_first') }}</a>

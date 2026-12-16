@@ -73,6 +73,9 @@
           {% endif %}
           <input type="file" id="markdown_file" name="markdown_file" accept=".md,.markdown">
           <span class="form-hint">{{ t('projects.md_hint') }}</span>
+          <span class="form-hint">{{ t('projects.case_study_hint') }}
+            <a href="{{ url_for('static', filename='templates/case_study_en.md') }}" download>{{ t('projects.case_study_download') }}</a>
+          </span>
         </div>
       </div>
 
@@ -110,6 +113,9 @@
             {% endif %}
             <input type="file" id="markdown_file_es" name="markdown_file_es" accept=".md,.markdown">
             <span class="form-hint">.md o .markdown — máx. 2 MB</span>
+            <span class="form-hint">¿Proyecto de infraestructura o redes?
+              <a href="{{ url_for('static', filename='templates/case_study_es.md') }}" download>Descarga la plantilla de caso de estudio</a>
+            </span>
           </div>
         </div>
       </div>
@@ -131,11 +137,52 @@
         </div>
         <input type="file" id="cover_image" name="cover_image" accept="image/*">
         <span class="form-hint">JPG, PNG, WebP, GIF — max 5 MB</span>
+        <span class="form-hint form-hint-warning">{{ t('projects.photo_privacy_hint') }}</span>
       </div>
     </section>
 
     <!-- ── 3. Details ───────────────────────────────────────── -->
-    <section class="wizard-panel" data-step="2" data-done="#project_url, #github_repo_url, #tech_stack, #status, #role">
+    <section class="wizard-panel" data-step="2" data-done="#category, #client, #location, #started_on, #finished_on, #project_url, #github_repo_url, #tech_stack, #status, #role">
+      <div class="form-group">
+        <label for="category">{{ t('projects.category') }}</label>
+        <select id="category" name="category">
+          {% for value in categories %}
+          <option value="{{ value }}" {{ 'selected' if (project.category if is_edit else 'software') == value else '' }}>{{ t('portfolio.category.' ~ value) }}</option>
+          {% endfor %}
+        </select>
+        <span class="form-hint">{{ t('projects.category_hint') }}</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="client">{{ t('projects.client') }}</label>
+          <input type="text" id="client" name="client" maxlength="200"
+                 value="{{ project.client if is_edit and project.client else '' }}"
+                 placeholder="{{ t('projects.client_ph') }}">
+        </div>
+        <div class="form-group">
+          <label for="location">{{ t('projects.location') }}</label>
+          <input type="text" id="location" name="location" maxlength="200"
+                 value="{{ project.location if is_edit and project.location else '' }}"
+                 placeholder="Santiago, Chile">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="started_on">{{ t('projects.started_on') }}</label>
+          <input type="month" id="started_on" name="started_on"
+                 value="{{ project.started_on.strftime('%Y-%m') if is_edit and project.started_on else '' }}">
+        </div>
+        <div class="form-group">
+          <label for="finished_on">{{ t('projects.finished_on') }}</label>
+          <input type="month" id="finished_on" name="finished_on"
+                 value="{{ project.finished_on.strftime('%Y-%m') if is_edit and project.finished_on else '' }}">
+          <span class="form-hint">{{ t('projects.finished_on_hint') }}</span>
+        </div>
+      </div>
+      <span class="form-hint">{{ t('projects.client_hint') }}</span>
+
       <div class="form-row">
         <div class="form-group">
           <label for="project_url">{{ t('projects.project_url') }}</label>
@@ -206,6 +253,7 @@
     <!-- ── 4. Gallery (extra images) ────────────────────────── -->
     <section class="wizard-panel" data-step="3" data-done=".img-item:not(.img-item-pending)">
       <div id="ajax-flash-container"></div>
+      <p class="form-hint form-hint-warning">{{ t('projects.photo_privacy_hint') }}</p>
       {% if is_edit %}
       <span class="form-hint">{{ t('projects.extra_images_hint') }}</span>
       <div class="img-grid" id="extra-img-grid">

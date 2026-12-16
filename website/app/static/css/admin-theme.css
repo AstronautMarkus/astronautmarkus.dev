@@ -583,7 +583,8 @@ tr.row-unread:hover { background: var(--c-primary-soft); }
 /* ── Filter bar ──────────────────────────────────────────────────────────── */
 .admin-filter-bar { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px; }
 .admin-filter-bar .form-group { flex: 0 0 180px; margin: 0; }
-.admin-filter-bar .form-group input { padding: 5px 8px; font-size: 11px; }
+.admin-filter-bar .form-group input,
+.admin-filter-bar .form-group select { padding: 5px 8px; font-size: 11px; }
 .admin-filter-bar-actions { display: flex; gap: 6px; padding-bottom: 1px; }
 .admin-filter-bar-summary { margin-left: auto; padding-bottom: 1px; color: var(--c-muted); font-size: 11px; align-self: flex-end; }
 
@@ -596,7 +597,7 @@ tr.row-unread:hover { background: var(--c-primary-soft); }
 label { font-size: 10.5px; font-weight: 700; color: var(--c-ink-soft); text-transform: uppercase; letter-spacing: .04em; }
 
 input[type="text"], input[type="url"], input[type="email"], input[type="date"],
-input[type="datetime-local"], input[type="number"], input[type="file"],
+input[type="month"], input[type="datetime-local"], input[type="number"], input[type="file"],
 textarea, select {
     background: var(--c-surface);
     border: 1px solid var(--c-border-strong);
@@ -616,6 +617,8 @@ input:focus, textarea:focus, select:focus {
 input[readonly], input:disabled, select:disabled { background: var(--c-surface-2); color: var(--c-muted); }
 textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
 .form-hint { font-size: 11px; color: var(--c-muted); }
+.form-hint-warning { color: var(--c-warning-dark); }
+.form-hint-warning::before { content: "⚠ "; }
 .text-required { color: var(--c-danger); margin-left: 2px; }
 
 @media (max-width: 768px) {

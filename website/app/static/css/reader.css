@@ -582,6 +582,32 @@
     background: #F9A825;
 }
 
+.portfolio-badge.status-completed::before {
+    background: #1E88E5;
+}
+
+/* non-software types: a bar on the left tells them apart at a glance */
+.portfolio-badge[class*="category-"] {
+    border-left: 4px solid var(--category-color, var(--mac-grey-6));
+}
+
+.portfolio-badge.category-infrastructure { --category-color: #6D4C41; }
+.portfolio-badge.category-networking     { --category-color: #1565C0; }
+.portfolio-badge.category-hardware       { --category-color: #37474F; }
+
+/* client · location · dates, under the badges (markup in facts()) */
+.portfolio-facts {
+    margin-top: 8px;
+}
+
+.portfolio-fact-label {
+    font-weight: bold;
+}
+
+.reader-chips--types + .reader-chips {
+    margin-top: 10px;
+}
+
 /* each technology's own brand colours, from app/tech_stack.py */
 .portfolio-tag {
     padding: 2px 8px;
@@ -612,6 +638,12 @@
     margin-top: 20px;
     padding-top: 14px;
     border-top: var(--divider);
+}
+
+.article-head .reader-meta.portfolio-facts {
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: 0;
 }
 
 .article-cover {
