@@ -4,17 +4,19 @@
    and font comes from the theme tokens (tokens.css), so each theme
    reshapes it on its own. */
 
-/* a roomier pane than the 15px of the other pages: these are long reads */
+/* Same type scale as the rest of the window (its zoom adds 10%): small
+   chrome text, 13px body, titles in the 15-26px range. A bit more padding
+   than the 15px of other pages, since these are long reads. */
 .main-content--reader {
-    padding: 36px 40px 48px;
+    padding: 24px 28px 36px;
     color: var(--mac-black);
-    font-size: 17px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.65;
 }
 
 /* lists use the whole pane; an article keeps a readable measure in its middle */
 .main-content--reader > .article {
-    max-width: 760px;
+    max-width: 600px;
     margin: 0 auto;
 }
 
@@ -62,7 +64,7 @@
 }
 
 .reader-title {
-    font-size: clamp(30px, 6vw, 42px);
+    font-size: 26px;
     line-height: 1.12;
     letter-spacing: -0.015em;
     color: var(--mac-black);
@@ -74,13 +76,13 @@
     display: block;
     width: 72px;
     height: 5px;
-    margin-top: 16px;
+    margin-top: 12px;
     background: var(--accent-stripe);
 }
 
 .reader-lede {
-    margin-top: 12px;
-    font-size: 18px;
+    margin-top: 10px;
+    font-size: 14px;
     line-height: 1.5;
     color: var(--mac-grey-6);
 }
@@ -170,8 +172,8 @@
 }
 
 .reader-hero-note {
-    margin-top: 10px;
-    font-size: 16px;
+    margin-top: 8px;
+    font-size: 12px;
     line-height: 1.6;
     color: var(--mac-grey-6);
 }
@@ -194,7 +196,7 @@
     flex: 1;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    padding: 14px 22px;
+    padding: 10px 16px;
     text-align: center;
 }
 
@@ -213,7 +215,7 @@
 
 .reader-stats dd {
     margin: 0;
-    font-size: 28px;
+    font-size: 20px;
     font-weight: bold;
     line-height: 1.2;
     color: var(--mac-black);
@@ -221,8 +223,8 @@
 }
 
 .reader-stats dd.reader-stat-small {
-    font-size: 16px;
-    line-height: 1.75; /* same box height as the 28px numbers */
+    font-size: 13px;
+    line-height: 1.85; /* same box height as the 20px numbers */
 }
 
 @media (max-width: 640px) {
@@ -235,7 +237,7 @@
     }
 
     .reader-stats dd {
-        font-size: 22px;
+        font-size: 18px;
     }
 }
 
@@ -246,7 +248,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 16px;
-    margin-top: 28px;
+    margin-top: 20px;
 }
 
 .reader-search {
@@ -263,7 +265,7 @@
 .reader-search input {
     flex: 1;
     min-width: 0;
-    font-size: 16px; /* under 16px iOS zooms the page on focus */
+    font-size: 12px; /* 16px on phones (below): under that iOS zooms on focus */
 }
 
 .reader-count {
@@ -280,9 +282,9 @@
 .reader-list {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: 24px;
-    margin-top: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+    margin-top: 16px;
 }
 
 .reader-item {
@@ -342,7 +344,7 @@
     flex-direction: column;
     flex: 1;
     min-width: 0;
-    padding: 18px 20px 20px;
+    padding: 14px 16px 16px;
 }
 
 .reader-item-cover {
@@ -361,7 +363,7 @@
 
 .reader-item-title {
     margin-top: 6px;
-    font-size: 20px;
+    font-size: 15px;
     line-height: 1.25;
     color: var(--mac-black);
 }
@@ -391,8 +393,8 @@
 }
 
 .reader-item-excerpt {
-    margin-top: 8px;
-    font-size: 15px;
+    margin-top: 6px;
+    font-size: 12px;
     line-height: 1.6;
     color: var(--mac-grey-6);
 }
@@ -402,11 +404,11 @@
 }
 
 .reader-item--lead .reader-item-title {
-    font-size: clamp(24px, 3vw, 30px);
+    font-size: 19px;
 }
 
 .reader-item--lead .reader-item-excerpt {
-    font-size: 17px;
+    font-size: 13px;
 }
 
 @media (min-width: 820px) {
@@ -415,15 +417,15 @@
     }
 
     .reader-item--lead .reader-item-cover {
-        width: 58%;
-        aspect-ratio: 16 / 10;
+        width: 50%;
+        aspect-ratio: 16 / 9;
         border-bottom: 0;
         border-right: var(--frame);
     }
 
     .reader-item--lead .reader-item-text {
         justify-content: center;
-        padding: 28px 32px;
+        padding: 20px 24px;
     }
 }
 
@@ -525,8 +527,8 @@
 
 /* each technology's own brand colours, from app/tech_stack.py */
 .portfolio-tag {
-    padding: 2px 8px;
-    font-size: 13px;
+    padding: 1px 6px;
+    font-size: 11px;
     font-weight: bold;
     line-height: 1.5;
     color: var(--tag-fg, var(--mac-black));
@@ -546,12 +548,12 @@
 /* ── Article ───────────────────────────────────────────────────────────── */
 
 .article-head {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 .article-head .reader-meta {
-    margin-top: 20px;
-    padding-top: 14px;
+    margin-top: 16px;
+    padding-top: 10px;
     border-top: var(--divider);
 }
 
@@ -566,7 +568,7 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    margin-bottom: 36px;
+    margin-bottom: 24px;
     border: var(--frame);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-flat-2);
@@ -580,7 +582,7 @@
    moves it to the top of the sidebar, where it stays in view while the
    content pane scrolls. */
 .article-toc {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 .article-toc .panel-box {
@@ -596,7 +598,7 @@
     max-height: 50vh;
     overflow-y: auto;
     padding: 6px 0;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.4;
     scrollbar-width: thin;
 }
@@ -765,8 +767,8 @@
 }
 
 .prose pre {
-    padding: 16px 18px;
-    font-size: 14px;
+    padding: 12px 14px;
+    font-size: 12px;
     line-height: 1.6;
 }
 
@@ -851,8 +853,22 @@
 /* ── Small screens ─────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
+    /* no window zoom on phones: a step up so text stays comfortable */
     .main-content--reader {
-        padding: 28px 16px 32px;
+        padding: 24px 16px 32px;
+        font-size: 15px;
+    }
+
+    .reader-title {
+        font-size: 24px;
+    }
+
+    .reader-search input {
+        font-size: 16px;
+    }
+
+    .reader-hero-note {
+        font-size: 13px;
     }
 
     /* the page scrolls the browser window here, so the bar sticks to it */
@@ -865,18 +881,14 @@
 
 @media (max-width: 640px) {
     .reader-lede {
-        font-size: 16px;
-    }
-
-    .reader-list {
-        gap: 16px;
+        font-size: 15px;
     }
 
     .reader-item-title {
-        font-size: 19px;
+        font-size: 17px;
     }
 
     .reader-item-excerpt {
-        font-size: 15px;
+        font-size: 14px;
     }
 }

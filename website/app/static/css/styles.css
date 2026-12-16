@@ -237,6 +237,18 @@ a:hover {
     cursor: pointer;
 }
 
+/* the other .main-nav links are flex items (blockified); the toggle sits one
+   level down inside .nav-dropdown, so it must be made a block too or it lines
+   up on the text baseline and hangs a couple of pixels lower */
+.main-nav .nav-dropdown {
+    display: flex;
+    flex-direction: column; /* on phones the open menu flows below the toggle */
+}
+
+.main-nav .nav-dropdown-toggle {
+    display: block;
+}
+
 .nav-caret {
     font-size: 8px;
     margin-left: 2px;
