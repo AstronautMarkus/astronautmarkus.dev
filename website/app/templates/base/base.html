@@ -57,8 +57,10 @@
 
 <body class="{% block body_class %}{% endblock %}">
 
-    {# base/blog.html swaps this whole window for its reading layout #}
     {% block page %}
+    {# top-level section of this page, so the main nav can mark it as current #}
+    {% set ep = request.endpoint or '' %}
+    {% set nav_section = 'portfolio' if ep.startswith('main.portfolio') else 'blog' if ep.startswith('main.blog') and ep != 'main.blog_rss' else 'gallery' if ep.startswith('main.gallery') else 'about' if ep == 'main.about_me' else 'home' if ep == 'main.home' else 'contact' if ep.startswith('contact.') else '' %}
     <div class="page-wrapper">
         <div class="rainbow-bar" aria-hidden="true"></div>
         <div class="header-top-nav">
@@ -85,22 +87,22 @@
         </header>
 
         <nav class="main-nav">
-            <a href="{{ url_for('main.home') }}"><img src="{{ icon('house.png') }}"
+            <a href="{{ url_for('main.home') }}"{% if nav_section == 'home' %} aria-current="page"{% endif %}><img src="{{ icon('house.png') }}"
                     alt="" class="nav-icon">{% if current_lang == 'en' %}Home{% else %}Inicio{% endif %}</a>
-            <a href="{{ url_for('main.about_me') }}"><img
+            <a href="{{ url_for('main.about_me') }}"{% if nav_section == 'about' %} aria-current="page"{% endif %}><img
                     src="{{ icon('vcard.png') }}" alt="" class="nav-icon">{% if
                 current_lang == 'en' %}About Me{% else %}Sobre Mí{% endif
                 %}</a>
-            <a href="{{ url_for('main.portfolio_list') }}"><img
+            <a href="{{ url_for('main.portfolio_list') }}"{% if nav_section == 'portfolio' %} aria-current="page"{% endif %}><img
                     src="{{ icon('briefcase.png') }}" alt="" class="nav-icon">{% if
                 current_lang == 'en' %}Portfolio{% else %}Portafolio{% endif %}</a>
-            <a href="{{ url_for('main.gallery_list') }}"><img
+            <a href="{{ url_for('main.gallery_list') }}"{% if nav_section == 'gallery' %} aria-current="page"{% endif %}><img
                     src="{{ icon('photos.png') }}" alt="" class="nav-icon">{% if
                 current_lang == 'en' %}Image Gallery{% else %}Galería de Imágenes{% endif %}</a>
-            <a href="{{ url_for('main.blog_list') }}"><img
+            <a href="{{ url_for('main.blog_list') }}"{% if nav_section == 'blog' %} aria-current="page"{% endif %}><img
                     src="{{ icon('newspaper.png') }}" alt="" class="nav-icon">{% if
                 current_lang == 'en' %}Blog{% else %}Blog{% endif %}</a>
-            <a href="{{ url_for('contact.contact') }}"><img
+            <a href="{{ url_for('contact.contact') }}"{% if nav_section == 'contact' %} aria-current="page"{% endif %}><img
                     src="{{ icon('email.png') }}" alt="" class="nav-icon">{% if
                 current_lang == 'en' %}Contact Me{% else %}Contáctame{% endif %}</a>
             <div class="nav-dropdown">
@@ -199,9 +201,10 @@
 
             </aside>
 
-            <main class="main-content">
+            <main class="main-content{% block main_class %}{% endblock %}" id="main">
                 {% block content %}{% endblock %}
             </main>
+            {% block window_extra %}{% endblock %}
         </div>
 
         <footer>

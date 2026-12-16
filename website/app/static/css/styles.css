@@ -28,7 +28,8 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
+    html,
+    .main-content {
         scroll-behavior: auto;
     }
 }
@@ -68,14 +69,30 @@ a:hover {
             var(--mac-grey-2) 8px 16px);
 }
 
+/* The whole site is one retro window. It started as a fixed 920px box; now it
+   grows with the screen up to --window-max and fills the viewport's height,
+   so the content scrolls inside it like an app window. zoom keeps the
+   original 10% bump, so widths and heights are divided by it to land on
+   real screen pixels. */
 .page-wrapper {
-    width: 920px;
+    --window-zoom: 1.1;
+    --window-max: 1240px;
+    --window-gap: 20px;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--window-max), calc((100vw - 2 * var(--window-gap)) / var(--window-zoom)));
+    height: calc((100vh - 2 * var(--window-gap)) / var(--window-zoom));
+    min-height: 560px;
     background-color: var(--mac-white);
     border: var(--frame);
     box-shadow: var(--shadow-flat-3);
-    zoom: 1.1;
+    zoom: var(--window-zoom);
     border-radius: var(--radius-card);
     overflow: clip;
+}
+
+.page-wrapper > * {
+    flex-shrink: 0;
 }
 
 .header-top-nav {
@@ -111,13 +128,16 @@ a:hover {
     color: var(--select-text);
 }
 
-/* Every banner image is 2418x416: the aspect ratio shows it uncropped */
+/* Every banner image is 2418x416: the aspect ratio shows it uncropped. On a
+   wide window the height stops growing and the art is cropped at the sides
+   instead, so the banner never eats the content area. */
 .header-main {
     aspect-ratio: 2418 / 416;
+    max-height: 180px;
     background-image: var(--banner-image);
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 100% 100%;
+    background-size: cover;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -203,6 +223,12 @@ a:hover {
     text-decoration: none;
 }
 
+.main-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
 .nav-dropdown {
     position: relative;
 }
@@ -279,12 +305,14 @@ a:hover {
 
 .content-container {
     position: relative;
+    flex: 1 1 auto; /* beats .page-wrapper > * above: this is the part that gives */
+    min-height: 0;
     background: var(--mac-grey-1);
 }
 
 .sidebar {
     width: 250px;
-    height: calc(70vh - 50px);
+    height: 100%;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -376,6 +404,7 @@ a:hover {
     bottom: 0;
     padding: 15px;
     overflow-y: auto;
+    scroll-behavior: smooth;
     background: var(--mac-white);
     scrollbar-width: thin;
     scrollbar-color: var(--scroll-thumb) var(--scroll-track);
@@ -575,18 +604,20 @@ hr {
 }
 
 /* ── Responsive shell ──────────────────────────────────────────────────────
-   Everything above this point is the original fixed 920px desktop window,
-   untouched. Below 768px we turn it into a normal single-column page: the
+   Everything above this point is the desktop window. Below 768px it turns
+   into a normal single-column page that scrolls the browser window: the
    sidebar drops below the main content instead of sitting beside it, and
-   the nav wraps instead of overflowing. Nothing here overrides a rule
-   outside a max-width query, so desktop rendering never changes. */
+   the nav wraps instead of overflowing. */
 @media (max-width: 768px) {
     body {
         padding: 0;
     }
 
     .page-wrapper {
+        display: block;
         width: 100%;
+        height: auto;
+        min-height: 0;
         zoom: 1;
         border-radius: 0;
     }
@@ -594,6 +625,7 @@ hr {
     /* too narrow for the full-height banner: let the text set the height and crop the art */
     .header-main {
         aspect-ratio: auto;
+        max-height: none;
         background-size: cover;
         padding: 12px;
     }
@@ -697,6 +729,7 @@ hr {
         order: 1;
         position: static;
         overflow-y: visible;
+        scroll-behavior: auto;
     }
 
     footer {

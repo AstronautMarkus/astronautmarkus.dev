@@ -1,115 +1,36 @@
-/* ── Reading layout (templates/base/reader.html): blog + portfolio ─────────
-   Replaces the 920px window on these pages with a sticky bar and a centered
-   sheet sized for reading. Every colour, line, radius and font comes from
-   the theme tokens (tokens.css), so each theme reshapes it on its own.
-   Theme stylesheets load after this file: selectors that must beat a
-   theme's rule of the same specificity are doubled up (.main-nav.reader-bar). */
+/* ── Reading styles (templates/base/reader.html): blog + portfolio ─────────
+   These pages sit in the same window as the rest of the site; this file
+   only styles what goes inside .main-content. Every colour, line, radius
+   and font comes from the theme tokens (tokens.css), so each theme
+   reshapes it on its own. */
 
-.reader-body {
-    display: block;
-    padding: 0;
-}
-
-/* ── Bar ───────────────────────────────────────────────────────────────── */
-
-.main-nav.reader-bar {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    /* lines the bar's contents up with the 760px sheet below it */
-    padding: 6px max(16px, calc((100% - 760px) / 2));
-    /* the theme's header rule (rainbow on System 7), as under every panel header */
-    border-bottom: var(--bar-rule);
-    border-image: var(--bar-rule-image);
-}
-
-.reader-bar-group {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-}
-
-.main-nav.reader-bar a {
-    white-space: nowrap;
-}
-
-.main-nav.reader-bar .reader-brand {
-    font-family: var(--font-wordmark);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.reader-brand-icon {
-    display: none;
-}
-
-.main-nav.reader-bar a[aria-current="page"] {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-}
-
-/* on the bar's top edge, so it never covers the rule along the bottom */
-.read-progress {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 3px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    pointer-events: none;
-}
-
-/* ── Sheet ─────────────────────────────────────────────────────────────── */
-
-.reader-sheet {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    max-width: 760px;
-    min-height: 100vh;
-    margin: 0 auto;
-    padding: 48px 40px 24px;
-    background: var(--mac-white);
-    border-inline: var(--frame);
-    box-shadow: var(--shadow-flat-3);
+/* a roomier pane than the 15px of the other pages: these are long reads */
+.main-content--reader {
+    padding: 36px 40px 48px;
     color: var(--mac-black);
     font-size: 17px;
     line-height: 1.7;
 }
 
-.reader-main {
-    flex: 1;
-    padding-bottom: 56px;
+/* lists use the whole pane; an article keeps a readable measure in its middle */
+.main-content--reader > .article {
+    max-width: 760px;
+    margin: 0 auto;
 }
 
-.reader-foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 16px;
-    border-top: var(--divider);
-    font-family: var(--font-chrome);
-    font-size: var(--chrome-size);
-    font-weight: var(--chrome-weight);
-    text-transform: var(--chrome-case);
-    color: var(--mac-grey-6);
-}
-
-.reader-foot a {
-    color: var(--link);
+/* sits on the top edge of the content pane, over its scroll (base.html
+   puts it in .content-container, next to .main-content) */
+.read-progress {
+    position: absolute;
+    top: 0;
+    left: 250px;
+    right: 0;
+    z-index: 2;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
 }
 
 /* ── Shared pieces ─────────────────────────────────────────────────────── */
@@ -244,7 +165,7 @@
 }
 
 .reader-hero-text {
-    flex: 1 1 520px;
+    flex: 1 1 420px;
     max-width: 780px;
 }
 
@@ -319,12 +240,6 @@
 }
 
 /* ── List: card grid (main/blog_list*.html, main/portfolio_list*.html) ── */
-
-/* list pages take 90% of the window so the grid has room (never under
-   1160px, so small laptops and phones get the full width); articles keep 760px */
-.reader-sheet--wide {
-    max-width: max(90%, 1160px);
-}
 
 .reader-toolbar {
     display: flex;
@@ -661,8 +576,9 @@
     cursor: zoom-in;
 }
 
-/* Table of contents: a collapsible panel above the text; on wide screens
-   it hangs in the margin right of the sheet and follows the reader. */
+/* Table of contents: a collapsible panel above the text. On desktop reader.js
+   moves it to the top of the sidebar, where it stays in view while the
+   content pane scrolls. */
 .article-toc {
     margin-bottom: 32px;
 }
@@ -713,25 +629,26 @@
     font-weight: bold;
 }
 
-/* 760px sheet + 24px gap + 220px panel on each side, plus a scrollbar */
-@media (min-width: 1300px) {
-    .article-toc {
-        position: absolute;
-        top: 48px;
-        bottom: 24px;
-        left: calc(100% + 24px);
-        width: 220px;
-        margin: 0;
-    }
+.sidebar > .article-toc {
+    flex-shrink: 0;
+    margin-bottom: 15px;
+}
 
-    .article-toc .panel-box {
-        position: sticky;
-        top: 64px;
-    }
+.sidebar > .article-toc #toc-list {
+    max-height: 45vh;
+    font-size: 12px;
+}
 
-    #toc-list {
-        max-height: calc(100vh - 140px);
-    }
+.sidebar > .article-toc #toc-list a {
+    padding: 3px 8px;
+}
+
+.sidebar > .article-toc #toc-list [data-depth="1"] a {
+    padding-left: 18px;
+}
+
+.sidebar > .article-toc #toc-list [data-depth="2"] a {
+    padding-left: 28px;
 }
 
 /* ── Prose (rendered markdown) ─────────────────────────────────────────── */
@@ -748,8 +665,8 @@
 .prose :is(h1, h2, h3, h4, h5, h6) {
     line-height: 1.25;
     color: var(--mac-black);
-    /* clears the sticky bar when jumped to from the table of contents */
-    scroll-margin-top: 72px;
+    /* a little air above a heading jumped to from the table of contents */
+    scroll-margin-top: 16px;
 }
 
 .prose > :is(h1, h2) {
@@ -934,42 +851,19 @@
 /* ── Small screens ─────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
-    .reader-sheet {
-        padding: 28px 16px 20px;
-        border-inline: 0;
-        box-shadow: none;
+    .main-content--reader {
+        padding: 28px 16px 32px;
     }
 
-    /* styles.css turns .main-nav dropdowns into in-flow rows on mobile;
-       in this one-line bar the theme menu keeps floating instead */
-    .main-nav.reader-bar .nav-dropdown.open {
-        width: auto;
-    }
-
-    .main-nav.reader-bar .nav-dropdown-menu {
-        position: absolute;
-        width: auto;
-        min-width: 190px;
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow-flat-2);
+    /* the page scrolls the browser window here, so the bar sticks to it */
+    .read-progress {
+        position: fixed;
+        left: 0;
+        z-index: 40;
     }
 }
 
 @media (max-width: 640px) {
-    .reader-bar .theme-label,
-    .reader-bar-text {
-        display: none;
-    }
-
-    /* a house icon stands in for the wordmark so Portfolio/Blog keep their labels */
-    .reader-brand-text {
-        display: none;
-    }
-
-    .reader-brand-icon {
-        display: inline;
-    }
-
     .reader-lede {
         font-size: 16px;
     }
