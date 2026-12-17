@@ -37,7 +37,7 @@ Public site:
 - MySpace-style profile page
 - Proyectadas (personal reflections), Beercat project page
 - Extras: PDF generator, QR generator (client-side only, nothing stored or proxied), embeddable SVG widget cards
-- Themes: default, Mac OS X, Cyberpunk, Gensokyo and Windows 95, with a theme picker and a weekly theme calendar that rotates automatically
+- Themes: Rainbow (default), Aqua, Cyberpunk, Gensokyo, 95, USSOCOM, Devil and Seven, with a theme picker and a weekly theme calendar that rotates automatically
 - Localized 404 / 500 pages, SEO meta tags, Open Graph, sitemap and robots.txt
 
 Admin panel:

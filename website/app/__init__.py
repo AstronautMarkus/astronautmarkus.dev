@@ -33,9 +33,11 @@ PRESIGNED_URL_CACHE_TTL = PRESIGNED_URL_TTL - 60 * 10
 # Public site skins: name -> switcher label. Each theme owns
 # static/images/icons/<name>/ (its theme-logo.png plus any icon overrides) and,
 # except the default, static/css/themes/<name>.css loaded last over tokens.css.
-THEMES            = {'system7': 'System 7', 'macosx': 'Mac OS X', 'cyberpunk': 'Cyberpunk', 'gensokyo': 'Gensokyo', 'win95': '95', 'socom': 'SOCOM', 'dmc': 'Devil'}
+# Labels name a look, never a trademark: the keys stay as they were so saved
+# theme cookies, stylesheets and icon folders keep working.
+THEMES            = {'system7': 'Rainbow', 'macosx': 'Aqua', 'cyberpunk': 'Cyberpunk', 'gensokyo': 'Gensokyo', 'win95': '95', 'socom': 'USSOCOM', 'dmc': 'Devil', 'win7': 'Seven'}
 # Header art per theme (under static/images/, or CDN_URL/images/ when set)
-THEME_BANNERS     = {'system7': 'banner.png', 'macosx': 'banner-aqua.png', 'cyberpunk': 'banner-cyberpunk.png', 'gensokyo': 'banner-gensokyo.png', 'win95': 'banner-95.png', 'socom': 'banner-socom.png', 'dmc': 'banner-dmc.png'}
+THEME_BANNERS     = {'system7': 'banner.png', 'macosx': 'banner-aqua.png', 'cyberpunk': 'banner-cyberpunk.png', 'gensokyo': 'banner-gensokyo.png', 'win95': 'banner-95.png', 'socom': 'banner-socom.png', 'dmc': 'banner-dmc.png', 'win7': 'banner-win7.png'}
 THEME_COOKIE_NAME = 'theme'
 DEFAULT_THEME     = 'system7'
 # A picked theme is remembered for a week, then the visitor goes back to the weekly rotation.
@@ -64,7 +66,13 @@ def create_app():
 	@login_manager.user_loader
 	def load_user(user_id):
 		from app.models.models import User
-		return db.session.get(User, int(user_id))
+		# A session or remember cookie can carry an ID this app never issued
+		# (another app on the same host, e.g. any localhost port, shares its
+		# cookies). Flask-Login treats None as "not logged in".
+		try:
+			return db.session.get(User, int(user_id))
+		except (TypeError, ValueError):
+			return None
 
 	# Two reverse-proxy hops in front of gunicorn: Caddy (edge, public-facing)
 	# -> Apache2 (lab-01). Each hop appends its own IP to X-Forwarded-For,

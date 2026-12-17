@@ -1,0 +1,392 @@
+/* Seven: Windows 7 Aero. Frosted-glass window frame over a deep blue
+   desktop, glossy caption buttons, the Explorer command bar for the menu,
+   Control Panel blue headings and a glass taskbar as the footer. Loaded
+   after every other stylesheet when the theme cookie is "win7". Mostly
+   token overrides; the rules at the bottom are the glass and the caption
+   buttons that tokens alone can't express. */
+:root {
+    /* the cool greys of Explorer and the Control Panel */
+    --mac-white: #ffffff;
+    --mac-grey-1: #f1f5fb;
+    --mac-grey-2: #e3eaf4;
+    --mac-grey-3: #cfdbea;
+    --mac-grey-4: #a0afc3;
+    --mac-grey-5: #7a8ba3;
+    --mac-grey-6: #3c4a5e;
+    --mac-black: #1e1e1e;
+
+    --w7-heading: #1e3287;   /* Control Panel headings */
+    --w7-link: #0066cc;
+    --w7-glass: rgba(150, 190, 230, 0.55);
+    --w7-glass-edge: rgba(20, 40, 70, 0.75);
+    /* hot (hover) and pressed items, as in Explorer and every list view */
+    --w7-hot: linear-gradient(#f4f9ff, #e1effd 50%, #cfe5fc 51%, #e0effd);
+    --w7-hot-border: #7eb4ea;
+    --w7-pressed: linear-gradient(#d6e8fc, #c1dcfb 50%, #a9cff9 51%, #c4ddfb);
+    --w7-pressed-border: #569de5;
+    /* the default push-button and its hover glow */
+    --w7-button: linear-gradient(#f2f2f2, #ebebeb 50%, #dddddd 51%, #cfcfcf);
+    --w7-button-hot: linear-gradient(#eaf6fd, #d9f0fc 50%, #bee6fd 51%, #a7d9f5);
+    --w7-button-border: #707070;
+    --w7-button-hot-border: #3c7fb1;
+
+    --shadow-flat-1: 0 1px 1px rgba(0, 30, 80, 0.15);
+    --shadow-flat-2: 0 2px 6px rgba(0, 30, 80, 0.18);
+    --shadow-flat-3: 0 12px 36px rgba(0, 10, 40, 0.6);
+    --radius-button: 3px;
+
+    /* Segoe UI where it exists (Windows); Arimo is already loaded elsewhere */
+    --font-chrome: 'Segoe UI', 'Selawik', Tahoma, 'Arimo', Arial, sans-serif;
+    --font-body: 'Segoe UI', 'Selawik', Tahoma, 'Arimo', Arial, sans-serif;
+    --font-mono: Consolas, 'Lucida Console', ui-monospace, monospace;
+    --font-wordmark: 'Segoe UI', 'Selawik', Tahoma, 'Arimo', Arial, sans-serif;
+
+    /* theme layer */
+    --line: #a0afc3;
+    --frame: 1px solid #8e9fb6;
+    --radius-card: 4px;
+    --radius-tag: 3px;
+    --radius-field: 2px;
+    --card-inset: 0px;
+    --divider: 1px solid var(--mac-grey-2);
+
+    --chrome-case: none;
+    --chrome-size: 12px;
+    --chrome-weight: normal;
+    --bar-bg: linear-gradient(#fdfeff, #edf2fa);
+    --bar-rule: 1px solid #c3d0e2;
+    --bar-rule-image: none;
+    --titlebar-bg: transparent;
+    /* Explorer's command bar */
+    --toolbar-bg: linear-gradient(#f7fafe, #e4ecf7 50%, #d9e4f2 51%, #e3ebf6);
+    --sidebar-bg: linear-gradient(#f6f9fd, #e9eff8);
+
+    --button-bg: var(--w7-button);
+    --button-accent: 1px solid var(--w7-button-border);
+    --select-bg: var(--w7-hot);
+    --select-text: #000000;
+    --badge-bg: #2a5fa8;
+    --link: var(--w7-link);
+    --accent: #2b78d1;
+    --icon-rendering: pixelated;
+    --focus-ring: 1px dotted #000000;
+    --focus-offset: 1px;
+    --scroll-thumb: #bccbde;
+    --scroll-thumb-hover: #9fb5d2;
+    --scroll-track: #f0f0f0;
+
+    /* a deep blue desktop with soft light sweeping across it */
+    --desktop-bg:
+        linear-gradient(165deg, transparent 38%, rgba(255, 255, 255, 0.10) 46%, transparent 56%),
+        linear-gradient(150deg, transparent 52%, rgba(160, 220, 255, 0.10) 60%, transparent 70%),
+        radial-gradient(ellipse at 50% 40%, #4aa3e6 0%, #1c69bb 35%, #0d3e86 70%, #06264f 100%) fixed;
+    /* the gradient shows through until/unless the banner image loads */
+    --banner-image: var(--banner-art), linear-gradient(#5fb0ee, #1d6fc4 55%, #0b438f);
+    /* the green progress bar of every Windows 7 copy dialog */
+    --accent-stripe: linear-gradient(#b8f2ad, #5ad744 50%, #2fb51a 51%, #6fdc5c);
+}
+
+.rainbow-bar {
+    display: none;
+}
+
+/* ── The window: Aero glass frame around an opaque client area ─────────── */
+
+.page-wrapper {
+    padding: 0 7px 7px;
+    background:
+        linear-gradient(115deg, rgba(255, 255, 255, 0.35) 0 18%, transparent 18% 34%,
+            rgba(255, 255, 255, 0.18) 34% 37%, transparent 37% 70%, rgba(255, 255, 255, 0.12) 70% 72%, transparent 72%),
+        var(--w7-glass);
+    border: 1px solid var(--w7-glass-edge);
+    border-radius: 8px 8px 5px 5px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), var(--shadow-flat-3);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* every pane inside the glass gets the thin dark client edge */
+.header-main,
+.main-nav,
+.content-container {
+    border-left: 1px solid var(--w7-glass-edge);
+    border-right: 1px solid var(--w7-glass-edge);
+}
+
+/* Title bar: on the glass, glowing caption text, caption buttons at the right */
+.header-top-nav {
+    position: relative;
+    min-height: 28px;
+    padding: 5px 118px 5px 4px;
+    color: #000000;
+    border-bottom: 0;
+    text-shadow: 0 0 8px #ffffff, 0 0 3px #ffffff;
+}
+
+/* the links are padded pills here, so plain inline text (the "Choose a theme"
+   hint) sat lower than them: one flex row centres everything. Phones keep the
+   grid styles.css gives this bar. */
+@media (min-width: 769px) {
+    .header-top-nav {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .header-top-nav .theme-hint {
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+.header-top-nav::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20'%3E %3Cdefs%3E %3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4f8fc' stop-opacity='.85'/%3E%3Cstop offset='.48' stop-color='%23cddcee' stop-opacity='.7'/%3E%3Cstop offset='.52' stop-color='%23a6bdd9' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23d2e2f4' stop-opacity='.85'/%3E%3C/linearGradient%3E %3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23eab3a4'/%3E%3Cstop offset='.48' stop-color='%23d9785e'/%3E%3Cstop offset='.52' stop-color='%23c23a1b'/%3E%3Cstop offset='1' stop-color='%23e07f5f'/%3E%3C/linearGradient%3E %3C/defs%3E %3Cpath d='M.5 0V15.5a4 4 0 0 0 4 4H54.5V0' fill='url(%23g)' stroke='%233b4e66'/%3E %3Cpath d='M27.5 0V19.5' stroke='%233b4e66'/%3E %3Cpath d='M54.5 0V19.5H95.5a4 4 0 0 0 4-4V0' fill='url(%23r)' stroke='%233b4e66'/%3E %3Crect x='9.5' y='11.5' width='9' height='3' fill='%23fff' stroke='%232b3a4e'/%3E %3Crect x='36.5' y='5.5' width='10' height='8' fill='none' stroke='%232b3a4e' stroke-width='3'/%3E %3Crect x='36.5' y='5.5' width='10' height='8' fill='none' stroke='%23fff' stroke-width='1.4'/%3E %3Cpath d='M72 5.5l7 7m0-7l-7 7' stroke='%232b3a4e' stroke-width='4' stroke-linecap='round'/%3E %3Cpath d='M72 5.5l7 7m0-7l-7 7' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E %3C/svg%3E") no-repeat;
+    pointer-events: none;
+}
+
+.header-top-nav a,
+.header-top-nav a.active {
+    color: #000000;
+}
+
+.header-top-nav > a,
+.header-top-nav .nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+}
+
+.header-top-nav > a:hover,
+.header-top-nav .nav-dropdown-toggle:hover {
+    background: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #000000;
+}
+
+.header-top-nav a.active {
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(40, 70, 110, 0.45);
+}
+
+.header-top-nav .nav-dropdown-menu a {
+    text-shadow: none;
+}
+
+.header-main {
+    border-top: 1px solid var(--w7-glass-edge);
+    border-bottom: 1px solid var(--w7-glass-edge);
+}
+
+.logo-title {
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 0 14px rgba(0, 40, 100, 0.85), 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.logo-subtitle {
+    letter-spacing: 2px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ── Command bar (main nav) ─────────────────────────────────────────────── */
+
+.main-nav {
+    padding: 4px 6px;
+    border-bottom: 1px solid #a5b7d0;
+}
+
+.main-nav a {
+    margin: 0 1px;
+    padding: 2px 10px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #1e395b;
+}
+
+.main-nav a:hover,
+.menu-list a:hover,
+.nav-dropdown-menu a:hover {
+    background: var(--w7-hot);
+    border-color: var(--w7-hot-border);
+    color: #000000;
+}
+
+.main-nav a[aria-current="page"] {
+    text-decoration: none;
+    background: var(--w7-pressed);
+    border-color: var(--w7-pressed-border);
+}
+
+/* menus: the white context-menu box with the hot item highlight */
+.nav-dropdown-menu {
+    padding: 3px;
+    background: #f5f6f7;
+    border: 1px solid #979797;
+    border-radius: 0;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.nav-dropdown-menu a {
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #000000;
+}
+
+/* ── Sidebar and panels: navigation pane, Control Panel groups ───────────── */
+
+.sidebar {
+    border-right: 1px solid #a5b7d0;
+}
+
+.panel-header {
+    color: var(--w7-heading);
+    font-weight: normal;
+}
+
+.menu-list li {
+    border-bottom-color: transparent;
+}
+
+.menu-list a {
+    margin: 1px 2px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+}
+
+/* ── Footer: the glass taskbar ──────────────────────────────────────────── */
+
+footer {
+    align-items: center;
+    padding: 6px 15px;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.12) 51%, rgba(0, 0, 0, 0.05)),
+        rgba(16, 36, 66, 0.88);
+    border: 1px solid rgba(0, 0, 0, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0 0 3px 3px;
+    color: #ffffff;
+    font-size: 11px;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+}
+
+footer a {
+    color: #bfe2ff;
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+
+button,
+input[type="submit"],
+input[type="button"],
+.audio-btn {
+    background: var(--w7-button);
+    color: #000000;
+    border: 1px solid var(--w7-button-border);
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    font-family: var(--font-chrome);
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.audio-btn:hover {
+    background: var(--w7-button-hot);
+    border-color: var(--w7-button-hot-border);
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active {
+    background: linear-gradient(#e5f4fc, #c4e5f6 50%, #98d1ef 51%, #68b3db);
+    border-color: #2c628b;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    transform: none;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+input[type="tel"],
+textarea,
+select {
+    border: 1px solid #abadb3;
+    border-top-color: #8e9399;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+    border-color: #7eb4ea;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #569de5;
+    outline: none;
+}
+
+html::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #f3f6fa, #dbe3ee 50%, #cbd6e6 51%, #d9e2ee);
+    border: 1px solid #9aabc3;
+    border-radius: 3px;
+}
+
+/* ── Phones: no glass frame, the client area fills the screen ─────────── */
+
+@media (max-width: 768px) {
+    .page-wrapper {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .header-main,
+    .main-nav,
+    .content-container {
+        border-left: 0;
+        border-right: 0;
+    }
+
+    .header-top-nav {
+        padding-right: 8px;
+    }
+
+    .header-top-nav::after {
+        content: none;
+    }
+}
+
+/* GitHub contribution chart: the Aero blues, from pale glass to deep glass */
+.gh-days::after {
+    content: none;
+}
+
+.gh-cal i {
+    border: 0;
+    border-radius: 2px;
+    background: #e8eef6;
+    box-shadow: inset 0 0 0 1px rgba(30, 60, 110, 0.12);
+}
+
+.gh-cal i[data-l="1"] { background: linear-gradient(rgba(255, 255, 255, 0.55), transparent 55%) #a9d3f5; }
+.gh-cal i[data-l="2"] { background: linear-gradient(rgba(255, 255, 255, 0.5), transparent 55%) #5eaee9; }
+.gh-cal i[data-l="3"] { background: linear-gradient(rgba(255, 255, 255, 0.45), transparent 55%) #2a7fd0; }
+.gh-cal i[data-l="4"] { background: linear-gradient(rgba(255, 255, 255, 0.4), transparent 55%) #0f4c9c; }
