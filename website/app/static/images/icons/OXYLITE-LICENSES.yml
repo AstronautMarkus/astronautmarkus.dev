@@ -1,0 +1,419 @@
+# License entries from Oxylite Icons v1.3.0 (licenses.yml), only for the icons
+# this site uses. Each "# name.svg" comment is the file name here; the entry
+# below it is the Oxylite file it was copied from.
+---
+# administrator.svg
+- apps/system-users.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: im-user.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# application_view_list.svg
+- actions/view-list.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: application-exit.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: text-plain.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# arrow_refresh.svg
+- actions/view-refresh.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: edit-redo.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# book_addresses.svg
+- mimetypes/x-office-address-book.svg:
+    license: GPL-2.0-or-later
+    based_on:
+      - file: org.gnome.Devhelp.svg
+        url: https://gitlab.gnome.org/GNOME/devhelp/-/tree/gnome-3-14/data/icons
+        license: GPL-2.0-or-later
+# book_open.svg
+- devices/ebook-reader.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: smartphone.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: text-plain.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# brain.svg
+- actions/help-about.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: help-about.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# briefcase.svg
+- places/folder-documents.svg:
+    license: LGPL-3.0
+    based_on:
+      - file: folders.svg
+        url: https://github.com/GNOME/adwaita-icon-theme/tree/gnome-3-13/src/fullcolor
+        license: LGPL-3.0
+      - file: text-plain.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - url: https://github.com/LibreOffice/core/blob/8900a3469e1263280ffc052993ef34e3a4bcd4bc/sysui/desktop/icons/hicolor/scalable/apps/writer.svg
+        license: LGPL-3.0-or-later
+# bullet_arrow_right.svg
+- actions/go-next.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: go-down.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# calendar.svg
+- apps/evolution-calendar.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: office-calendar.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# category.svg
+- mimetypes/x-office-drawing.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: text-plain.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - url: https://github.com/LibreOffice/core/blob/8900a3469e1263280ffc052993ef34e3a4bcd4bc/sysui/desktop/icons/hicolor/scalable/apps/draw.svg
+        license: LGPL-3.0-or-later
+# chart_line.svg
+- actions/office-chart-line.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: office-chart-line.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# computer_error.svg
+- actions/application-exit.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: application-exit.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# cross.svg
+- ui/window-close.svg:
+    license: LGPL-2.0-or-later or CC-BY-SA-4.0
+# dashboard.svg
+- apps/utilities-system-monitor.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: utilities-system-monitor.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: utilities-terminal.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# door_out.svg
+- actions/system-log-out.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: system-log-out.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# download_for_linux.svg
+- apps/system-software-install.svg:
+    license: GPL-3.0-or-later
+    based_on:
+      - url: https://commons.wikimedia.org/wiki/File:NewTux.svg
+        license: GPL-2.0-or-later
+        attribution: lewing@isc.tamu.edu Larry Ewing and The GIMP
+      - file: go-up.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# ecommerce_server.svg
+- places/network-server.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: network-server.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# email.svg
+- apps/evolution-mail.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: mail-unread.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# email_open.svg
+- actions/mail-mark-read.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: mail-unread.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: text-plain.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# external.svg
+- emblems/emblem-symbolic-link.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: emblem-link.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# house.svg
+- actions/go-home.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: go-down.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: go-home.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# information.svg
+- actions/help-about.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: help-about.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# layer.svg
+- apps/preferences-desktop-theme.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: draw-brush.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: video-display.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# medal_award_gold.svg
+- actions/games-highscores.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: games-highscores.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# medal_gold_blue.svg
+- emotes/emote-love.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: emotes.svg
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# newspaper.svg
+- apps/akregator.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: akregator.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# note.svg
+- apps/evolution-memos.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: knotes.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: view-pim-notes.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# open_source.svg
+- mimetypes/package-x-generic.svg:
+    license: LGPL-3.0
+    based_on:
+      - file: packages.svg
+        url: https://github.com/GNOME/adwaita-icon-theme/tree/gnome-3-13/src/fullcolor
+        license: LGPL-3.0
+# page_white_acrobat.svg
+- mimetypes/application-pdf.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: application-pdf.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: text-plain.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# pencil.svg
+- actions/document-edit.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: document-edit.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# photos.svg
+- places/folder-pictures.svg:
+    license: LGPL-3.0
+    based_on:
+      - file: folders.svg
+        url: https://github.com/GNOME/adwaita-icon-theme/tree/gnome-3-13/src/fullcolor
+        license: LGPL-3.0
+      - file: preferences-desktop-wallpaper.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# plus_button.svg
+- actions/value-increase.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: list-add.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# prohibition_button.svg
+- actions/process-stop.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: process-stop.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# qr.svg
+- actions/view-barcode-qr.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: view-barcode-qr.svg
+        url: https://github.com/KDE/breeze-icons
+        license: LGPL-3.0-or-later
+# quill.svg
+- apps/accessories-text-editor.svg:
+    license: LGPL-3.0
+    based_on:
+      - file: accessories-text-editor.svg
+        url: https://github.com/GNOME/adwaita-icon-theme/tree/gnome-3-13/src/fullcolor
+        license: LGPL-3.0
+# resultset_next.svg
+- actions/go-next.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: go-down.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# resultset_previous.svg
+- actions/go-previous.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: go-down.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# rocket.svg
+- actions/system-run.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: applications-system.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: system-run.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# rss.svg
+- mimetypes/application-rss+xml.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: application-rss+xml.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: text-plain.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# server.svg
+- places/network-server.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: network-server.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# server_database.svg
+- places/network-server-database.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: server-database.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: network-server.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# servers.svg
+- apps/preferences-system-network.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: network-workgroup.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# share.svg
+- apps/preferences-system-sharing.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: network-server.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+      - file: preferences-network-sharing.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# shop_network.svg
+- status/globe.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: network-workgroup.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# three_tags.svg
+- actions/tag.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: mail-tagged.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# tick_circle_frame.svg
+- actions/dialog-ok.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: dialog-ok.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# timeline.svg
+- apps/org.gnome.Settings-screen-time.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: edit-clear-history.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# toolbox.svg
+- categories/applications-utilities.svg:
+    license: LGPL-2.0-or-later or CC-BY-SA-4.0
+# vcard.svg
+- mimetypes/x-office-address-book.svg:
+    license: GPL-2.0-or-later
+    based_on:
+      - file: org.gnome.Devhelp.svg
+        url: https://gitlab.gnome.org/GNOME/devhelp/-/tree/gnome-3-14/data/icons
+        license: GPL-2.0-or-later
+# warning.svg
+- actions/dialog-warning.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: dialog-warning.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# wrench.svg
+- actions/configure.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: configure.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# monitor.svg
+- devices/video-display.svg:
+    license: LGPL-3.0-or-later
+    based_on:
+      - file: video-display.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
+# update.svg
+- apps/system-software-update.svg:
+    license: GPL-3.0-or-later
+    based_on:
+      - url: https://commons.wikimedia.org/wiki/File:NewTux.svg
+        license: GPL-2.0-or-later
+        attribution: lewing@isc.tamu.edu Larry Ewing and The GIMP
+      - file: edit-redo.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later

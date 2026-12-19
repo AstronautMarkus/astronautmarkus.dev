@@ -34,11 +34,11 @@
         <div class="reader-actions">
             {% if project.project_url %}
             <a href="{{ project.project_url }}" class="reader-chip reader-chip--primary" target="_blank" rel="noopener noreferrer"><img
-                    src="{{ icon('rocket.png') }}" alt="" class="nav-icon">Visit project</a>
+                    src="{{ icon('rocket.svg') }}" alt="" class="nav-icon">Visit project</a>
             {% endif %}
             {% if project.github_repo_url %}
             <a href="{{ project.github_repo_url }}" class="reader-chip" target="_blank" rel="noopener noreferrer"><img
-                    src="{{ icon('open_source.png') }}" alt="" class="nav-icon">View source</a>
+                    src="{{ icon('open_source.svg') }}" alt="" class="nav-icon">View source</a>
             {% endif %}
         </div>
         {% endif %}

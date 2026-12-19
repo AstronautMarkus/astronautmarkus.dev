@@ -33,8 +33,6 @@ PRESIGNED_URL_CACHE_TTL = PRESIGNED_URL_TTL - 60 * 10
 BANNER_IMAGE = 'hello-banner.jpg'
 # Page backdrop photo (under static/images/, or CDN_URL/images/ when set)
 BACKGROUND_IMAGE = 'metalheart_179.jpg'
-# Every icon() lookup resolves to this one set under static/images/icons/
-ICON_SET     = 'aero'
 
 db             = SQLAlchemy()
 migrate        = Migrate()
@@ -240,7 +238,7 @@ def create_app():
 	@app.context_processor
 	def inject_globals():
 		def icon(name):
-			return url_for('static', filename=f'images/icons/{ICON_SET}/{name}')
+			return url_for('static', filename=f'images/icons/{name}')
 
 		return {
 			'current_year': datetime.now().year,

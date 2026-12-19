@@ -20,7 +20,7 @@
         <p class="reader-hero-note">Reseñas sobre lo que construyo y los sistemas que hay detrás. Busca en todas las publicaciones, navega por categoría o síguelas por RSS.</p>
         <div class="reader-actions">
             <a href="{{ url_for('main.blog_rss', lang=None if current_lang == 'en' else current_lang) }}" class="reader-chip reader-chip--primary"
-               type="application/rss+xml"><img src="{{ icon('rss.png') }}" alt="" class="nav-icon">Suscribirse por RSS</a>
+               type="application/rss+xml"><img src="{{ icon('rss.svg') }}" alt="" class="nav-icon">Suscribirse por RSS</a>
         </div>
     </div>
     {% if total_posts %}

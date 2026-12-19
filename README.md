@@ -4,7 +4,7 @@ Personal website of Marcos Reyes (AstronautMarkus). This README documents the **
 
 ## What this version is
 
-A personal website in a dark Frutiger Aero style (late 2000s portal look: black glass, glossy buttons, Crystal Clear icons) backed by a Flask application with its own admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
+A personal website in a dark Frutiger Aero style (late 2000s portal look: black glass, glossy buttons, Oxylite icons) backed by a Flask application with its own admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
 
 ## Stack
 
@@ -25,7 +25,7 @@ A personal website in a dark Frutiger Aero style (late 2000s portal look: black 
 
 Public site:
 
-- Home with welcome card, bio, SDLC stages, metrics card and latest posts; the visitor counter sits in the footer
+- Home with welcome card, bio, SDLC stages, metrics card and latest posts; the visitor counter sits in the right sidebar
 - About page with tech stack, system properties and OS journey
 - Blog with categories, tags, slugs, view counts, code copy buttons and RSS feed
 - Portfolio with project details, tech stack, status, role, featured projects and Markdown content
@@ -37,7 +37,7 @@ Public site:
 - MySpace-style profile page
 - Proyectadas (personal reflections), Beercat project page
 - Extras: PDF generator, QR generator (client-side only, nothing stored or proxied), embeddable SVG widget cards
-- One look: dark Frutiger Aero (black glass, glossy buttons, green accents over a background photo), defined in `static/css/tokens.css` and `static/css/styles.css`
+- One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `static/css/tokens.css` and `static/css/styles.css`
 - Localized 404 / 500 pages, SEO meta tags, Open Graph, sitemap and robots.txt
 
 Admin panel:

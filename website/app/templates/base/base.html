@@ -88,33 +88,33 @@
 
         <nav class="main-nav" aria-label="{% if current_lang == 'en' %}Main{% else %}Principal{% endif %}">
             <a href="{{ url_for('main.home') }}" {% if nav_section=='home' %} aria-current="page" {% endif %}><img
-                    src="{{ icon('house.png') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Home{% else
+                    src="{{ icon('house.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Home{% else
                 %}Inicio{% endif %}</a>
             <a href="{{ url_for('main.about_me') }}" {% if nav_section=='about' %} aria-current="page" {% endif %}><img
-                    src="{{ icon('vcard.png') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}About Me{% else
+                    src="{{ icon('vcard.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}About Me{% else
                 %}Sobre Mí{% endif %}</a>
             <a href="{{ url_for('main.portfolio_list') }}" {% if nav_section=='portfolio' %} aria-current="page" {%
-                endif %}><img src="{{ icon('briefcase.png') }}" alt="" class="nav-icon">{% if current_lang == 'en'
+                endif %}><img src="{{ icon('briefcase.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en'
                 %}Portfolio{% else %}Portafolio{% endif %}</a>
             <a href="{{ url_for('main.gallery_list') }}" {% if nav_section=='gallery' %} aria-current="page" {% endif
-                %}><img src="{{ icon('photos.png') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Gallery{%
+                %}><img src="{{ icon('photos.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Gallery{%
                 else %}Galería{% endif %}</a>
             <a href="{{ url_for('main.blog_list') }}" {% if nav_section=='blog' %} aria-current="page" {% endif %}><img
-                    src="{{ icon('newspaper.png') }}" alt="" class="nav-icon">Blog</a>
+                    src="{{ icon('newspaper.svg') }}" alt="" class="nav-icon">Blog</a>
             <a href="{{ url_for('contact.contact') }}" {% if nav_section=='contact' %} aria-current="page" {% endif
-                %}><img src="{{ icon('email.png') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Contact{%
+                %}><img src="{{ icon('email.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Contact{%
                 else %}Contacto{% endif %}</a>
             <div class="nav-dropdown">
-                <a href="#" class="nav-dropdown-toggle"><img src="{{ icon('toolbox.png') }}" alt=""
+                <a href="#" class="nav-dropdown-toggle"><img src="{{ icon('toolbox.svg') }}" alt=""
                         class="nav-icon">Extras <span class="nav-caret">&#9662;</span></a>
                 <div class="nav-dropdown-menu">
-                    <a href="{{ url_for('extras.pdf_generator') }}"><img src="{{ icon('page_white_acrobat.png') }}"
+                    <a href="{{ url_for('extras.pdf_generator') }}"><img src="{{ icon('page_white_acrobat.svg') }}"
                             alt="" class="nav-icon">{% if current_lang == 'en' %}PDF Generator{% else %}Generador de
                         PDF{% endif %}</a>
-                    <a href="{{ url_for('extras.qr_generator') }}"><img src="{{ icon('qr.png') }}" alt=""
+                    <a href="{{ url_for('extras.qr_generator') }}"><img src="{{ icon('qr.svg') }}" alt=""
                             class="nav-icon">{% if current_lang == 'en' %}QR Generator{% else %}Generador de QR{% endif
                         %}</a>
-                    <a href="{{ url_for('main.widgets') }}"><img src="{{ icon('share.png') }}" alt=""
+                    <a href="{{ url_for('main.widgets') }}"><img src="{{ icon('share.svg') }}" alt=""
                             class="nav-icon">Widgets</a>
                 </div>
             </div>
@@ -123,28 +123,28 @@
         <div class="layout">
             <aside class="sidebar" aria-label="{% if current_lang == 'en' %}Explore{% else %}Explorar{% endif %}">
                 <div class="panel-box">
-                    <div class="panel-header"><img src="{{ icon('shop_network.png') }}" alt="" class="nav-icon">{% if
+                    <div class="panel-header"><img src="{{ icon('shop_network.svg') }}" alt="" class="nav-icon">{% if
                         current_lang == 'en' %}Explore{% else %}Explorar{% endif %}</div>
                     <ul class="menu-list">
-                        <li><a href="{{ url_for('main.home') }}"><img src="{{ icon('house.png') }}" alt=""
+                        <li><a href="{{ url_for('main.home') }}"><img src="{{ icon('house.svg') }}" alt=""
                                     class="nav-icon">{% if current_lang == 'en' %}Home{% else %}Inicio{% endif %}</a>
                         </li>
                         {% if cv_url %}
-                        <li><a href="{{ cv_url }}"><img src="{{ icon('page_white_acrobat.png') }}" alt=""
+                        <li><a href="{{ cv_url }}"><img src="{{ icon('page_white_acrobat.svg') }}" alt=""
                                     class="nav-icon">{% if current_lang == 'en' %}Download CV{% else %}Descargar CV{%
                                 endif %}</a></li>
                         {% endif %}
-                        <li><a href="{{ url_for('main.homelab') }}"><img src="{{ icon('servers.png') }}" alt=""
+                        <li><a href="{{ url_for('main.homelab') }}"><img src="{{ icon('servers.svg') }}" alt=""
                                     class="nav-icon">Homelab</a></li>
-                        <li><a href="{{ url_for('main.setup') }}"><img src="{{ icon('apple.png') }}" alt=""
+                        <li><a href="{{ url_for('main.setup') }}"><img src="{{ icon('monitor.svg') }}" alt=""
                                     class="nav-icon">Setup</a></li>
-                        <li><a href="{{ url_for('main.videos_list') }}"><img src="{{ icon('rocket.png') }}" alt=""
+                        <li><a href="{{ url_for('main.videos_list') }}"><img src="{{ icon('rocket.svg') }}" alt=""
                                     class="nav-icon">Videos</a></li>
-                        <li><a href="{{ url_for('main.guestbook') }}"><img src="{{ icon('book_open.png') }}" alt=""
+                        <li><a href="{{ url_for('main.guestbook') }}"><img src="{{ icon('book_open.svg') }}" alt=""
                                     class="nav-icon">{% if current_lang == 'en' %}Guest Book{% else %}Libro de Visitas{%
                                 endif %}</a></li>
                         <li><a href="{{ url_for('main.blog_rss', lang='es' if current_lang == 'es' else None) }}"
-                                type="application/rss+xml"><img src="{{ icon('rss.png') }}" alt="" class="nav-icon">{%
+                                type="application/rss+xml"><img src="{{ icon('rss.svg') }}" alt="" class="nav-icon">{%
                                 if current_lang == 'en' %}Blog RSS{% else %}RSS del Blog{% endif %}</a></li>
                     </ul>
                 </div>
@@ -169,7 +169,7 @@
                 </div>
 
                 <div class="panel-box">
-                    <div class="panel-header"><img src="{{ icon('medal_award_gold.png') }}" alt=""
+                    <div class="panel-header"><img src="{{ icon('medal_award_gold.svg') }}" alt=""
                             class="nav-icon">Shiro LQ</div>
                     <div class="spotlight-content">
                         <div class="spotlight-img spotlight-img--shiro"></div>
@@ -207,16 +207,16 @@
                 <span class="image-modal-counter" id="image-modal-counter"></span>
                 <button type="button" class="image-modal-close" id="image-modal-close"
                     aria-label="{% if current_lang == 'en' %}Close{% else %}Cerrar{% endif %}"><img
-                        src="{{ icon('cross.png') }}" alt="" class="nav-icon"></button>
+                        src="{{ icon('cross.svg') }}" alt="" class="nav-icon"></button>
             </div>
             <div class="image-modal-body">
                 <button type="button" class="image-modal-nav prev" id="image-modal-prev"
                     aria-label="{% if current_lang == 'en' %}Previous{% else %}Anterior{% endif %}"><img
-                        src="{{ icon('resultset_previous.png') }}" alt="" class="nav-icon"></button>
+                        src="{{ icon('resultset_previous.svg') }}" alt="" class="nav-icon"></button>
                 <img src="" alt="" class="image-modal-img" id="image-modal-img">
                 <button type="button" class="image-modal-nav next" id="image-modal-next"
                     aria-label="{% if current_lang == 'en' %}Next{% else %}Siguiente{% endif %}"><img
-                        src="{{ icon('resultset_next.png') }}" alt="" class="nav-icon"></button>
+                        src="{{ icon('resultset_next.svg') }}" alt="" class="nav-icon"></button>
             </div>
             <div class="image-modal-caption" id="image-modal-caption">
                 <div class="image-modal-title" id="image-modal-title"></div>

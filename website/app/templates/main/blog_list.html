@@ -18,7 +18,7 @@
         <p class="reader-hero-note">Write-ups on the things I build and the systems behind them. Search every post below, browse by category, or follow along through the RSS feed.</p>
         <div class="reader-actions">
             <a href="{{ url_for('main.blog_rss', lang=None if current_lang == 'en' else current_lang) }}" class="reader-chip reader-chip--primary"
-               type="application/rss+xml"><img src="{{ icon('rss.png') }}" alt="" class="nav-icon">Subscribe via RSS</a>
+               type="application/rss+xml"><img src="{{ icon('rss.svg') }}" alt="" class="nav-icon">Subscribe via RSS</a>
         </div>
     </div>
     {% if total_posts %}
