@@ -17,6 +17,10 @@ def _is_valid_request_for_visit_register() -> bool:
 	if request.endpoint in ('main.blog_rss', 'utils.robots', 'utils.sitemap'):
 		return False
 
+	# The Vue frontend's data calls; the visit is the page load that came before them.
+	if request.path.startswith('/api/'):
+		return False
+
 	# Embedded cards are fetched by image proxies (GitHub camo, ...), not people.
 	if request.endpoint and request.endpoint.startswith('utils.card_'):
 		return False

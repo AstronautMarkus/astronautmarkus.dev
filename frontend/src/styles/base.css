@@ -1,0 +1,16 @@
+/* Placeholder global styles until styles.css and the real layout move over (phase 1). */
+body {
+    margin: 0;
+    background: var(--desktop-bg);
+    color: var(--aero-ink);
+    font-family: var(--font-body);
+}
+
+a { color: var(--link); }
+
+.load-error {
+    padding: 16px;
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    background: var(--aero-glass);
+}

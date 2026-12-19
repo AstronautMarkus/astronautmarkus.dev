@@ -24,6 +24,28 @@ def cdn_url(filename: str, external: bool = False) -> str:
     return url_for('static', filename=filename, _external=external)
 
 
+# S3-backed files are served via temporary presigned URLs, cached
+# server-side for almost as long as they remain valid so every visitor
+# reuses the same link instead of hitting S3 on every page view.
+PRESIGNED_URL_TTL = 60 * 60 * 24  # 1 day
+PRESIGNED_URL_CACHE_TTL = PRESIGNED_URL_TTL - 60 * 10
+
+
+def storage_url(path: str | None) -> str:
+    """Browser URL of a stored file: a cached presigned S3 link, or the /media proxy."""
+    if not path:
+        return ''
+    if current_app.config.get('STORAGE_DRIVER', 'local').lower() == 's3':
+        from app.storage import storage
+        from app.storage.url_cache import get_or_set
+        return get_or_set(
+            f'presigned:{path}',
+            PRESIGNED_URL_CACHE_TTL,
+            lambda: storage.presigned_url(path, expires_in=PRESIGNED_URL_TTL),
+        )
+    return url_for('serve_media', file_path=path)
+
+
 # ── Markdown renderer ─────────────────────────────────────────────────────────
 
 def _esc(s: str) -> str:

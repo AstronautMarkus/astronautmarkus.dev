@@ -1,0 +1,106 @@
+/* ── Design tokens: dark Frutiger Aero ─────────────────────────────────────
+   One look: glossy black glass with red, green and blue
+   highlights. Page CSS never uses raw values for anything chrome-like; it
+   reaches for these. The variable names are older than the look, and the
+   ramp is inverted: --mac-white is now the darkest surface and --mac-black
+   the lightest text, so every page stylesheet flips to dark unchanged. */
+:root {
+    /* neutral ramp, dark surface to light ink (green-tinted greys) */
+    --mac-white: #141a16;
+    --mac-grey-1: #1b231e;
+    --mac-grey-2: #25302a;
+    --mac-grey-3: #344139;
+    --mac-grey-4: #52625a;
+    --mac-grey-5: #84968b;
+    --mac-grey-6: #bccabf;
+    --mac-black: #eef5ef;
+
+    /* accent family (the old "rainbow" slots) */
+    --rainbow-green: #72d13a;
+    --rainbow-yellow: #f2c230;
+    --rainbow-orange: #ff9a3c;
+    --rainbow-red: #ec5a4f;
+    --rainbow-purple: #a07ee6;
+    --rainbow-blue: #3fb4f0;
+    --rainbow-gradient: linear-gradient(to right, #e8453c, #f2c230, #72d13a, #3fb4f0, #2a6fd6);
+
+    /* Aero building blocks */
+    --aero-ink: #eef5ef;
+    --aero-heading: #9be85a;
+    --aero-leaf: #72d13a;
+    --aero-glass: rgba(12, 16, 13, 0.72);
+    --aero-glass-strong: rgba(10, 13, 11, 0.8);
+    --aero-glass-edge: rgba(255, 255, 255, 0.18);
+    --aero-rim: rgba(0, 0, 0, 0.75);
+    /* glossy bars: a bright top half, a sharp horizon, a deeper bottom */
+    --aero-gloss-black: linear-gradient(#5a5f5b, #2c302d 48%, #0c0e0c 52%, #1d211e);
+    --aero-gloss-button: linear-gradient(#4a504c, #262a27 48%, #121513 52%, #222724);
+    /* the three accents, red, green and blue, as glossy fills plus the
+       dark edge each one gets */
+    --aero-gloss-green: linear-gradient(#b4f06a, #6cc93a 48%, #3a9a18 52%, #62c232);
+    --aero-gloss-red: linear-gradient(#ff9a8a, #ec5a4a 48%, #c42418 52%, #e44a3a);
+    --aero-gloss-blue: linear-gradient(#9ad8ff, #3fa8f0 48%, #0f6fc8 52%, #3a9ae8);
+    --aero-edge-green: #1f5c0b;
+    --aero-edge-red: #6e0f08;
+    --aero-edge-blue: #083e78;
+    --aero-gloss-hot: linear-gradient(#5d6a60, #353d37 48%, #1d231f 52%, #2c342e);
+    --aero-gloss-pressed: linear-gradient(#1a1f1b, #232924 50%, #2c332d);
+
+    /* shape */
+    --radius-none: 0px;
+    --radius-button: 6px;
+    --shadow-flat-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-flat-2: 0 6px 18px rgba(0, 0, 0, 0.55);
+    --shadow-flat-3: 0 18px 44px rgba(0, 0, 0, 0.7);
+
+    /* type: Segoe UI / Frutiger where they exist, Istok Web everywhere else */
+    --font-chrome: 'Segoe UI', Frutiger, 'Frutiger Linotype', 'Istok Web', Tahoma, sans-serif;
+    --font-body: 'Segoe UI', Frutiger, 'Frutiger Linotype', 'Istok Web', Tahoma, sans-serif;
+    --font-mono: Consolas, 'Lucida Console', ui-monospace, Menlo, monospace;
+    --font-wordmark: 'Segoe UI', Frutiger, 'Istok Web', sans-serif;
+
+    /* lines and shapes */
+    --line: #3c4a41;
+    --frame: 1px solid #3c4a41;
+    --radius-card: 8px;
+    --radius-tag: 4px;
+    --radius-field: 4px;
+    --card-inset: 0px;
+    --divider: 1px solid var(--mac-grey-2);
+
+    /* chrome: title bars, toolbars, labels */
+    --chrome-case: none;
+    --chrome-size: 12px;
+    --chrome-weight: 700;
+    --bar-bg: var(--aero-gloss-black);
+    --bar-rule: 1px solid #000000;
+    --bar-rule-image: none;
+    --titlebar-bg: var(--aero-gloss-black);
+    --toolbar-bg: var(--aero-gloss-black);
+    --sidebar-bg: transparent;
+
+    /* controls and states */
+    --button-bg: var(--aero-gloss-button);
+    --button-accent: 1px solid #000000;
+    --select-bg: var(--aero-gloss-hot);
+    --select-text: #ffffff;
+    --badge-bg: #1f6fc4;
+    --link: #6cc4ff;
+    --accent: #3fb4f0;
+    --icon-rendering: auto;
+    --focus-ring: 2px solid #6cc4ff;
+    --focus-offset: 2px;
+    --scroll-thumb: #4a554d;
+    --scroll-thumb-hover: #3fa8f0;
+    --scroll-track: #0c0f0d;
+
+    /* surfaces and art */
+    /* --scene-photo (the backdrop photo) is set in base.html from
+       BACKGROUND_IMAGE in app/__init__.py, through the CDN like the banner */
+    --desktop-bg: var(--scene-photo) center / cover no-repeat fixed, #0c0f0d;
+    --banner-image: var(--banner-art);
+    /* a glossy red, green and blue bar: header rules, reading progress */
+    --accent-stripe:
+        linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1) 50%, rgba(0, 0, 0, 0.12) 51%, rgba(0, 0, 0, 0)),
+        linear-gradient(to right, #e8453c, #72d13a 50%, #3fa8f0);
+}

@@ -53,7 +53,7 @@ Admin panel:
 ## Project structure
 
 ```
-website/
+backend/
   main.py              App entry point (Flask dev server / Gunicorn)
   requirements.txt
   .env.example         All configuration variables
@@ -73,16 +73,19 @@ systemd/               Gunicorn service unit
 
 ## Running locally
 
+The site is being split into a Flask backend (`backend/`, JSON API under `/api/v1`) and a Vue 3 + TypeScript frontend (`frontend/`). Pages not yet migrated are still served by Flask's Jinja templates.
+
 ```
-cd website
-python -m venv .venv
+python -m venv .venv                       # at the repo root
 source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # fill in the values
-python app/scripts/create_db.py
-python app/scripts/data/create_user.py
-python main.py              # http://127.0.0.1:5001
+pip install -r backend/requirements.txt
+cp backend/.env.example backend/.env       # fill in the values
+(cd backend && python app/scripts/create_db.py && python app/scripts/data/create_user.py)
+
+python dev.py                              # Flask on :5001 + Vite on :5173 -> open http://127.0.0.1:5173
 ```
+
+`dev.py` installs the frontend's npm packages on first run, prefixes each server's output, and stops both on Ctrl+C. Use `--only back` or `--only front` to run one side. Vite proxies `/api`, `/media`, `/static`, `/admin`, `/login` and the other Flask-only paths to the backend, so everything is served from one origin in development.
 
 ## Deployment
 
@@ -95,7 +98,7 @@ python main.py              # http://127.0.0.1:5001
 Heavy page assets (images for home, about, setup, homelab, the header banner, the page background (`images/background.jpg`), the Sensual Things calendar photos (`images/sensual_stuff/01.webp` to `12.webp`) and email banners) are served from an AWS CloudFront distribution instead of the Flask server.
 
 - The CDN mirrors the `static/` folder with the same relative paths, e.g. `static/images/banner.png` lives at `https://dxxxx.cloudfront.net/images/banner.png`.
-- Templates use the `cdn_url('images/...')` helper ([app/utils.py](website/app/utils.py)). When `CDN_URL` is set in `.env`, it returns the CloudFront URL; when it is empty, it falls back to the local `/static` path, so development works without the CDN.
+- Templates use the `cdn_url('images/...')` helper ([app/utils.py](backend/app/utils.py)). When `CDN_URL` is set in `.env`, it returns the CloudFront URL; when it is empty, it falls back to the local `/static` path, so development works without the CDN.
 - New assets must be uploaded to the CloudFront origin with the same path they have in `static/`, otherwise they will 404 in production.
 
 ## License

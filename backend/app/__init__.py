@@ -20,14 +20,7 @@ from werkzeug.routing import RequestRedirect as _WerkzeugRedirect
 from werkzeug.exceptions import NotFound as _WerkzeugNotFound
 
 from app.storage import storage
-from app.utils import safe_redirect_target, cdn_url
-from app.storage.url_cache import get_or_set as _cache_get_or_set
-
-# S3-backed files are served via temporary presigned URLs, cached
-# server-side for almost as long as they remain valid so every visitor
-# reuses the same link instead of hitting S3 on every page view.
-PRESIGNED_URL_TTL = 60 * 60 * 24  # 1 day
-PRESIGNED_URL_CACHE_TTL = PRESIGNED_URL_TTL - 60 * 10
+from app.utils import safe_redirect_target, cdn_url, storage_url
 
 # Header art (under static/images/, or CDN_URL/images/ when set)
 BANNER_IMAGE = 'hello-banner.jpg'
@@ -149,6 +142,9 @@ def create_app():
 	from app.routes.kanarianlintu import kanarianlintu_bp
 	app.register_blueprint(kanarianlintu_bp)
 
+	from app.routes.api import api_bp
+	app.register_blueprint(api_bp)
+
 	# ── Media proxy ───────────────────────────────────────────────
 	# All stored files are served through /media/<path> so the
 	# real storage backend (local or S3) is never exposed to the
@@ -214,17 +210,6 @@ def create_app():
 	app.jinja_env.globals['cdn_url'] = cdn_url
 
 	# ── Template globals ──────────────────────────────────────────
-	def _storage_url(path):
-		if not path:
-			return ''
-		if app.config.get('STORAGE_DRIVER', 'local').lower() == 's3':
-			return _cache_get_or_set(
-				f'presigned:{path}',
-				PRESIGNED_URL_CACHE_TTL,
-				lambda: storage.presigned_url(path, expires_in=PRESIGNED_URL_TTL),
-			)
-		return url_for('serve_media', file_path=path)
-
 	def _cv_url():
 		from app.models.models import CvFile
 		cv = (
@@ -248,21 +233,33 @@ def create_app():
 			'icon': icon,
 			'banner_url': cdn_url(f'images/{BANNER_IMAGE}'),
 			'background_url': cdn_url(f'images/{BACKGROUND_IMAGE}'),
-			'storage_url': _storage_url,
+			'storage_url': storage_url,
 			'cv_url': _cv_url(),
 			# this month's hardware pin-up, for the sidebar calendar
 			'pinup': pinup_of_month(),
 		}
 
 	# ── Error handlers ────────────────────────────────────────────
+	# /api/* answers errors in JSON (see app/routes/api/errors.py); the site gets its pages.
+	from werkzeug.exceptions import HTTPException
+	from app.routes.api.errors import api_error, http_exception_response, is_api_request
+
+	@app.errorhandler(HTTPException)
+	def http_error(e):
+		return http_exception_response(e) if is_api_request() else e
+
 	@app.errorhandler(404)
 	def page_not_found(e):
+		if is_api_request():
+			return api_error('Not found.', 404)
 		return render_localized_template('errors/404.html'), 404
 
 	@app.errorhandler(500)
 	def internal_server_error(e):
 		# The failed request may have left the session mid-transaction; the 500 page queries the DB (cv_url).
 		db.session.rollback()
+		if is_api_request():
+			return api_error('Internal server error.', 500)
 		return render_localized_template('errors/500.html'), 500
 
 	# Scanner-bait paths (/wp-admin, /.git/config, etc.) — registered last so

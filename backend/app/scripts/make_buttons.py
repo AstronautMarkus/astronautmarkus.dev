@@ -1,7 +1,7 @@
 """Draws this site's own 88x31 button, app/static/images/buttons/astronautmarkus.png.
 The other buttons on the home page come from the 88x31.nl archive.
 
-Usage (from website/): python app/scripts/make_buttons.py app/static/images/buttons app/static/images/tux.png
+Usage (from backend/): python app/scripts/make_buttons.py app/static/images/buttons app/static/images/tux.png
 Needs Pillow and the Verdana fonts (ttf-mscorefonts)."""
 import sys
 from PIL import Image, ImageDraw, ImageFont
