@@ -30,7 +30,9 @@ PRESIGNED_URL_TTL = 60 * 60 * 24  # 1 day
 PRESIGNED_URL_CACHE_TTL = PRESIGNED_URL_TTL - 60 * 10
 
 # Header art (under static/images/, or CDN_URL/images/ when set)
-BANNER_IMAGE = 'banner-win7.png'
+BANNER_IMAGE = 'hello-banner.jpg'
+# Page backdrop photo (under static/images/, or CDN_URL/images/ when set)
+BACKGROUND_IMAGE = 'metalheart_179.jpg'
 # Every icon() lookup resolves to this one set under static/images/icons/
 ICON_SET     = 'aero'
 
@@ -245,6 +247,7 @@ def create_app():
 			'current_lang': get_current_language(),
 			'icon': icon,
 			'banner_url': cdn_url(f'images/{BANNER_IMAGE}'),
+			'background_url': cdn_url(f'images/{BACKGROUND_IMAGE}'),
 			'storage_url': _storage_url,
 			'cv_url': _cv_url(),
 		}

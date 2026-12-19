@@ -95,8 +95,8 @@
     --scroll-track: #0c0f0d;
 
     /* surfaces and art */
-    /* backdrop photo */
-    --scene-photo: url('https://frutigeraeroarchive.org/images/wallpapers/lenovo/lenovo_41.jpg');
+    /* --scene-photo (the backdrop photo) is set in base.html from
+       BACKGROUND_IMAGE in app/__init__.py, through the CDN like the banner */
     --desktop-bg: var(--scene-photo) center / cover no-repeat fixed, #0c0f0d;
     --banner-image: var(--banner-art);
     /* a glossy red, green and blue bar: header rules, reading progress */
