@@ -1,12 +1,11 @@
 /* ── GitHub: contribution chart (home + about) and the about-me card ─────
    Data comes from the hourly `app/scripts/sync.py` snapshot. The chart cells are
-   <i data-l="0..4"> (GitHub's quartile levels). The look below is System 7:
-   1-bit dither patterns, darker = more commits. Every theme file restyles
-   the levels at its bottom, so each theme draws the chart its own way. */
+   <i data-l="0..4"> (GitHub's quartile levels): dark glass when empty, then
+   glossy Aero green, brighter = more commits. */
 
 .gh-cal {
     margin: 12px 0 0;
-    --gh-gap: clamp(1px, 0.35vw, 3px);
+    --gh-gap: clamp(1px, 0.3vw, 3px);
 }
 
 .gh-months,
@@ -17,10 +16,10 @@
 }
 
 .gh-months {
-    height: 12px;
+    height: 14px;
     font-family: var(--font-chrome);
-    font-size: 8px;
-    color: var(--mac-grey-6);
+    font-size: 9px;
+    color: var(--mac-grey-5);
     text-transform: var(--chrome-case);
     overflow: visible;
     white-space: nowrap;
@@ -30,37 +29,35 @@
     grid-template-rows: repeat(7, auto);
     grid-auto-flow: column;
     row-gap: var(--gh-gap);
-    position: relative; /* no isolation on purpose: the gaps must blend with the card behind, not with nothing */
-}
-
-/* the Apple rainbow sweeps the year left to right: black ink takes the stripe color above it, white stays white.
-   Themes that draw their own cells turn this off with `content: none`. */
-.gh-days::after {
-    content: '';
-    position: absolute;
-    inset: -1px; /* cells can round a pixel past the grid edge */
-    background: var(--rainbow-gradient);
-    mix-blend-mode: lighten;
-    pointer-events: none;
+    padding: 6px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #000;
+    border-radius: var(--radius-tag);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .gh-cal i {
     display: block;
     aspect-ratio: 1;
     box-sizing: border-box;
-    border: 1px solid var(--mac-black);
-    background: var(--mac-white);
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    background: var(--mac-grey-1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-/* dither: one pixel in four, checkerboard, three in four, solid */
-.gh-cal i[data-l="0"] { border-color: var(--mac-grey-3); }
-.gh-cal i[data-l="1"] { background: conic-gradient(at 1px 1px, transparent 75%, var(--mac-black) 0) 0 0 / 2px 2px var(--mac-white); }
-.gh-cal i[data-l="2"] { background: repeating-conic-gradient(var(--mac-black) 0 25%, var(--mac-white) 0 50%) 0 0 / 2px 2px; }
-.gh-cal i[data-l="3"] { background: conic-gradient(at 1px 1px, var(--mac-black) 75%, var(--mac-white) 0) 0 0 / 2px 2px; }
-.gh-cal i[data-l="4"] { background: var(--mac-black); }
+/* top half lighter than the bottom: the Aero gloss, one cell at a time */
+.gh-cal i[data-l="1"] { background: linear-gradient(#2f5a22 50%, #1f4316 50%); }
+.gh-cal i[data-l="2"] { background: linear-gradient(#4f8f2a 50%, #3a7419 50%); }
+.gh-cal i[data-l="3"] { background: linear-gradient(#7ccb3e 50%, #5aae26 50%); }
+.gh-cal i[data-l="4"] {
+    background: linear-gradient(#c4f58a 50%, #8fe04c 50%);
+    box-shadow: 0 0 4px rgba(156, 232, 90, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.gh-cal i:not([data-l="0"]) { border-color: rgba(0, 0, 0, 0.45); }
 
 .gh-days i:hover {
-    outline: 2px solid var(--accent);
+    outline: 1px solid var(--rainbow-blue);
     outline-offset: 1px;
 }
 
@@ -70,12 +67,12 @@
     justify-content: flex-end;
     gap: 3px;
     margin-top: 6px;
-    font-size: 9px;
-    color: var(--mac-grey-6);
+    font-size: 10px;
+    color: var(--mac-grey-5);
 }
 
 .gh-legend i {
-    width: 10px;
+    width: 11px;
 }
 
 .gh-legend span:first-child {

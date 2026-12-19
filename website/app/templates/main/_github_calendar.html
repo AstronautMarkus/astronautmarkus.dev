@@ -1,5 +1,5 @@
 {# GitHub contribution chart. Needs `github` (SyncedSnapshot). Weeks are columns, Sunday on top; the first week
-   is usually partial, so its first day starts lower. How each level looks is per theme: css/github.css + themes/*.css. #}
+   is usually partial, so its first day starts lower. How each level looks: css/github.css. #}
 {% set es = current_lang == 'es' %}
 {% set weeks = github.data.weeks %}
 <figure class="gh-cal" style="--weeks: {{ weeks|length }}">
