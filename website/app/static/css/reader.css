@@ -1,16 +1,13 @@
 /* ── Reading styles (templates/base/reader.html): blog + portfolio ─────────
-   These pages sit in the same window as the rest of the site; this file
+   These pages use the same layout as the rest of the site; this file
    only styles what goes inside .main-content. Every colour, line, radius
-   and font comes from the theme tokens (tokens.css), so each theme
-   reshapes it on its own. */
+   and font comes from tokens.css. */
 
-/* Same type scale as the rest of the window (its zoom adds 10%): small
-   chrome text, 13px body, titles in the 15-26px range. A bit more padding
-   than the 15px of other pages, since these are long reads. */
+/* Long reads: a bit more padding than other pages and a larger body size. */
 .main-content--reader {
     padding: 24px 28px 36px;
     color: var(--mac-black);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.65;
 }
 
@@ -20,16 +17,16 @@
     margin: 0 auto;
 }
 
-/* sits on the top edge of the content pane, over its scroll (base.html
-   puts it in .content-container, next to .main-content) */
+/* pinned to the top edge of the browser window while the page scrolls */
 .read-progress {
-    position: absolute;
+    position: fixed;
     top: 0;
-    left: 250px;
+    left: 0;
     right: 0;
-    z-index: 2;
-    height: 3px;
-    background: var(--accent);
+    z-index: 60;
+    height: 4px;
+    background: var(--accent-stripe);
+    box-shadow: 0 0 6px rgba(80, 200, 60, 0.6);
     transform: scaleX(0);
     transform-origin: left;
     pointer-events: none;
@@ -633,7 +630,7 @@
 
 .sidebar > .article-toc {
     flex-shrink: 0;
-    margin-bottom: 15px;
+    order: 2;
 }
 
 .sidebar > .article-toc #toc-list {
@@ -853,7 +850,6 @@
 /* ── Small screens ─────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
-    /* no window zoom on phones: a step up so text stays comfortable */
     .main-content--reader {
         padding: 24px 16px 32px;
         font-size: 15px;
@@ -871,12 +867,6 @@
         font-size: 13px;
     }
 
-    /* the page scrolls the browser window here, so the bar sticks to it */
-    .read-progress {
-        position: fixed;
-        left: 0;
-        z-index: 40;
-    }
 }
 
 @media (max-width: 640px) {

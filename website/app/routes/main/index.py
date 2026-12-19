@@ -2,7 +2,7 @@ from datetime import date
 
 from app.routes.main import main_bp
 from app.i18n import render_localized_template
-from app.theme_schedule import today
+from app.utils import today
 from app import db
 from app.models.models import BlogPost, BlogTag, PortfolioProject, Proyectada, SyncedSnapshot, Visit
 

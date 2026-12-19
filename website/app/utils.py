@@ -1,7 +1,19 @@
 import re
 from markupsafe import Markup
+from datetime import date, datetime, timezone
+
 from flask import current_app, url_for
 
+try:
+    from zoneinfo import ZoneInfo
+    SITE_TZ = ZoneInfo('America/Santiago')
+except Exception:  # tzdata missing on slim images: UTC only shifts the day change by hours
+    SITE_TZ = timezone.utc
+
+
+def today() -> date:
+    """Today's date in the site's own time zone (Chile)."""
+    return datetime.now(SITE_TZ).date()
 
 
 def cdn_url(filename: str, external: bool = False) -> str:

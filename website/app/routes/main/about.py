@@ -3,7 +3,7 @@ from app import db, render_localized_template
 from app.models.models import SyncedSnapshot
 from app.i18n import get_current_language
 from app.tech_stack import get_tech_stack
-from app.theme_schedule import today
+from app.utils import today
 from app.routes.main.index import CODING_SINCE
 
 @main_bp.route('/about-me')

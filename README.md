@@ -4,7 +4,7 @@ Personal website of Marcos Reyes (AstronautMarkus). This README documents the **
 
 ## What this version is
 
-A retro-styled personal website (90s / early 2000s look, pixel icons, 88x31 buttons, CRT effects) backed by a Flask application with its own admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
+A personal website in a dark Frutiger Aero style (late 2000s portal look: black glass, glossy buttons, Crystal Clear icons) backed by a Flask application with its own admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
 
 ## Stack
 
@@ -25,7 +25,7 @@ A retro-styled personal website (90s / early 2000s look, pixel icons, 88x31 butt
 
 Public site:
 
-- Home with welcome card, bio, SDLC stages, metrics card, latest posts and visitor counter
+- Home with welcome card, bio, SDLC stages, metrics card and latest posts; the visitor counter sits in the footer
 - About page with tech stack, system properties and OS journey
 - Blog with categories, tags, slugs, view counts, code copy buttons and RSS feed
 - Portfolio with project details, tech stack, status, role, featured projects and Markdown content
@@ -37,7 +37,7 @@ Public site:
 - MySpace-style profile page
 - Proyectadas (personal reflections), Beercat project page
 - Extras: PDF generator, QR generator (client-side only, nothing stored or proxied), embeddable SVG widget cards
-- Themes: Rainbow (default), Aqua, Cyberpunk, Gensokyo, 95, USSOCOM, Devil and Seven, with a theme picker and a weekly theme calendar that rotates automatically
+- One look: dark Frutiger Aero (black glass, glossy buttons, green accents over a background photo), defined in `static/css/tokens.css` and `static/css/styles.css`
 - Localized 404 / 500 pages, SEO meta tags, Open Graph, sitemap and robots.txt
 
 Admin panel:
@@ -65,7 +65,7 @@ website/
     storage/           Local and S3 storage drivers
     middleware/        Visit tracking
     templates/         Jinja2 templates (English and Spanish)
-    static/            CSS, themes, JS, images, icons
+    static/            CSS, JS, images, icons
     scripts/           Database setup, sync, data export, user creation, tests
 cron/                  Hourly sync job (YouTube, GitHub)
 systemd/               Gunicorn service unit

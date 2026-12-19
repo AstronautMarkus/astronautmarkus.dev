@@ -55,7 +55,7 @@
     font-size: 8.5px;
     font-weight: bold;
     letter-spacing: 0.5px;
-    color: var(--mac-white);
+    color: #ffffff;
     padding: 2px 5px;
     border-radius: var(--radius-tag);
     background: var(--badge-bg);
@@ -167,7 +167,7 @@
 .payday-tag {
     font-size: 9px;
     font-weight: bold;
-    color: var(--mac-white);
+    color: #ffffff;
     background: var(--badge-bg);
     padding: 3px 8px;
     border-radius: var(--radius-tag);
@@ -302,9 +302,9 @@
 }
 
 .payday-link-btn.source {
-    background: var(--mac-grey-6);
-    color: var(--mac-white);
-    border-color: var(--line);
+    background: var(--aero-gloss-green);
+    color: #ffffff;
+    border-color: #1f5c0b;
 }
 
 .payday-link-btn.source:hover {

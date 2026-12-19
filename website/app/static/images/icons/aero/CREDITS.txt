@@ -1,11 +1,12 @@
-Icons in this folder (except theme-logo.png and apple.png) are from the Crystal Clear
+Icons in this folder (the ones listed below) are from the Crystal Clear
 icon set by Everaldo Coelho, licensed under the GNU LGPL 2.1 or later:
 https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 Source: Wikimedia Commons, https://commons.wikimedia.org/wiki/Crystal_Clear
 Modifications: scaled down to 32x32 px.
 
-theme-logo.png and apple.png are derived from the Apple logo on Wikimedia Commons;
-the Apple logo is a trademark of Apple Inc.
+apple.png is derived from the Apple logo on Wikimedia Commons;
+the Apple logo is a trademark of Apple Inc. The rest of the icons not listed
+below are the site's original pixel set.
 
 File mapping (this folder -> Commons file):
 administrator.png -> File:Crystal Clear app personal admin.png
