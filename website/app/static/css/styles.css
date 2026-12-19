@@ -399,7 +399,6 @@ a:hover {
         top: 12px;
         max-height: calc(100vh - 24px);
         overflow-y: auto;
-        overscroll-behavior: contain;
         scrollbar-width: none;
     }
 
