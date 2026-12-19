@@ -1,26 +1,19 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { watchEffect } from 'vue'
 import { useSite } from '@/composables/useSite'
 
-// --scene-photo / --banner-art come from Flask (CDN or /static), like base.html did.
+// tokens.css builds the page backdrop and banner from these two variables;
+// base.html set them in a <style> on :root, so they go on <html> here too.
 const site = useSite()
-const sceneVars = computed(() => {
+watchEffect(() => {
   const s = site.data.value
-  return s
-    ? { '--scene-photo': `url("${s.backgroundUrl}")`, '--banner-art': `url("${s.bannerUrl}")` }
-    : {}
+  if (!s) return
+  const root = document.documentElement.style
+  root.setProperty('--scene-photo', `url("${s.backgroundUrl}")`)
+  root.setProperty('--banner-art', `url("${s.bannerUrl}")`)
 })
 </script>
 
 <template>
-  <div class="app" :style="sceneVars">
-    <RouterView />
-  </div>
+  <RouterView />
 </template>
-
-<style>
-.app {
-    min-height: 100vh;
-    background: var(--desktop-bg);
-}
-</style>

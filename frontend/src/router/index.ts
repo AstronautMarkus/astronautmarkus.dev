@@ -1,12 +1,34 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import DefaultLayout from '@/layouts/DefaultLayout.vue'
 
-// Routes are added here as pages move over from Jinja. Production keeps them in
-// step with Flask's catch-all (backend), which only hands migrated paths to the SPA.
+// Pages move here from Jinja one at a time; frontend/legacy-routes.ts lists the
+// ones still in Flask. `section` marks the main-nav button as current.
+declare module 'vue-router' {
+  interface RouteMeta {
+    section?: 'home' | 'about' | 'portfolio' | 'gallery' | 'blog' | 'contact'
+  }
+}
+
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', name: 'home', component: () => import('@/views/HomeView.vue') },
-    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') },
+    {
+      path: '/',
+      component: DefaultLayout,
+      children: [
+        {
+          path: '',
+          name: 'home',
+          component: () => import('@/views/home/HomeView.vue'),
+          meta: { section: 'home' },
+        },
+        {
+          path: ':pathMatch(.*)*',
+          name: 'not-found',
+          component: () => import('@/views/NotFoundView.vue'),
+        },
+      ],
+    },
   ],
-  scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+  scrollBehavior: (to, _from, saved) => saved ?? (to.hash ? { el: to.hash } : { top: 0 }),
 })

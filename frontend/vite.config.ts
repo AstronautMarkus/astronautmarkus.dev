@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig, loadEnv } from 'vite'
+import { LEGACY_PAGE_PATHS } from './legacy-routes.ts'
 
 // Everything the Flask backend still serves goes through the dev proxy, so the
 // browser sees one origin: no CORS, and Flask-Login's session cookie just works.
@@ -32,7 +33,10 @@ export default defineConfig(({ mode }) => {
       port: Number(env.FRONTEND_PORT || 5173),
       strictPort: true,
       proxy: Object.fromEntries(
-        BACKEND_PATHS.map((path) => [path, { target: backend, changeOrigin: false }]),
+        [...BACKEND_PATHS, ...LEGACY_PAGE_PATHS].map((path) => [
+          path,
+          { target: backend, changeOrigin: false },
+        ]),
       ),
     },
   }

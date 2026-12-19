@@ -3,8 +3,10 @@ import App from './App.vue'
 import { i18n } from './i18n'
 import { router } from './router'
 import './styles/tokens.css'
+import './styles/styles.css'
+import './styles/image-modal.css'
 import './styles/skeleton.css'
-import './styles/base.css'
+import './styles/app.css'
 
 document.documentElement.lang = i18n.global.locale.value
 

@@ -1,0 +1,51 @@
+"""Model -> JSON helpers for the API. Text comes out in the request's language
+(Spanish when the row has it, English otherwise); dates as ISO 8601."""
+from datetime import date, datetime
+
+from app.i18n import t
+from app.utils import storage_url
+
+
+def iso(value: date | datetime | None) -> str | None:
+    return value.isoformat() if value else None
+
+
+def pick(lang: str, en: str | None, es: str | None, has_es: bool = True) -> str | None:
+    """The Spanish text when asked for and present, else the English one."""
+    return es if lang == 'es' and has_es and es else en
+
+
+def pair(lang: str, values: tuple[str, str]) -> str:
+    """An (English, Spanish) tuple, as the hand-written content in routes/ keeps them."""
+    return values[1] if lang == 'es' else values[0]
+
+
+def truncate(text: str, length: int, end: str = '…', leeway: int = 5) -> str:
+    """Jinja's `truncate(length, killwords=True, end)`, so the API cuts text the way the templates did."""
+    if len(text) <= length + leeway:
+        return text
+    return text[: length - len(end)] + end
+
+
+def project_card(p, lang: str) -> dict:
+    return {
+        'slug': p.slug,
+        'title': pick(lang, p.title, p.title_es, p.has_es),
+        'imageUrl': storage_url(p.image_path) or None,
+        'status': p.status,
+        'statusLabel': t(f'portfolio.status.{p.status}') if p.status else None,
+        'tech': p.tech_list,
+    }
+
+
+def post_link(post, lang: str) -> dict:
+    return {
+        'slug': post.slug,
+        'title': pick(lang, post.title, post.title_es, post.has_es),
+        'createdAt': iso(post.created_at),
+    }
+
+
+def guestbook_entry(entry, max_length: int | None = None) -> dict:
+    message = entry.message if max_length is None else truncate(entry.message, max_length)
+    return {'name': entry.name, 'message': message, 'createdAt': iso(entry.created_at)}

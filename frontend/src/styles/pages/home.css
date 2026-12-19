@@ -1,0 +1,1205 @@
+.alert-card {
+    border-color: var(--line);
+}
+
+.alert-header {
+    background: var(--bar-bg);
+    color: var(--mac-black);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: var(--bar-rule);
+    border-image: var(--bar-rule-image);
+}
+
+.alert-stripe {
+    height: 4px;
+    background: var(--accent-stripe);
+}
+
+.alert-body {
+    padding: 12px;
+    background: var(--mac-grey-1);
+}
+
+.alert-intro {
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: var(--mac-black);
+    margin-bottom: 8px;
+}
+
+.alert-list {
+    list-style: none;
+    font-size: 10px;
+    color: var(--mac-black);
+}
+
+.alert-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: var(--divider);
+}
+
+.alert-list li:last-child {
+    border-bottom: none;
+}
+
+.alert-tag {
+    display: inline-block;
+    flex-shrink: 0;
+    min-width: 62px;
+    text-align: center;
+    font-size: 8.5px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    padding: 2px 5px;
+    border-radius: var(--radius-tag);
+    background: var(--badge-bg);
+}
+
+.alert-tag.security {
+    background: var(--rainbow-red);
+}
+
+.alert-tag.new {
+    background: var(--rainbow-green);
+}
+
+.alert-tag.fixed {
+    background: var(--rainbow-blue);
+}
+
+.alert-tag.removed {
+    background: var(--rainbow-purple);
+}
+
+.alert-tag.improved {
+    background: var(--rainbow-orange);
+    color: var(--mac-black);
+}
+
+.alert-footer {
+    background: var(--bar-bg);
+    border-top: 1px solid var(--line);
+    text-align: right;
+    padding: 4px 8px;
+    font-size: 9px;
+    font-weight: bold;
+    color: var(--mac-black);
+}
+
+/* ── Featured project: PAYDAY BANK ──────────────────────────────────────
+   Dedicated banner + tech tags + feature grid + photo gallery w/ lightbox.
+   Gallery/lightbox markup and behavior mirror gallery.css so any future
+   project can reuse the pattern.
+*/
+
+.payday-card {
+    border-color: var(--line);
+}
+
+.payday-header {
+    background: var(--bar-bg);
+    color: var(--mac-black);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: var(--bar-rule);
+    border-image: var(--bar-rule-image);
+}
+
+.payday-ribbon {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    color: var(--mac-black);
+    background: var(--rainbow-yellow);
+    padding: 2px 8px;
+    border-radius: var(--radius-tag);
+    border: 1px solid var(--line);
+}
+
+.payday-stripe {
+    height: 4px;
+    background: var(--accent-stripe);
+}
+
+.payday-body {
+    padding: 12px;
+    background: var(--mac-grey-1);
+}
+
+.payday-cover {
+    display: block;
+    width: 100%;
+    margin: 0 auto 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+    cursor: zoom-in;
+}
+
+.payday-lead {
+    margin-bottom: 12px;
+}
+
+.payday-intro {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--mac-black);
+    margin: 0 0 10px;
+}
+
+.payday-intro strong {
+    color: var(--mac-black);
+}
+
+.payday-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.payday-tag {
+    font-size: 9px;
+    font-weight: bold;
+    color: #ffffff;
+    background: var(--badge-bg);
+    padding: 3px 8px;
+    border-radius: var(--radius-tag);
+    letter-spacing: 0.3px;
+}
+
+.payday-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.payday-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--mac-white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+    padding: 8px;
+}
+
+.payday-feature-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.payday-feature-title {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--mac-black);
+    margin-bottom: 2px;
+}
+
+.payday-feature-desc {
+    font-size: 9.5px;
+    line-height: 1.4;
+    color: var(--mac-grey-6);
+}
+
+.payday-gallery-wrap {
+    margin-bottom: 14px;
+}
+
+.payday-gallery-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: bold;
+    color: var(--mac-black);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: var(--divider);
+}
+
+.payday-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.payday-gallery-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--mac-white);
+}
+
+.payday-gallery-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.payday-gallery-item:hover .payday-gallery-thumb {
+    transform: scale(1.06);
+}
+
+.payday-gallery-empty {
+    font-size: 10px;
+    color: var(--mac-grey-6);
+    font-style: italic;
+    background: var(--mac-white);
+    border: 1px dashed var(--mac-grey-4);
+    border-radius: var(--radius-tag);
+    padding: 14px;
+    text-align: center;
+}
+
+.payday-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.payday-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-chrome);
+    font-size: 9.5px;
+    font-weight: bold;
+    color: var(--mac-black);
+    background: var(--button-bg);
+    padding: 5px 10px;
+    border-radius: var(--radius-button);
+    text-decoration: none;
+    border: 1px solid var(--line);
+}
+
+.payday-link-btn img {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
+
+.payday-link-btn:hover {
+    background: var(--select-bg);
+    color: var(--select-text);
+}
+
+.payday-link-btn.source {
+    background: var(--aero-gloss-green);
+    color: #ffffff;
+    border-color: #1f5c0b;
+}
+
+.payday-link-btn.source:hover {
+    background: var(--select-bg);
+}
+
+/* QR generator featured card: square code beside the intro instead of a wide cover */
+.qrfeat-lead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.qrfeat-lead .payday-lead {
+    margin-bottom: 0;
+}
+
+.qrfeat-code {
+    flex: none;
+    width: 140px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+    padding: 4px;
+}
+
+.qrfeat-code img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 480px) {
+    .payday-features {
+        grid-template-columns: 1fr;
+    }
+
+    .qrfeat-lead {
+        flex-direction: column;
+    }
+
+    .payday-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.welcome-card {
+    background: var(--mac-white);
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    padding: var(--card-inset);
+    overflow: clip;
+    box-shadow: var(--shadow-flat-2);
+    margin-bottom: 15px;
+}
+
+.card-header {
+    background: var(--bar-bg);
+    color: var(--mac-black);
+    font-family: var(--font-chrome);
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 0;
+    border-bottom: var(--bar-rule);
+    border-image: var(--bar-rule-image);
+}
+
+.card-body {
+    display: flex;
+    padding: 12px;
+    gap: 12px;
+}
+
+.card-text {
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: var(--mac-black);
+    text-align: justify;
+}
+
+.card-text::first-letter {
+    font-family: var(--font-wordmark);
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--mac-black);
+}
+
+/* Welcome: bio on the left, SDLC media player on the right, short enough to share
+   the first screen with the System Monitor below it. Stacks on phones. */
+.welcome-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+}
+
+.welcome-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.welcome-text p + p {
+    margin-top: 8px;
+}
+
+.welcome-body .player {
+    flex-shrink: 0;
+}
+
+/* GitHub avatar, floated so the bio wraps around it */
+.feature-image {
+    float: left;
+    width: 72px;
+    height: 72px;
+    margin: 2px 10px 4px 0;
+    background: url('https://github.com/astronautmarkus.png') no-repeat center center;
+    background-size: cover;
+    border: var(--frame);
+    box-shadow: var(--shadow-flat-2);
+    border-radius: var(--radius-card);
+}
+
+.news-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    background: var(--mac-white);
+}
+
+.news-table tr:nth-child(even) {
+    background: var(--mac-grey-1);
+}
+
+.news-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--mac-grey-4);
+}
+
+.news-date {
+    font-weight: bold;
+    color: var(--mac-black);
+    white-space: nowrap;
+    width: 70px;
+}
+
+.news-table td a {
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.news-table td a:hover {
+    text-decoration: underline;
+}
+
+.news-footer {
+    background: var(--bar-bg);
+    border-top: 1px solid var(--line);
+    text-align: right;
+    padding: 4px 8px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.news-footer a {
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+/* ── SDLC media player ─────────────────────────────────────────────────
+   Skeuomorphic 2007 player: glossy black chassis, backlit LCD, raised
+   buttons that sink when pressed, spectrum bars and a track list. Each
+   SDLC stage is a track; --c is the current track's rainbow color. */
+.player {
+    --c: var(--rainbow-green);
+    width: 260px;
+    padding: 8px 8px 7px;
+    border-radius: 12px;
+    border: 1px solid #000000;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 38%),
+        linear-gradient(#3a3d40, #151718 55%, #0a0b0c);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+        0 6px 16px rgba(0, 0, 0, 0.7),
+        0 1px 2px rgba(0, 0, 0, 0.8);
+    font-family: var(--font-chrome);
+}
+
+/* backlit LCD, like iTunes 7: pale blue-grey glass set into the chassis */
+.player-lcd {
+    position: relative;
+    padding: 5px 8px 6px;
+    border-radius: 6px;
+    color: #1d2a33;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%),
+        linear-gradient(#e6eef0, #c3d1d6);
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+}
+
+.player-lcd-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #4d5f69;
+}
+
+.player.is-playing .player-state::before {
+    content: "▶ ";
+    color: var(--c);
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.player-title {
+    margin-top: 1px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    color: #0e1a21;
+}
+
+.player-artist {
+    font-size: 9px;
+    text-align: center;
+    color: #4d5f69;
+}
+
+.player-desc {
+    height: 30px;
+    margin: 3px 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5px;
+    line-height: 1.3;
+    text-align: center;
+    color: #1d2a33;
+}
+
+/* spectrum bars: still when paused, dancing when playing */
+.player-viz {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    height: 13px;
+    margin-bottom: 4px;
+}
+
+.player-viz i {
+    width: 6px;
+    height: 20%;
+    background: linear-gradient(to top, #2b4150, #5b7d90);
+    animation: player-bar 0.9s ease-in-out infinite alternate;
+    animation-delay: calc(var(--d) * -1);
+    animation-play-state: paused;
+}
+
+.player.is-playing .player-viz i {
+    animation-play-state: running;
+}
+
+@keyframes player-bar {
+    0% { height: 15%; }
+    30% { height: 85%; }
+    60% { height: 40%; }
+    100% { height: 100%; }
+}
+
+.player-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    color: #3d4f59;
+}
+
+.player-bar {
+    flex: 1;
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(#9fb0b7, #c9d5d9);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.player-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 4px;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 60%),
+        #3f5866;
+}
+
+/* transport: three raised buttons and a decorative volume slider */
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 2px;
+}
+
+.player-btn {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #000000;
+    font-size: 10px;
+    line-height: 1;
+    color: #d8dde0;
+    text-shadow: 0 -1px 0 #000000;
+    cursor: pointer;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 50%),
+        linear-gradient(#55595d, #1c1e20);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 2px 3px rgba(0, 0, 0, 0.7);
+}
+
+.player-btn svg {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+    filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.8));
+}
+
+.player-btn--play svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* play shows while paused, pause while playing */
+.player .icon-pause,
+.player.is-playing .icon-play {
+    display: none;
+}
+
+.player.is-playing .icon-pause {
+    display: block;
+}
+
+.player-btn:hover {
+    color: #ffffff;
+}
+
+.player-btn:active {
+    transform: translateY(1px);
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 50%),
+        linear-gradient(#1c1e20, #3a3d40);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.player-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* the big blue Aero play button */
+.player-btn--play {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+    color: #ffffff;
+    border-color: #06305e;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 51%),
+        radial-gradient(circle at 50% 110%, #7fd2ff, #1a6fc4 60%, #0a3b78);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 2px 4px rgba(0, 0, 0, 0.7),
+        0 0 10px rgba(63, 180, 240, 0.35);
+}
+
+.player.is-playing .player-btn--play {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 2px 4px rgba(0, 0, 0, 0.7),
+        0 0 16px rgba(63, 180, 240, 0.75);
+}
+
+.player-btn--play:active {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 50%),
+        radial-gradient(circle at 50% 110%, #5ab8f0, #12579e 60%, #072c5a);
+}
+
+.player-volume {
+    position: relative;
+    flex: 1;
+    height: 5px;
+    margin-left: 6px;
+    border-radius: 3px;
+    background: linear-gradient(#050505, #2a2c2e);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.player-volume::before {
+    content: "";
+    position: absolute;
+    inset: 0 30% 0 0;
+    border-radius: 3px;
+    background: linear-gradient(#7fd2ff, #1a6fc4);
+}
+
+.player-volume-knob {
+    position: absolute;
+    top: 50%;
+    left: 70%;
+    width: 13px;
+    height: 13px;
+    margin: -6.5px 0 0 -6.5px;
+    border-radius: 50%;
+    border: 1px solid #000000;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%),
+        linear-gradient(#c9ced2, #6b7175);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* track list, inset into the chassis */
+.player-list {
+    list-style: none;
+    border-radius: 6px;
+    background: #08090a;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.player-list li + li {
+    border-top: 1px solid #16181a;
+}
+
+.player-list button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 2px 8px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 10px;
+    color: #9aa5ab;
+    text-align: left;
+    cursor: pointer;
+}
+
+.player-list li:nth-child(even) button {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.player-list button:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.player-list li button[aria-current] {
+    color: #ffffff;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 60%),
+        color-mix(in srgb, var(--c) 45%, #0a0b0c);
+}
+
+.player-list-no {
+    width: 16px;
+    font-size: 9px;
+    color: var(--c);
+    font-variant-numeric: tabular-nums;
+}
+
+.player-list-name {
+    flex: 1;
+    font-weight: bold;
+}
+
+.player-list-len {
+    font-size: 9px;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .player-viz i {
+        animation: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-body {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-body {
+        flex-direction: column;
+    }
+}
+
+/* ── Metrics card ───────────────────────────────────────────────────────
+   Stat tiles count up once the card scrolls into view (JS adds .in-view).
+   Colors are rainbow tokens, so every theme repaints it. Without JS or
+   with reduced motion, the final numbers show. */
+.stats-body {
+    padding: 12px;
+    background: var(--mac-grey-1);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.stat {
+    background: var(--mac-white);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--c);
+    border-radius: var(--radius-tag);
+    padding: 8px;
+    transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat:hover {
+    translate: -1px -1px;
+    box-shadow: var(--shadow-flat-2);
+}
+
+.stat-value {
+    font-family: var(--font-chrome);
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--mac-black);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.stat-label {
+    font-size: 9.5px;
+    font-weight: bold;
+    color: var(--mac-black);
+    margin-top: 2px;
+}
+
+.stat-note {
+    font-size: 9px;
+    color: var(--mac-grey-6);
+    margin-top: 2px;
+}
+
+/* hide the start state only when JS will animate it */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .stats-card:not(.in-view) .stat-value {
+        visibility: hidden;
+    }
+}
+
+/* a lone tile on the last row stretches across it */
+.stat:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat:last-child:nth-child(n) {
+        grid-column: auto;
+    }
+
+    .stat:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ── Featured projects list (main/_home_featured.html) ──────────────────
+   One row per project; the full write-ups live on the news page. */
+.featured-list {
+    list-style: none;
+}
+
+.featured-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: var(--divider);
+}
+
+.featured-item:nth-child(even) {
+    background: var(--mac-grey-1);
+}
+
+.featured-item:last-child {
+    border-bottom: none;
+}
+
+.featured-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.featured-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.featured-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--link);
+    text-decoration: none;
+    margin-right: 6px;
+}
+
+.featured-name:hover {
+    text-decoration: underline;
+}
+
+.featured-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    vertical-align: middle;
+}
+
+.featured-tags .payday-tag {
+    font-size: 8.5px;
+    padding: 1px 6px;
+}
+
+.featured-desc {
+    margin-top: 3px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: var(--mac-grey-6);
+}
+
+.featured-more {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.featured-more:hover {
+    color: var(--link);
+    text-decoration: none;
+}
+
+.latest-project:hover {
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.alert-footer a {
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.alert-footer a:hover {
+    color: var(--link);
+}
+
+/* ── Latest projects (main/_home_projects.html) ─────────────────────────
+   Four covers in a row; two on narrow panes. */
+.latest-projects {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 12px;
+}
+
+.latest-project {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.latest-project-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    background: var(--mac-grey-1);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.latest-project-cover--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.latest-project-cover--empty img {
+    width: 40%;
+    opacity: 0.5;
+}
+
+.latest-project:hover .latest-project-cover {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(63, 180, 240, 0.45);
+}
+
+.latest-project-title {
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.latest-project:hover .latest-project-title {
+    color: var(--link);
+}
+
+.latest-project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.latest-project-status,
+.latest-project-tech {
+    font-size: 8.5px;
+    font-weight: bold;
+    padding: 1px 5px;
+    border-radius: var(--radius-tag);
+}
+
+.latest-project-tech {
+    color: var(--mac-grey-6);
+    border: 1px solid var(--line);
+}
+
+.latest-project-status {
+    color: #ffffff;
+    background: var(--badge-bg);
+}
+
+.latest-project-status.status-production { background: var(--rainbow-green); }
+.latest-project-status.status-development { background: var(--rainbow-orange); color: #000000; }
+.latest-project-status.status-archived { background: var(--mac-grey-4); }
+
+/* ── Latest posts + guestbook, side by side ─────────────────────────── */
+.home-duo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0 15px;
+    align-items: start;
+}
+
+.gb-latest {
+    list-style: none;
+}
+
+.gb-latest li {
+    padding: 8px 10px;
+    border-bottom: var(--divider);
+}
+
+.gb-latest li:nth-child(even) {
+    background: var(--mac-grey-1);
+}
+
+.gb-latest-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--mac-black);
+}
+
+.gb-latest-head time {
+    font-size: 9px;
+    color: var(--mac-grey-5);
+    white-space: nowrap;
+}
+
+.gb-latest p {
+    margin-top: 3px;
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--mac-grey-6);
+    overflow-wrap: anywhere;
+}
+
+.gb-latest-empty {
+    padding: 14px 12px;
+    font-size: 10.5px;
+    color: var(--mac-grey-6);
+}
+
+/* "…and 6 more changes" under the update card */
+.alert-more {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--link);
+}
+
+/* ── 88x31 buttons (main/_home_buttons.html) ─────────────────────────── */
+.buttons-body {
+    padding: 12px;
+}
+
+.buttons-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    /* four per row, so eight buttons make two even rows */
+    max-width: calc(4 * 88px + 3 * 6px);
+    margin: 0 auto;
+}
+
+.button-88 {
+    display: block;
+    width: 88px;
+    height: 31px;
+    image-rendering: pixelated;
+    transition: transform 0.1s, filter 0.1s;
+}
+
+.buttons-row a:hover .button-88 {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.buttons-linkback {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 10px;
+    color: var(--mac-grey-6);
+}
+
+.buttons-linkback span {
+    flex-shrink: 0;
+}
+
+.buttons-linkback input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--mac-black);
+    background: var(--mac-grey-1);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .latest-projects {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .buttons-linkback {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
