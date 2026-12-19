@@ -92,7 +92,7 @@ python main.py              # http://127.0.0.1:5001
 
 ### CloudFront assets
 
-Heavy page assets (images for home, about, setup, homelab, the header banner, the page background (`images/background.jpg`) and email banners) are served from an AWS CloudFront distribution instead of the Flask server.
+Heavy page assets (images for home, about, setup, homelab, the header banner, the page background (`images/background.jpg`), the Sensual Things calendar photos (`images/sensual_stuff/01.webp` to `12.webp`) and email banners) are served from an AWS CloudFront distribution instead of the Flask server.
 
 - The CDN mirrors the `static/` folder with the same relative paths, e.g. `static/images/banner.png` lives at `https://dxxxx.cloudfront.net/images/banner.png`.
 - Templates use the `cdn_url('images/...')` helper ([app/utils.py](website/app/utils.py)). When `CDN_URL` is set in `.env`, it returns the CloudFront URL; when it is empty, it falls back to the local `/static` path, so development works without the CDN.

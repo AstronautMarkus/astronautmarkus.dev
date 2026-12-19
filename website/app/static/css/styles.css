@@ -823,3 +823,78 @@ hr {
         text-align: center;
     }
 }
+
+/* ── Sidebar: this month's workshop calendar page (main/_pinup_widget.html) ── */
+.pinup-mini {
+    position: relative;
+    display: block;
+    margin-top: 14px;
+    padding: 12px 8px 6px;
+    color: #1b1b1b;
+    text-decoration: none;
+    background: linear-gradient(#f7f3ea, #e6dfcd);
+    border-radius: 3px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.5);
+    transform: rotate(1.2deg);
+    transition: transform 0.15s;
+}
+
+.pinup-mini:hover {
+    color: #1b1b1b;
+    text-decoration: none;
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(63, 180, 240, 0.55);
+}
+
+.pinup-mini-rings {
+    position: absolute;
+    top: -6px;
+    left: 10px;
+    right: 10px;
+    height: 13px;
+    background: repeating-linear-gradient(90deg,
+        transparent 0 5px,
+        #6d7175 5px 6px, #e9ecee 6px 8px, #3a3d40 8px 9px,
+        transparent 9px 14px);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.pinup-mini img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid #2a2a2a;
+}
+
+.pinup-mini-caption {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4px;
+    text-align: center;
+}
+
+.pinup-mini-kicker {
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 16px;
+    line-height: 1.1;
+    color: #c41e16;
+}
+
+.pinup-mini-name {
+    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pinup-mini-sponsor {
+    display: block;
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid #1b1b1b;
+    font-family: Georgia, serif;
+    font-size: 8.5px;
+    font-style: italic;
+    text-align: center;
+}

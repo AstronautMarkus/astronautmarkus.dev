@@ -237,6 +237,8 @@ def create_app():
 
 	@app.context_processor
 	def inject_globals():
+		from app.routes.main.workshop import pinup_of_month
+
 		def icon(name):
 			return url_for('static', filename=f'images/icons/{name}')
 
@@ -248,6 +250,8 @@ def create_app():
 			'background_url': cdn_url(f'images/{BACKGROUND_IMAGE}'),
 			'storage_url': _storage_url,
 			'cv_url': _cv_url(),
+			# this month's hardware pin-up, for the sidebar calendar
+			'pinup': pinup_of_month(),
 		}
 
 	# ── Error handlers ────────────────────────────────────────────

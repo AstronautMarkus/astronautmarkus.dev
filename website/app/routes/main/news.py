@@ -34,6 +34,8 @@ UPDATES = (
                     'Íconos Oxylite en todo el sitio, en SVG, para que se vean nítidos a cualquier tamaño. Apple y Tux ahora llevan sus logos oficiales.'),
             ('new', 'This News page: every update and featured project in one readable place.',
                     'Esta página de Novedades: todas las actualizaciones y proyectos destacados en un solo lugar, fácil de leer.'),
+            ('new', 'Sensual Things: a workshop wall calendar with one piece of hardware a month, and this month\'s one in the sidebar.',
+                    'Cosas Sensuales: un calendario de taller con una pieza de hardware por mes, y la del mes en la barra lateral.'),
             ('new', 'A new motto in the top bar. You accept everything that will happen from now on.',
                     'Un lema nuevo en la barra superior. Aceptas todo lo que pase a partir de ahora.'),
             ('improved', 'The home page got some attitude: a new bio, the development cycle as a 2007 media player, a rap sheet instead of a system monitor, and the latest projects, guestbook signatures and 88x31 buttons.',

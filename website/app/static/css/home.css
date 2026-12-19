@@ -979,6 +979,12 @@
 
 .featured-more:hover {
     color: var(--link);
+    text-decoration: none;
+}
+
+.latest-project:hover {
+    color: var(--mac-black);
+    text-decoration: none;
 }
 
 .alert-footer a {
