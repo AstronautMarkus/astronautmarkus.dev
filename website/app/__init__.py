@@ -22,7 +22,6 @@ from werkzeug.exceptions import NotFound as _WerkzeugNotFound
 from app.storage import storage
 from app.utils import safe_redirect_target, cdn_url
 from app.storage.url_cache import get_or_set as _cache_get_or_set
-from app import theme_schedule
 
 # S3-backed files are served via temporary presigned URLs, cached
 # server-side for almost as long as they remain valid so every visitor
@@ -30,19 +29,10 @@ from app import theme_schedule
 PRESIGNED_URL_TTL = 60 * 60 * 24  # 1 day
 PRESIGNED_URL_CACHE_TTL = PRESIGNED_URL_TTL - 60 * 10
 
-# Public site skins: name -> switcher label. Each theme owns
-# static/images/icons/<name>/ (its theme-logo.png plus any icon overrides) and,
-# except the default, static/css/themes/<name>.css loaded last over tokens.css.
-# Labels name a look, never a trademark: the keys stay as they were so saved
-# theme cookies, stylesheets and icon folders keep working.
-THEMES            = {'system7': 'Rainbow', 'macosx': 'Aqua', 'cyberpunk': 'Cyberpunk', 'gensokyo': 'Gensokyo', 'win95': '95', 'socom': 'USSOCOM', 'dmc': 'Devil', 'win7': 'Seven'}
-# Header art per theme (under static/images/, or CDN_URL/images/ when set)
-THEME_BANNERS     = {'system7': 'banner.png', 'macosx': 'banner-aqua.png', 'cyberpunk': 'banner-cyberpunk.png', 'gensokyo': 'banner-gensokyo.png', 'win95': 'banner-95.png', 'socom': 'banner-socom.png', 'dmc': 'banner-dmc.png', 'win7': 'banner-win7.png'}
-THEME_COOKIE_NAME = 'theme'
-DEFAULT_THEME     = 'system7'
-# A picked theme is remembered for a week, then the visitor goes back to the weekly rotation.
-THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
-THEME_AUTO        = 'auto'
+# Header art (under static/images/, or CDN_URL/images/ when set)
+BANNER_IMAGE = 'hello-banner.jpg'
+# Page backdrop photo (under static/images/, or CDN_URL/images/ when set)
+BACKGROUND_IMAGE = 'metalheart_179.jpg'
 
 db             = SQLAlchemy()
 migrate        = Migrate()
@@ -133,28 +123,6 @@ def create_app():
 			LANG_COOKIE_NAME,
 			lang,
 			max_age=60 * 60 * 24 * 365,
-			samesite='Lax',
-		)
-		return response
-
-	# ── Theme switcher route ──────────────────────────────────────
-	@app.get('/theme/<theme_name>')
-	def set_theme(theme_name):
-		theme = theme_name.lower()
-		response = redirect(safe_redirect_target(request.args.get('next')))
-
-		# "auto" drops the cookie so the weekly rotation applies again
-		if theme == THEME_AUTO:
-			response.delete_cookie(THEME_COOKIE_NAME, samesite='Lax')
-			return response
-
-		if theme not in THEMES:
-			theme = DEFAULT_THEME
-
-		response.set_cookie(
-			THEME_COOKIE_NAME,
-			theme,
-			max_age=THEME_COOKIE_MAX_AGE,
 			samesite='Lax',
 		)
 		return response
@@ -269,30 +237,21 @@ def create_app():
 
 	@app.context_processor
 	def inject_globals():
-		# No (or an unknown) cookie means the visitor never picked: follow the weekly rotation.
-		theme = request.cookies.get(THEME_COOKIE_NAME)
-		theme_is_auto = theme not in THEMES
-		if theme_is_auto:
-			theme = theme_schedule.theme_for_week(theme_schedule.today(), list(THEMES))
+		from app.routes.main.workshop import pinup_of_month
 
 		def icon(name):
-			# Themes only ship the icons they restyle; the rest come from the default set.
-			path = f'images/icons/{theme}/{name}'
-			if not os.path.isfile(os.path.join(app.static_folder, path)):
-				path = f'images/icons/{DEFAULT_THEME}/{name}'
-			return url_for('static', filename=path)
+			return url_for('static', filename=f'images/icons/{name}')
 
 		return {
 			'current_year': datetime.now().year,
 			'current_lang': get_current_language(),
-			'themes': THEMES,
-			'current_theme': theme,
-			'theme_is_auto': theme_is_auto,
 			'icon': icon,
-			'theme_stylesheet': None if theme == DEFAULT_THEME else f'css/themes/{theme}.css',
-			'theme_banner_url': cdn_url(f'images/{THEME_BANNERS[theme]}'),
+			'banner_url': cdn_url(f'images/{BANNER_IMAGE}'),
+			'background_url': cdn_url(f'images/{BACKGROUND_IMAGE}'),
 			'storage_url': _storage_url,
 			'cv_url': _cv_url(),
+			# this month's hardware pin-up, for the sidebar calendar
+			'pinup': pinup_of_month(),
 		}
 
 	# ── Error handlers ────────────────────────────────────────────

@@ -1,0 +1,101 @@
+{% extends "base/base.html" %}
+{#- Sensual Things, the workshop calendar (routes/main/workshop.py): one language-aware template. -#}
+{% set L = 0 if current_lang == 'en' else 1 %}
+{% set c = current %}
+
+{% block title %}{{ ('Sensual Things', 'Cosas Sensuales')[L] }} · {{ c.month_name[L] }}{% endblock %}
+{% block description %}{{ ('A workshop wall calendar of sensual things: one piece of hardware a month.', 'Un calendario de taller con cosas sensuales: una pieza de hardware por mes.')[L] }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/calendar.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="welcome-card">
+    <div class="card-header">
+        <img src="{{ icon('calendar.svg') }}" alt="" class="nav-icon">
+        {{ ('Sensual Things · %d Calendar', 'Cosas Sensuales · Calendario %d')[L] | format(year) }}
+    </div>
+
+    <div class="wallcal-wrap">
+        <article class="wallcal" aria-label="{{ c.month_name[L] }} {{ year }}">
+            <div class="wallcal-rings" aria-hidden="true"></div>
+
+            <figure class="wallcal-photo">
+                <img src="{{ cdn_url(c.image) }}" alt="{{ c.name }}" class="modal-image"
+                     data-modal-group="pinup" data-title="{{ c.name }}">
+                <figcaption class="wallcal-banner">
+                    <span class="wallcal-kicker">{{ ('Sensual thing of %s', 'Cosa sensual de %s')[L] | format(c.month_name[L]) }}</span>
+                    <span class="wallcal-name">{{ c.name }}</span>
+                </figcaption>
+            </figure>
+
+            <div class="wallcal-bottom">
+                <dl class="wallcal-sheet">
+                    <dt>{{ ('From', 'Origen')[L] }}</dt><dd>{{ c.origin[L] }}</dd>
+                    <dt>{{ ('Measurements', 'Medidas')[L] }}</dt><dd>{{ c.stats[L] }}</dd>
+                    <dt>{{ ('Turn-ons', 'Le gusta')[L] }}</dt><dd>{{ c.likes[L] }}</dd>
+                    <dt>{{ ('Turn-offs', 'No soporta')[L] }}</dt><dd>{{ c.dislikes[L] }}</dd>
+                </dl>
+
+                <table class="wallcal-grid">
+                    <caption>{{ c.month_name[L] }} {{ year }}</caption>
+                    <thead>
+                        <tr>{% for d in (('Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'), ('Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'))[L] %}<th>{{ d }}</th>{% endfor %}</tr>
+                    </thead>
+                    <tbody>
+                        {% for week in weeks %}
+                        <tr>
+                            {% for day in week %}
+                            <td class="{{ 'is-red' if day and (loop.last or day in holidays) }}{{ ' is-today' if day and day == today_day }}">{{ day or '' }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <footer class="wallcal-sponsor">
+                <strong>{{ ('AstronautMarkus Workshop', 'Taller AstronautMarkus')[L] }}</strong>
+                <span>{{ ('Spare parts & repairs · Phone 600-ROOT', 'Repuestos y servicio técnico · Fono 600-ROOT')[L] }}</span>
+            </footer>
+            <p class="wallcal-credit">
+                {{ ('Photo', 'Foto')[L] }}: <a href="{{ c.credit[2] }}" target="_blank" rel="noopener noreferrer">{{ c.credit[0] }}</a>,
+                {{ c.credit[1] }}, Wikimedia Commons
+            </p>
+        </article>
+
+        <nav class="wallcal-nav">
+            {% set prev = 12 if c.month == 1 else c.month - 1 %}
+            {% set next = 1 if c.month == 12 else c.month + 1 %}
+            <a href="{{ url_for('main.workshop_calendar', m=prev) }}" class="wallcal-btn">&larr; {{ months[prev - 1].month_name[L] }}</a>
+            <a href="{{ url_for('main.workshop_calendar', m=next) }}" class="wallcal-btn">{{ months[next - 1].month_name[L] }} &rarr;</a>
+        </nav>
+    </div>
+</section>
+
+<section class="welcome-card">
+    <div class="card-header">
+        <img src="{{ icon('photos.svg') }}" alt="" class="nav-icon">
+        {{ ('The whole year', 'Todo el año')[L] }}
+    </div>
+    <div class="wallcal-months">
+        {% for m in months %}
+        <a href="{{ url_for('main.workshop_calendar', m=m.month) }}" class="wallcal-thumb"{% if m.month == c.month %} aria-current="page"{% endif %}>
+            <img src="{{ cdn_url(m.image) }}" alt="" loading="lazy">
+            <span class="wallcal-thumb-month">{{ m.month_name[L] }}</span>
+            <span class="wallcal-thumb-name">{{ m.name }}</span>
+        </a>
+        {% endfor %}
+    </div>
+    <div class="wallcal-credits">
+        <p>{{ ('Real photos from Wikimedia Commons, resized and converted to WebP. Thanks to their authors:', 'Fotos reales de Wikimedia Commons, achicadas y convertidas a WebP. Gracias a sus autores:')[L] }}</p>
+        <ul>
+            {% for m in months %}
+            <li>{{ m.month_name[L] }}: <a href="{{ m.credit[2] }}" target="_blank" rel="noopener noreferrer">{{ m.name }}</a>, {{ m.credit[0] }} ({{ m.credit[1] }})</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

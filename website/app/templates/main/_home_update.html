@@ -1,0 +1,25 @@
+{#- The newest update as a card on the home page; the rest live on /news. -#}
+{% set L = 0 if current_lang == 'en' else 1 %}
+{% set u = updates[0] %}
+<section class="welcome-card alert-card">
+    <div class="card-header alert-header">
+        <img src="{{ icon(u.icon) }}" alt="" class="nav-icon">
+        {{ ('AstronautMarkusDev %s Update', 'Actualización de AstronautMarkusDev %s')[L] | format(u.version) }}
+    </div>
+    <div class="alert-stripe"></div>
+    <div class="alert-body">
+        <div class="alert-intro">{{ u.intro[L] }}</div>
+        <ul class="alert-list">
+            {% for tag, en, es in u.changes[:5] %}
+            <li><span class="alert-tag {{ tags[tag][0] }}">{{ tags[tag][1 + L] }}</span> {{ (en, es)[L] }}</li>
+            {% endfor %}
+        </ul>
+        {% if u.changes | length > 5 %}
+        <a href="{{ url_for('main.news') }}#{{ u.id }}" class="alert-more">{{ ('…and %d more changes', '…y %d cambios más')[L] | format(u.changes | length - 5) }}</a>
+        {% endif %}
+    </div>
+    <div class="alert-footer">
+        <a href="{{ url_for('main.news') }}#updates">{{ ('Every update since 2.0', 'Todas las actualizaciones desde la 2.0')[L] }}
+            <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"></a>
+    </div>
+</section>

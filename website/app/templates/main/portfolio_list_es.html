@@ -16,12 +16,12 @@
         <div class="reader-actions">
             {% if cv_url %}
             <a href="{{ cv_url }}" class="reader-chip reader-chip--primary"><img
-                    src="{{ icon('page_white_acrobat.png') }}" alt="" class="nav-icon">Descargar CV</a>
+                    src="{{ icon('page_white_acrobat.svg') }}" alt="" class="nav-icon">Descargar CV</a>
             {% endif %}
             <a href="https://github.com/{{ config.GITHUB_USERNAME }}" class="reader-chip" target="_blank" rel="noopener noreferrer"><img
-                    src="{{ icon('open_source.png') }}" alt="" class="nav-icon">GitHub</a>
+                    src="{{ icon('open_source.svg') }}" alt="" class="nav-icon">GitHub</a>
             <a href="{{ url_for('contact.contact') }}" class="reader-chip"><img
-                    src="{{ icon('email.png') }}" alt="" class="nav-icon">Contacto</a>
+                    src="{{ icon('email.svg') }}" alt="" class="nav-icon">Contacto</a>
         </div>
     </div>
     {% if projects %}
@@ -94,11 +94,11 @@
                 <div class="reader-actions">
                     {% if project.project_url %}
                     <a href="{{ project.project_url }}" class="reader-chip reader-chip--primary" target="_blank" rel="noopener noreferrer"><img
-                            src="{{ icon('rocket.png') }}" alt="" class="nav-icon">Ver proyecto</a>
+                            src="{{ icon('rocket.svg') }}" alt="" class="nav-icon">Ver proyecto</a>
                     {% endif %}
                     {% if project.github_repo_url %}
                     <a href="{{ project.github_repo_url }}" class="reader-chip" target="_blank" rel="noopener noreferrer"><img
-                            src="{{ icon('open_source.png') }}" alt="" class="nav-icon">Código</a>
+                            src="{{ icon('open_source.svg') }}" alt="" class="nav-icon">Código</a>
                     {% endif %}
                 </div>
                 {% endif %}

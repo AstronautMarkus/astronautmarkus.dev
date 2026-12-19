@@ -1,3 +1,11 @@
+/* ── Site shell: dark Frutiger Aero ─────────────────────────────────────────
+   A 2000s personal-portal layout: one big window of black glass floating
+   over a photo, with red, green and blue as the accents. Inside it: a slim top strip, the banner, a row of
+   glossy black buttons, three columns (explore menu, content, projects) and
+   a footer that carries the visitor counter. The page scrolls like a normal
+   web page of that era. Values come from tokens.css; page stylesheets only
+   style what goes inside .main-content. */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,6 +15,7 @@
 html {
     scroll-behavior: smooth;
     scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    color-scheme: dark;
 }
 
 html::-webkit-scrollbar {
@@ -18,42 +27,53 @@ html::-webkit-scrollbar-track {
 }
 
 html::-webkit-scrollbar-thumb {
-    background: var(--scroll-thumb);
-    border: 3px solid var(--scroll-track);
+    background: linear-gradient(90deg, #5a605c, #2c302d 50%, #161917 51%, #2a2e2b);
+    border: 1px solid #000000;
     border-radius: 7px;
 }
 
 html::-webkit-scrollbar-thumb:hover {
-    background: var(--scroll-thumb-hover);
+    background: var(--aero-gloss-blue);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html,
-    .main-content {
+    html {
         scroll-behavior: auto;
     }
 }
 
 body {
+    min-height: 100vh;
     background: var(--desktop-bg);
-    color: var(--mac-black);
+    color: var(--aero-ink);
     font-family: var(--font-body);
-    display: flex;
-    justify-content: center;
-    padding: 20px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 24px 16px 32px;
 }
 
 a {
     color: var(--link);
-    text-decoration: underline;
+    text-decoration: none;
     font-weight: bold;
 }
 
 a:hover {
+    color: #a8dcff;
     text-decoration: underline;
 }
 
-/* Rainbow accent utilities — decorative only, never a base fill */
+:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+}
+
+::selection {
+    background: #1f6fc4;
+    color: #ffffff;
+}
+
+/* Accent utilities kept for page markup */
 .rainbow-bar {
     height: 4px;
     background: var(--rainbow-gradient);
@@ -64,169 +84,226 @@ a:hover {
 }
 
 .rainbow-stripe-diagonal-grey {
-    background-image: repeating-linear-gradient(45deg,
-            var(--mac-grey-1) 0 8px,
-            var(--mac-grey-2) 8px 16px);
+    background: var(--aero-gloss-black);
 }
 
-/* The whole site is one retro window. It started as a fixed 920px box; now it
-   grows with the screen up to --window-max and fills the viewport's height,
-   so the content scrolls inside it like an app window. zoom keeps the
-   original 10% bump, so widths and heights are divided by it to land on
-   real screen pixels. */
-.page-wrapper {
-    --window-zoom: 1.1;
-    --window-max: 1240px;
-    --window-gap: 20px;
+/* ── The window ────────────────────────────────────────────────────────── */
+
+.site {
+    max-width: 1200px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    width: min(var(--window-max), calc((100vw - 2 * var(--window-gap)) / var(--window-zoom)));
-    height: calc((100vh - 2 * var(--window-gap)) / var(--window-zoom));
-    min-height: 560px;
-    background-color: var(--mac-white);
-    border: var(--frame);
-    box-shadow: var(--shadow-flat-3);
-    zoom: var(--window-zoom);
-    border-radius: var(--radius-card);
-    overflow: clip;
+    gap: 10px;
+    padding: 0 12px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 46px 46px 14px 14px;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02) 140px, transparent 141px),
+        rgba(8, 10, 9, 0.84);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+    box-shadow: 0 0 0 1px #000000, inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--shadow-flat-3);
 }
 
-.page-wrapper > * {
-    flex-shrink: 0;
-}
-
-.header-top-nav {
-    background: var(--titlebar-bg);
-    text-align: right;
-    padding: 3px 15px;
-    font-family: var(--font-chrome);
-    font-size: var(--chrome-size);
-    font-weight: var(--chrome-weight);
-    color: var(--mac-black);
-    border-bottom: 1px solid var(--line);
-}
-
-.header-top-nav a {
-    color: var(--mac-black);
-    text-decoration: none;
-    margin-left: 15px;
-    padding: 1px 4px;
-}
-
-.header-top-nav a:hover {
-    background: var(--select-bg);
-    color: var(--select-text);
-    text-decoration: none;
-}
-
-.header-top-nav a.active {
-    text-decoration: underline;
-    color: var(--mac-black);
-}
-
-.header-top-nav a.active:hover {
-    color: var(--select-text);
-}
-
-/* Every banner image is 2418x416: the aspect ratio shows it uncropped. On a
-   wide window the height stops growing and the art is cropped at the sides
-   instead, so the banner never eats the content area. */
-.header-main {
-    aspect-ratio: 2418 / 416;
-    max-height: 180px;
-    background-image: var(--banner-image);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0 20px;
+/* the inner framed boxes share one recipe: black line, faint inner light */
+.masthead,
+.main-nav,
+.panel-box,
+.main-content,
+.site-footer {
     position: relative;
-    border-bottom: var(--frame);
+    border: 1px solid #000000;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
+/* ── Top strip ─────────────────────────────────────────────────────────── */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px 0 34px;
+    font-family: var(--font-chrome);
+    font-size: 12px;
+    color: var(--mac-grey-6);
+}
+
+.topbar-greeting {
+    display: inline-flex;
+    align-items: center;
+    font-style: italic;
+}
+
+.topbar-langs {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.topbar-langs a {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    background: var(--aero-gloss-button);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-weight: normal;
+    text-decoration: none;
+}
+
+.topbar-langs a:hover {
+    background: var(--aero-gloss-hot);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.topbar-langs a.active {
+    background: var(--aero-gloss-blue);
+    border-color: var(--aero-edge-blue);
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 20, 60, 0.85);
+}
+
+/* ── Banner ────────────────────────────────────────────────────────────── */
+
+/* The banner art is 2418x416: shown whole until the masthead reaches its
+   max height, then cropped at the sides. */
+.masthead {
+    aspect-ratio: 2418 / 416;
+    max-height: 200px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: var(--banner-image) center / cover no-repeat, var(--aero-gloss-black);
+    overflow: hidden;
+}
+
+/* the glass reflection across the top half */
+.masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 55% 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.02));
+    pointer-events: none;
+}
+
+/* the wordmark, centered over the art */
 .logo-area {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     text-align: center;
+    text-decoration: none;
+}
+
+.logo-area:hover {
+    text-decoration: none;
 }
 
 .logo-title {
     font-family: var(--font-wordmark);
-    font-size: 36px;
-    font-weight: 700;
-    font-style: italic;
-    line-height: 0.95;
-    letter-spacing: -0.5px;
-    color: var(--mac-white);
-    -webkit-text-stroke: 0.75px var(--mac-black);
-    text-stroke: 0.75px var(--mac-black);
-    text-shadow:
-        1px 1px 0 var(--mac-black),
-        2px 2px 0 rgba(0, 0, 0, 0.5);
+    font-size: 42px;
+    font-weight: normal;
+    line-height: 1.05;
+    color: #ffffff;
+    text-shadow: 0 0 2px #000000, 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+.logo-tld {
+    color: #8fe04e;
 }
 
 .logo-subtitle {
+    margin-top: 2px;
     font-family: var(--font-chrome);
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    color: var(--mac-white);
-    text-transform: var(--chrome-case);
-    text-shadow: 1px 1px 0px var(--mac-black);
-    display: block;
-    text-align: center;
+    font-size: 15px;
+    color: #ffffff;
+    text-shadow: 0 0 2px #000000, 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
-
-.audio-btn {
-    background: var(--button-bg);
-    color: var(--mac-black);
-    font-family: var(--font-chrome);
-    font-size: 9px;
-    font-weight: bold;
-    padding: 3px 6px;
-    border-radius: var(--radius-button);
-    border: 1px solid var(--line);
-    cursor: pointer;
-}
+/* ── Main nav: a row of glossy black buttons ───────────────────────────── */
 
 .main-nav {
-    background: var(--toolbar-bg);
-    border-bottom: var(--frame);
     display: flex;
-    justify-content: space-around;
-    padding: 4px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 8px;
+    background: var(--aero-gloss-black);
 }
 
-.main-nav a {
+.main-nav > a,
+.main-nav .nav-dropdown-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 14px;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    background: var(--aero-gloss-button);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     font-family: var(--font-chrome);
-    font-size: var(--chrome-size);
-    font-weight: var(--chrome-weight);
-    color: var(--mac-black);
+    font-size: 14px;
+    font-weight: normal;
+    color: #ffffff;
     text-decoration: none;
-    padding: 2px 8px;
-    border-right: 1px solid var(--mac-grey-4);
-    text-transform: var(--chrome-case);
+    text-shadow: 0 1px 2px #000000;
 }
 
-.main-nav a:last-child {
-    border-right: none;
-}
-
-.main-nav a:hover {
-    background: var(--select-bg);
-    color: var(--select-text);
+.main-nav > a:hover,
+.main-nav .nav-dropdown-toggle:hover,
+.main-nav .nav-dropdown.open .nav-dropdown-toggle {
+    color: #ffffff;
     text-decoration: none;
+    background: var(--aero-gloss-hot);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 8px var(--fx-glow);
 }
 
-.main-nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
+.main-nav > a[aria-current="page"] {
+    background: var(--fx);
+    border-color: var(--fx-edge);
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Red, green and blue take turns along the nav bar and the menus: each item
+   gets one through --fx (fill), --fx-edge (border) and --fx-glow (hover). */
+.main-nav > :nth-child(3n + 1),
+.menu-list > li:nth-child(3n + 1),
+.nav-dropdown-menu > a:nth-child(3n + 1) {
+    --fx: var(--aero-gloss-red);
+    --fx-edge: var(--aero-edge-red);
+    --fx-glow: rgba(236, 90, 74, 0.45);
+}
+
+.main-nav > :nth-child(3n + 2),
+.menu-list > li:nth-child(3n + 2),
+.nav-dropdown-menu > a:nth-child(3n + 2) {
+    --fx: var(--aero-gloss-green);
+    --fx-edge: var(--aero-edge-green);
+    --fx-glow: rgba(114, 209, 58, 0.45);
+}
+
+.main-nav > :nth-child(3n),
+.menu-list > li:nth-child(3n),
+.nav-dropdown-menu > a:nth-child(3n) {
+    --fx: var(--aero-gloss-blue);
+    --fx-edge: var(--aero-edge-blue);
+    --fx-glow: rgba(63, 168, 240, 0.45);
+}
+
+.main-nav .nav-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
 }
 
 .nav-dropdown {
@@ -237,33 +314,24 @@ a:hover {
     cursor: pointer;
 }
 
-/* the other .main-nav links are flex items (blockified); the toggle sits one
-   level down inside .nav-dropdown, so it must be made a block too or it lines
-   up on the text baseline and hangs a couple of pixels lower */
-.main-nav .nav-dropdown {
-    display: flex;
-    flex-direction: column; /* on phones the open menu flows below the toggle */
-}
-
-.main-nav .nav-dropdown-toggle {
-    display: block;
-}
-
 .nav-caret {
-    font-size: 8px;
-    margin-left: 2px;
+    font-size: 9px;
+    margin-left: 4px;
 }
 
 .nav-dropdown-menu {
     display: none;
     position: absolute;
-    top: 100%;
-    /* right-anchored: both toggles sit at the right end of their bar, and .page-wrapper clips overflow */
+    top: calc(100% + 6px);
     right: 0;
-    min-width: 170px;
-    background: var(--mac-white);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-flat-2);
+    min-width: 200px;
+    padding: 5px;
+    background: rgba(12, 15, 13, 0.95);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid #000000;
+    border-radius: 8px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.1), var(--shadow-flat-2);
     z-index: 50;
 }
 
@@ -272,216 +340,241 @@ a:hover {
 }
 
 .nav-dropdown-menu a {
-    display: block;
+    display: flex;
+    align-items: center;
     padding: 6px 10px;
-    border-right: none;
-    border-bottom: 1px solid var(--mac-grey-3);
-}
-
-.nav-dropdown-menu a:last-child {
-    border-bottom: none;
-}
-
-.nav-dropdown-menu a:hover {
-    background: var(--select-bg);
-    color: var(--select-text);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: var(--font-chrome);
+    font-size: 13px;
+    font-weight: normal;
+    color: #ffffff;
     text-decoration: none;
 }
 
-/* Theme picker: same dropdown, inline in the right-aligned top bar */
-.theme-hint .nav-icon {
-    margin: 0 0 0 4px;
+.nav-dropdown-menu a:hover {
+    background: var(--fx);
+    border-color: var(--fx-edge);
+    color: #ffffff;
+    text-decoration: none;
 }
 
+/* ── Three columns ─────────────────────────────────────────────────────── */
 
-.header-top-nav .nav-dropdown {
-    display: inline-block;
-}
-
-.header-top-nav .nav-dropdown-menu {
-    text-align: left;
-}
-
-/* (0,2,1) so theme rules for plain .header-top-nav a can't turn items inline */
-.header-top-nav .nav-dropdown-menu a {
-    display: flex;
-    align-items: center;
-    margin: 0;
-}
-
-/* beats theme .header-top-nav a.active backgrounds, which left hover text white-on-white */
-.header-top-nav .nav-dropdown-menu a:hover {
-    background: var(--select-bg);
-    color: var(--select-text);
-}
-
-.content-container {
-    position: relative;
-    flex: 1 1 auto; /* beats .page-wrapper > * above: this is the part that gives */
-    min-height: 0;
-    background: var(--mac-grey-1);
+.layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 210px;
+    grid-template-areas: "left main right";
+    align-items: start;
+    gap: 10px;
 }
 
 .sidebar {
-    width: 250px;
-    height: 100%;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    background: var(--sidebar-bg);
-    padding: 15px 10px;
-    border-right: var(--frame);
+    grid-area: left;
 }
 
+.main-content {
+    grid-area: main;
+}
+
+.sidebar-right {
+    grid-area: right;
+}
+
+.sidebar,
+.sidebar-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* Wide screens: both side columns follow the page while it scrolls. They
+   are capped at the viewport height; a column taller than that scrolls on
+   its own (no visible scrollbar) instead of being cut off. */
+@media (min-width: 1101px) {
+    .sidebar,
+    .sidebar-right {
+        position: sticky;
+        top: 12px;
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .sidebar::-webkit-scrollbar,
+    .sidebar-right::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ── Panels ────────────────────────────────────────────────────────────── */
+
 .panel-box {
-    background: var(--mac-white);
-    border: 1px solid var(--line);
+    background: var(--aero-glass);
     border-radius: var(--radius-card);
     margin-bottom: 15px;
     overflow: hidden;
 }
 
-/* the sidebar is a fixed-height flex column that scrolls; panels clip their
-   content (overflow: hidden), so they must never be squeezed to fit it */
-.sidebar > .panel-box {
-    flex-shrink: 0;
+.sidebar .panel-box,
+.sidebar-right .panel-box {
+    margin-bottom: 0;
 }
 
 .panel-header {
-    background: var(--bar-bg);
-    color: var(--mac-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    background: var(--aero-gloss-black);
+    border-bottom: 1px solid #000000;
     font-family: var(--font-chrome);
-    font-size: var(--chrome-size);
-    font-weight: bold;
-    padding: 5px 8px;
-    text-transform: var(--chrome-case);
-    border-bottom: var(--bar-rule);
-    border-image: var(--bar-rule-image);
+    font-size: 14px;
+    font-weight: normal;
+    color: #ffffff;
+    text-shadow: 0 1px 2px #000000;
 }
 
+.panel-header .nav-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+}
+
+/* the explore menu: a stack of glossy black buttons */
 .menu-list {
     list-style: none;
-}
-
-.menu-list li {
-    border-bottom: 1px solid var(--mac-grey-4);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px;
 }
 
 .menu-list a {
-    display: block;
-    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    background: var(--aero-gloss-button);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     font-family: var(--font-chrome);
-    font-size: var(--chrome-size);
-    font-weight: var(--chrome-weight);
-    color: var(--mac-black);
+    font-size: 14px;
+    font-weight: normal;
+    color: #ffffff;
     text-decoration: none;
-    background: var(--mac-white);
-    text-transform: var(--chrome-case);
+    text-shadow: 0 1px 2px #000000;
 }
 
 .menu-list a:hover {
-    background: var(--select-bg);
-    color: var(--select-text);
+    background: var(--fx);
+    border-color: var(--fx-edge);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 8px var(--fx-glow);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu-list .nav-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
 }
 
 .spotlight-content {
-    padding: 8px;
-    font-size: 10px;
     display: flex;
+    flex-direction: column;
     gap: 8px;
-    align-items: center;
-    background: var(--mac-grey-1);
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--mac-grey-6);
 }
 
 .spotlight-img {
-    width: 70px;
-    height: 45px;
-    background: url('/static/images/announces/beercat-banner.png') no-repeat center center;
-    background-size: cover;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-tag);
-    flex-shrink: 0;
-    object-fit: cover;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: url('/static/images/announces/beercat-banner.png') center / cover no-repeat;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .spotlight-img--shiro {
     background-image: url('/static/images/announces/shiro-lq-banner.png');
 }
 
-.main-content {
-    position: absolute;
-    top: 0;
-    left: 250px;
-    right: 0;
-    bottom: 0;
-    padding: 15px;
-    overflow-y: auto;
-    scroll-behavior: smooth;
-    background: var(--mac-white);
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+.announcement-link {
+    display: block;
+    border-radius: var(--radius-card);
+    transition: transform 0.15s ease;
 }
 
-.main-content::-webkit-scrollbar {
-    width: 10px;
-}
-
-.main-content::-webkit-scrollbar-track {
-    background: var(--scroll-track);
-}
-
-.main-content::-webkit-scrollbar-thumb {
-    background: var(--scroll-thumb);
-    border-radius: 2px;
-    border: 2px solid var(--mac-grey-1);
-}
-
-.main-content::-webkit-scrollbar-thumb:hover {
-    background: var(--scroll-thumb-hover);
-}
-
-footer {
-    background: var(--bar-bg);
-    border-top: var(--frame);
-    padding: 5px 15px;
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-chrome);
-    font-size: 9px;
-    color: var(--mac-black);
-    font-weight: var(--chrome-weight);
-}
-
-footer a {
-    color: var(--link);
-    text-decoration: underline;
+.announcement-link:hover {
+    transform: translateY(-2px);
 }
 
 .announcement-image {
-    width: 200px;
     display: block;
-    margin: 0 auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-tag);
-    box-shadow: var(--shadow-flat-1);
-    pointer-events: none;
-    margin-bottom: 10px;
+    width: 100%;
+    border: 1px solid #000000;
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
+
+/* ── Content window ────────────────────────────────────────────────────── */
+
+.main-content {
+    min-height: 480px;
+    padding: 18px;
+    background: var(--aero-glass-strong);
+    border-radius: var(--radius-card);
+    font-size: 14px;
+}
+
+/* ── Footer: one slim bar of credits ──────────────────────────────────── */
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 5px 14px;
+    border-radius: 6px;
+    background: var(--aero-gloss-black);
+    color: var(--mac-grey-6);
+    font-family: var(--font-chrome);
+    font-size: 11px;
+    text-shadow: 0 1px 2px #000000;
+}
+
+/* the visitor counter, under the playlist in the right column */
+.visitor-counter {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    margin: 0 auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ── Icons ─────────────────────────────────────────────────────────────── */
 
 .icon {
     width: 16px;
     height: 16px;
     vertical-align: middle;
-    margin-right: 4px;
+    margin-right: 5px;
     pointer-events: none;
 }
 
 .nav-icon {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     image-rendering: var(--icon-rendering);
-    vertical-align: -1px;
-    margin-right: 4px;
+    vertical-align: -2px;
+    margin-right: 5px;
     pointer-events: none;
 }
 
@@ -493,32 +586,51 @@ footer a {
     pointer-events: none;
 }
 
-/* Generic tag-level resets — System 7 push-buttons, inset fields, tables, code */
+/* ── Controls ──────────────────────────────────────────────────────────── */
+
 button,
 input[type="submit"],
-input[type="button"] {
+input[type="button"],
+.audio-btn {
     font-family: var(--font-chrome);
-    background: var(--button-bg);
-    color: var(--mac-black);
-    border: 1px solid var(--line);
+    font-size: 13px;
+    background: var(--aero-gloss-button);
+    color: #ffffff;
+    border: 1px solid #000000;
     border-radius: var(--radius-button);
-    box-shadow: var(--shadow-flat-1);
-    padding: 6px 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    text-shadow: 0 1px 2px #000000;
+    padding: 6px 16px;
     cursor: pointer;
 }
 
 button:hover,
 input[type="submit"]:hover,
-input[type="button"]:hover {
-    background: var(--mac-grey-3);
+input[type="button"]:hover,
+.audio-btn:hover {
+    background: var(--aero-gloss-hot);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 8px rgba(63, 168, 240, 0.4);
 }
 
 button:active,
 input[type="submit"]:active,
 input[type="button"]:active {
-    background: var(--mac-grey-4);
-    box-shadow: none;
-    transform: translate(1px, 1px);
+    background: var(--aero-gloss-pressed);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* the main action of a form reads as the green "go" button */
+button[type="submit"],
+input[type="submit"] {
+    background: var(--aero-gloss-green);
+    border-color: #1f5c0b;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 40, 0, 0.85);
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background: linear-gradient(#c8f88a, #7fd84a 48%, #48ad22 52%, #74d040);
 }
 
 input[type="text"],
@@ -532,11 +644,19 @@ input[type="tel"],
 textarea,
 select {
     font-family: var(--font-body);
-    background: var(--mac-white);
-    color: var(--mac-black);
-    border: 1px solid var(--line);
+    font-size: 14px;
+    background: #0c0f0d;
+    color: var(--aero-ink);
+    border: 1px solid #3c4a41;
     border-radius: var(--radius-field);
-    padding: 5px 8px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+    padding: 6px 10px;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+    border-color: #5d7064;
 }
 
 input[type="text"]:focus,
@@ -549,8 +669,9 @@ input[type="search"]:focus,
 input[type="tel"]:focus,
 textarea:focus,
 select:focus {
-    outline: var(--focus-ring);
-    outline-offset: var(--focus-offset);
+    outline: none;
+    border-color: #3fa8f0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(63, 168, 240, 0.3);
 }
 
 table {
@@ -568,30 +689,31 @@ td {
 th {
     background: var(--bar-bg);
     font-family: var(--font-chrome);
-    text-transform: var(--chrome-case);
-    font-size: 10px;
+    font-size: 12px;
+    color: #ffffff;
 }
 
 tbody tr:nth-child(even) {
-    background: var(--mac-grey-1);
+    background: rgba(255, 255, 255, 0.03);
 }
 
 code {
     font-family: var(--font-mono);
-    background: var(--mac-grey-1);
-    border: 1px solid var(--mac-grey-4);
+    background: #0c0f0d;
+    border: 1px solid var(--mac-grey-3);
     border-radius: var(--radius-tag);
     padding: 1px 4px;
-    color: var(--mac-black);
+    color: #c4f78f;
 }
 
 pre {
     font-family: var(--font-mono);
-    background: var(--mac-grey-6);
-    color: var(--mac-grey-1);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-tag);
-    padding: 10px;
+    background: #070908;
+    color: #dff3e2;
+    border: 1px solid #000000;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 12px;
     overflow-x: auto;
 }
 
@@ -604,149 +726,175 @@ pre code {
 
 blockquote {
     border-left: 4px solid var(--accent);
-    background: var(--mac-grey-1);
+    background: rgba(63, 168, 240, 0.08);
+    border-radius: 0 6px 6px 0;
     padding: 8px 12px;
     margin: 10px 0;
 }
 
 hr {
     border: none;
-    border-top: 1px solid var(--mac-grey-4);
+    border-top: 1px solid var(--mac-grey-3);
     margin: 12px 0;
 }
 
-/* ── Responsive shell ──────────────────────────────────────────────────────
-   Everything above this point is the desktop window. Below 768px it turns
-   into a normal single-column page that scrolls the browser window: the
-   sidebar drops below the main content instead of sitting beside it, and
-   the nav wraps instead of overflowing. */
+/* ── Narrower screens ──────────────────────────────────────────────────── */
+
+/* the projects column moves under the explore menu */
+@media (max-width: 1100px) {
+    .layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+        grid-template-areas:
+            "left main"
+            "right main";
+    }
+}
+
+/* one column: content first, then the menus */
 @media (max-width: 768px) {
     body {
         padding: 0;
     }
 
-    .page-wrapper {
-        display: block;
-        width: 100%;
-        height: auto;
-        min-height: 0;
-        zoom: 1;
+    .site {
+        padding: 0 8px 8px;
         border-radius: 0;
     }
 
-    /* too narrow for the full-height banner: let the text set the height and crop the art */
-    .header-main {
+    .topbar {
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 8px 0;
+        text-align: center;
+    }
+
+    .masthead {
         aspect-ratio: auto;
-        max-height: none;
-        background-size: cover;
-        padding: 12px;
+        min-height: 120px;
+        padding: 16px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
     }
 
     .logo-title {
-        font-size: 20px;
-        letter-spacing: -0.3px;
+        font-size: 28px;
         overflow-wrap: anywhere;
     }
 
     .main-nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: flex-start;
-        row-gap: 3px;
+        gap: 4px;
     }
 
-    .main-nav a {
-        padding: 3px 7px;
+    .main-nav > a,
+    .main-nav .nav-dropdown-toggle {
+        padding: 4px 10px;
     }
 
-    /* Extras menu floats absolutely on desktop, where there's room to spare.
-       On a wrapped mobile nav the toggle can land anywhere in the row, so an
-       absolutely-positioned box can run off the right edge — instead let it
-       take the dropdown's full row and expand in normal flow underneath. */
+    /* the toggle can land anywhere in the wrapped row: open the menu in flow */
     .main-nav .nav-dropdown.open {
         width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .main-nav .nav-dropdown-menu {
         position: static;
         width: 100%;
-        min-width: 0;
-        box-shadow: none;
-        border: none;
-        border-top: 1px solid var(--line);
+        margin-top: 6px;
     }
 
-    /* The theme picker sits at the right end of the top bar, so it keeps
-       floating as an overlay anchored to its toggle's right edge instead of
-       stretching across the bar and pushing the language links around. */
-    .header-top-nav .nav-dropdown-menu {
-        max-width: calc(100vw - 24px);
-    }
-
-    /* Two rows: the theme picker alone on top, the language links below. The
-       "Choose a theme" hint is dropped here; it doesn't fit beside the picker. */
-    .header-top-nav {
-        display: grid;
-        grid-template-columns: auto auto;
-        justify-content: center;
-        align-items: center;
-        column-gap: 14px;
-        row-gap: 3px;
-        text-align: left;
-    }
-
-    .header-top-nav .theme-hint {
-        display: none;
-    }
-
-    .header-top-nav .nav-dropdown {
-        grid-column: 1 / -1;
-        justify-self: center;
-    }
-
-    .header-top-nav .nav-dropdown-toggle,
-    .header-top-nav > a {
-        white-space: nowrap;
-    }
-
-    .header-top-nav > a {
-        display: inline-flex;
-        align-items: center;
-        margin-left: 0;
-    }
-
-    .header-top-nav > a:nth-of-type(odd) {
-        justify-self: end;
-    }
-
-    .header-top-nav > a:nth-of-type(even) {
-        justify-self: start;
-    }
-
-    .content-container {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .sidebar {
-        order: 2;
-        width: 100%;
-        height: auto;
-        overflow-y: visible;
-        border-right: none;
-        border-top: var(--frame);
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "main"
+            "left"
+            "right";
     }
 
     .main-content {
-        order: 1;
-        position: static;
-        overflow-y: visible;
-        scroll-behavior: auto;
+        padding: 14px 12px;
+        min-height: 0;
     }
 
-    footer {
+    .site-footer {
         flex-direction: column;
-        gap: 4px;
         text-align: center;
     }
+}
+
+/* ── Sidebar: this month's workshop calendar page (main/_pinup_widget.html) ── */
+.pinup-mini {
+    position: relative;
+    display: block;
+    margin-top: 14px;
+    padding: 12px 8px 6px;
+    color: #1b1b1b;
+    text-decoration: none;
+    background: linear-gradient(#f7f3ea, #e6dfcd);
+    border-radius: 3px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.5);
+    transform: rotate(1.2deg);
+    transition: transform 0.15s;
+}
+
+.pinup-mini:hover {
+    color: #1b1b1b;
+    text-decoration: none;
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(63, 180, 240, 0.55);
+}
+
+.pinup-mini-rings {
+    position: absolute;
+    top: -6px;
+    left: 10px;
+    right: 10px;
+    height: 13px;
+    background: repeating-linear-gradient(90deg,
+        transparent 0 5px,
+        #6d7175 5px 6px, #e9ecee 6px 8px, #3a3d40 8px 9px,
+        transparent 9px 14px);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.pinup-mini img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid #2a2a2a;
+}
+
+.pinup-mini-caption {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4px;
+    text-align: center;
+}
+
+.pinup-mini-kicker {
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 16px;
+    line-height: 1.1;
+    color: #c41e16;
+}
+
+.pinup-mini-name {
+    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pinup-mini-sponsor {
+    display: block;
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid #1b1b1b;
+    font-family: Georgia, serif;
+    font-size: 8.5px;
+    font-style: italic;
+    text-align: center;
 }

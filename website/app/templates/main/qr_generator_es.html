@@ -13,8 +13,8 @@
 
 <section class="pdfgen-card">
     <div class="pdfgen-card-header">
-        <img src="{{ icon('qr.png') }}" class="icon" alt="">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> Generador de QR
+        <img src="{{ icon('qr.svg') }}" class="icon" alt="">
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> Generador de QR
     </div>
     <div class="pdfgen-card-body">
         <p class="pdfgen-intro">
@@ -29,7 +29,7 @@
     <div>
         <section class="pdfgen-card">
             <div class="pdfgen-card-header">
-                <img src="{{ icon('pencil.png') }}" class="icon" alt=""> 1. Contenido
+                <img src="{{ icon('pencil.svg') }}" class="icon" alt=""> 1. Contenido
             </div>
             <div class="pdfgen-card-body">
                 <div class="qr-types" role="radiogroup" aria-label="Tipo de QR">
@@ -90,7 +90,7 @@
 
         <section class="pdfgen-card">
             <div class="pdfgen-card-header">
-                <img src="{{ icon('photos.png') }}" class="icon" alt=""> 2. Diseño
+                <img src="{{ icon('photos.svg') }}" class="icon" alt=""> 2. Diseño
             </div>
             <div class="pdfgen-card-body">
                 <fieldset class="qr-fields" id="qr-design">
@@ -144,7 +144,7 @@
     <aside class="qr-preview-col">
         <section class="pdfgen-card">
             <div class="pdfgen-card-header">
-                <img src="{{ icon('information.png') }}" class="icon" alt=""> Vista previa
+                <img src="{{ icon('information.svg') }}" class="icon" alt=""> Vista previa
             </div>
             <div class="pdfgen-card-body">
                 <div id="qr-preview" class="qr-preview" aria-label="Vista previa del código QR" role="img"></div>
@@ -152,7 +152,7 @@
                     data-empty="Completa los campos para generar tu QR."
                     data-too-long="Demasiado contenido para un QR. Acorta el texto o baja la corrección de errores."></p>
                 <p id="qr-contrast-warning" class="qr-warning" hidden>
-                    <img src="{{ icon('warning.png') }}" class="icon" alt="">
+                    <img src="{{ icon('warning.svg') }}" class="icon" alt="">
                     Poco contraste: muchos lectores no podrán escanearlo. Usa puntos oscuros sobre fondo claro.
                 </p>
                 <label class="qr-size">Tamaño del PNG
@@ -165,10 +165,10 @@
                 </label>
                 <div class="qr-downloads">
                     <button type="button" class="pdfgen-btn" data-qr-download="png">
-                        <img src="{{ icon('download_for_linux.png') }}" class="icon" alt=""> PNG
+                        <img src="{{ icon('download_for_linux.svg') }}" class="icon" alt=""> PNG
                     </button>
                     <button type="button" class="pdfgen-btn" data-qr-download="svg">
-                        <img src="{{ icon('download_for_linux.png') }}" class="icon" alt=""> SVG
+                        <img src="{{ icon('download_for_linux.svg') }}" class="icon" alt=""> SVG
                     </button>
                 </div>
                 <div class="qr-payload-label">Contenido exacto del QR:</div>
@@ -181,8 +181,8 @@
 
 <section class="pdfgen-card" id="why">
     <div class="pdfgen-card-header">
-        <img src="{{ icon('warning.png') }}" class="icon" alt="">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> ¿Por Qué Existe Esto?
+        <img src="{{ icon('warning.svg') }}" class="icon" alt="">
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> ¿Por Qué Existe Esto?
     </div>
     <div class="pdfgen-card-body qr-prose">
         <p>
@@ -205,16 +205,16 @@
 
 <section class="pdfgen-card">
     <div class="pdfgen-card-header">
-        <img src="{{ icon('wrench.png') }}" class="icon" alt="">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> Sobre Esta Herramienta
+        <img src="{{ icon('wrench.svg') }}" class="icon" alt="">
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> Sobre Esta Herramienta
     </div>
     <div class="pdfgen-card-body">
         <ul class="pdfgen-tech-list">
-            <li><img src="{{ icon('computer_error.png') }}" class="icon" alt=""><strong>Dónde se genera:</strong>&nbsp;en tu navegador. Una vez cargada la página, funciona hasta sin internet.</li>
-            <li><img src="{{ icon('prohibition_button.png') }}" class="icon" alt=""><strong>Qué se guarda:</strong>&nbsp;nada. El servidor ni siquiera recibe lo que escribes.</li>
-            <li><img src="{{ icon('calendar.png') }}" class="icon" alt=""><strong>Vencimiento:</strong>&nbsp;nunca. Tu QR no depende de este sitio.</li>
-            <li><img src="{{ icon('download_for_linux.png') }}" class="icon" alt=""><strong>Formatos:</strong>&nbsp;PNG hasta 4096 px y SVG vectorial para imprenta. Sin marca de agua.</li>
-            <li><img src="{{ icon('open_source.png') }}" class="icon" alt=""><strong>Librería:</strong>&nbsp;qr-code-styling (MIT), servida desde este mismo sitio, sin CDN de terceros.</li>
+            <li><img src="{{ icon('computer_error.svg') }}" class="icon" alt=""><strong>Dónde se genera:</strong>&nbsp;en tu navegador. Una vez cargada la página, funciona hasta sin internet.</li>
+            <li><img src="{{ icon('prohibition_button.svg') }}" class="icon" alt=""><strong>Qué se guarda:</strong>&nbsp;nada. El servidor ni siquiera recibe lo que escribes.</li>
+            <li><img src="{{ icon('calendar.svg') }}" class="icon" alt=""><strong>Vencimiento:</strong>&nbsp;nunca. Tu QR no depende de este sitio.</li>
+            <li><img src="{{ icon('download_for_linux.svg') }}" class="icon" alt=""><strong>Formatos:</strong>&nbsp;PNG hasta 4096 px y SVG vectorial para imprenta. Sin marca de agua.</li>
+            <li><img src="{{ icon('open_source.svg') }}" class="icon" alt=""><strong>Librería:</strong>&nbsp;qr-code-styling (MIT), servida desde este mismo sitio, sin CDN de terceros.</li>
         </ul>
     </div>
 </section>

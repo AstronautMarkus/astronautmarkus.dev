@@ -1,10 +1,9 @@
 /* Blog post and portfolio project pages (main/blog_post*.html,
    main/portfolio_detail*.html): reading progress bar, table of contents
    and copy buttons on code blocks.
-   On desktop the article scrolls inside .main-content (the window's content
-   pane) and the table of contents moves to the top of the sidebar; on phones
-   the browser window scrolls and the TOC stays folded above the text. TOC
-   links are plain #anchors, which scroll whichever of the two holds them. */
+   The page scrolls the browser window. On desktop the table of contents
+   moves into the left sidebar, which follows the page while you read; on phones it
+   stays folded above the text. TOC links are plain #anchors. */
 (function () {
     var article = document.querySelector('.article');
     if (!article) return;

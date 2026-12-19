@@ -28,7 +28,7 @@
 
 <section class="welcome-card">
     <div class="card-header">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> Widgets
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> Widgets
     </div>
     <div class="widget-body">
         {% if current_lang == 'es' %}
@@ -47,7 +47,7 @@
 ] %}
 <section class="welcome-card">
     <div class="card-header">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> {{ label }}
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> {{ label }}
     </div>
     {{ snippets(label, url_for(endpoint, _external=True), link) }}
 </section>
@@ -56,7 +56,7 @@
 {% if projects %}
 <section class="welcome-card">
     <div class="card-header">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> {{ 'Proyectos del portafolio' if current_lang == 'es' else 'Portfolio projects' }}
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> {{ 'Proyectos del portafolio' if current_lang == 'es' else 'Portfolio projects' }}
     </div>
     {% for project in projects %}
     <details class="widget-project">
@@ -69,7 +69,7 @@
 
 <section class="welcome-card">
     <div class="card-header">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> {{ 'Contador de visitas' if current_lang == 'es' else 'Visitor counter' }}
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> {{ 'Contador de visitas' if current_lang == 'es' else 'Visitor counter' }}
     </div>
     {{ snippets('Visitor counter', url_for('utils.visitor_counter', _external=True), url_for('main.home', _external=True)) }}
 </section>

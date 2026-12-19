@@ -1,0 +1,31 @@
+SVG icons (*.svg)
+-----------------
+The SVG icons in this folder come from Oxylite Icons v1.3.0, a skeuomorphic
+icon theme based on KDE's Oxygen icons and other free icon sets:
+https://store.kde.org/p/2055724
+
+Each icon keeps its own license from the theme: GPL-2.0-or-later,
+GPL-3.0-or-later, LGPL-2.0-or-later, LGPL-3.0 or LGPL-3.0-or-later.
+OXYLITE-LICENSES.yml lists, for every SVG here, the Oxylite file it was
+copied from, its license and the icons it is based on.
+
+Modifications: renamed only; the drawings are unchanged.
+
+Licenses:
+  GPL   https://www.gnu.org/licenses/gpl-3.0.html
+  LGPL  https://www.gnu.org/licenses/lgpl-3.0.html
+
+Icons not from Oxylite
+----------------------
+Oxylite has no equivalent for these:
+
+linux.svg        Tux by Larry Ewing (lewing@isc.tamu.edu), made with The GIMP.
+                 Free to use with this credit. Source: Wikimedia Commons,
+                 https://commons.wikimedia.org/wiki/File:Tux.svg
+apple.svg        Apple logo (white), Wikimedia Commons, public domain,
+                 https://commons.wikimedia.org/wiki/File:Apple_logo_white.svg
+                 The Apple logo is a trademark of Apple Inc. Modification:
+                 added a viewBox so it scales.
+ubuntu.png       the Ubuntu logo is a trademark of Canonical Ltd.
+flag_chile.png, flag_usa.png, beer.png, cobol.webp
+                 the site's original pixel icons.

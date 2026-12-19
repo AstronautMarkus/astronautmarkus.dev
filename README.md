@@ -4,7 +4,7 @@ Personal website of Marcos Reyes (AstronautMarkus). This README documents the **
 
 ## What this version is
 
-A retro-styled personal website (90s / early 2000s look, pixel icons, 88x31 buttons, CRT effects) backed by a Flask application with its own admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
+A personal website in a dark Frutiger Aero style (late 2000s portal look: black glass, glossy buttons, Oxylite icons) backed by a Flask application with its own admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
 
 ## Stack
 
@@ -25,7 +25,7 @@ A retro-styled personal website (90s / early 2000s look, pixel icons, 88x31 butt
 
 Public site:
 
-- Home with welcome card, bio, SDLC stages, metrics card, latest posts and visitor counter
+- Home with welcome card, bio, SDLC stages, metrics card and latest posts; the visitor counter sits in the right sidebar
 - About page with tech stack, system properties and OS journey
 - Blog with categories, tags, slugs, view counts, code copy buttons and RSS feed
 - Portfolio with project details, tech stack, status, role, featured projects and Markdown content
@@ -35,15 +35,15 @@ Public site:
 - Guestbook with anti-spam measures
 - Contact form with Turnstile, blocked senders and a kill switch
 - MySpace-style profile page
-- Proyectadas (personal reflections), Beercat project page
+- Beercat project page
 - Extras: PDF generator, QR generator (client-side only, nothing stored or proxied), embeddable SVG widget cards
-- Themes: Rainbow (default), Aqua, Cyberpunk, Gensokyo, 95, USSOCOM, Devil and Seven, with a theme picker and a weekly theme calendar that rotates automatically
+- One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `static/css/tokens.css` and `static/css/styles.css`
 - Localized 404 / 500 pages, SEO meta tags, Open Graph, sitemap and robots.txt
 
 Admin panel:
 
 - Dashboard, visit tracking
-- Management for blog posts and categories, portfolio projects, gallery, guestbook, proyectadas and CVs
+- Management for blog posts and categories, portfolio projects, gallery, guestbook and CVs
 - Contact inbox with bulk delete
 - CV builder that generates RenderCV YAML and renders it to PDF
 - AI-generated blog excerpt and tag suggestions (Gemini)
@@ -65,7 +65,7 @@ website/
     storage/           Local and S3 storage drivers
     middleware/        Visit tracking
     templates/         Jinja2 templates (English and Spanish)
-    static/            CSS, themes, JS, images, icons
+    static/            CSS, JS, images, icons
     scripts/           Database setup, sync, data export, user creation, tests
 cron/                  Hourly sync job (YouTube, GitHub)
 systemd/               Gunicorn service unit
@@ -92,7 +92,7 @@ python main.py              # http://127.0.0.1:5001
 
 ### CloudFront assets
 
-Heavy page assets (images for home, about, setup, homelab, theme banners and email banners) are served from an AWS CloudFront distribution instead of the Flask server.
+Heavy page assets (images for home, about, setup, homelab, the header banner, the page background (`images/background.jpg`), the Sensual Things calendar photos (`images/sensual_stuff/01.webp` to `12.webp`) and email banners) are served from an AWS CloudFront distribution instead of the Flask server.
 
 - The CDN mirrors the `static/` folder with the same relative paths, e.g. `static/images/banner.png` lives at `https://dxxxx.cloudfront.net/images/banner.png`.
 - Templates use the `cdn_url('images/...')` helper ([app/utils.py](website/app/utils.py)). When `CDN_URL` is set in `.env`, it returns the CloudFront URL; when it is empty, it falls back to the local `/static` path, so development works without the CDN.

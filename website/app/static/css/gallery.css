@@ -72,7 +72,7 @@
 .gallery-item-title {
     font-size: 9.5px;
     font-weight: bold;
-    color: var(--mac-white);
+    color: #ffffff;
     line-height: 1.3;
     text-align: left;
 }

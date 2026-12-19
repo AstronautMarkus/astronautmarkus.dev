@@ -13,15 +13,15 @@
 
 <section class="welcome-card">
     <div class="card-header videos-banner-title">
-        <img src="{{ icon('rocket.png') }}" class="icon" alt="">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> Videos
+        <img src="{{ icon('rocket.svg') }}" class="icon" alt="">
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> Videos
     </div>
     <div class="card-body videos-banner-body">
         <div class="videos-banner-intro">
             Projects, setups, and experiments from my YouTube channel. Updated automatically.
         </div>
         <a class="videos-btn" href="{{ channel_url }}" target="_blank" rel="noopener">
-            <img src="{{ icon('external.png') }}" alt="" class="nav-icon"> Visit channel
+            <img src="{{ icon('external.svg') }}" alt="" class="nav-icon"> Visit channel
         </a>
     </div>
 </section>
@@ -29,7 +29,7 @@
 {% if featured %}
 <section class="welcome-card">
     <div class="card-header">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> Latest video
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> Latest video
     </div>
     <a class="video-featured" href="{{ featured.url }}" target="_blank" rel="noopener">
         <span class="video-thumb">
@@ -48,7 +48,7 @@
 {% if videos %}
 <section class="welcome-card">
     <div class="card-header">
-        <img src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"> More videos
+        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> More videos
     </div>
     <div class="video-grid">
         {% for video in videos %}

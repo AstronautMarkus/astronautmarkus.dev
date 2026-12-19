@@ -43,15 +43,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Arimo:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@1,600;1,700&display=swap">
-    <style>:root { --banner-art: url('{{ theme_banner_url }}'); }</style>
+        href="https://fonts.googleapis.com/css2?family=Istok+Web:ital,wght@0,400;0,700;1,400;1,700&family=Nunito:ital,wght@0,800;0,900;1,800&display=swap">
+    <style>
+        :root {
+            --banner-art: url('{{ banner_url }}');
+            --scene-photo: url('{{ background_url }}');
+        }
+    </style>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/image-modal.css') }}">
     {% block head %}{% endblock %}
     {% block extra_css %}{% endblock %}
-    {% if theme_stylesheet %}
-    <link rel="stylesheet" href="{{ url_for('static', filename=theme_stylesheet) }}">{% endif %}
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
 </head>
 
@@ -60,159 +63,144 @@
     {% block page %}
     {# top-level section of this page, so the main nav can mark it as current #}
     {% set ep = request.endpoint or '' %}
-    {% set nav_section = 'portfolio' if ep.startswith('main.portfolio') else 'blog' if ep.startswith('main.blog') and ep != 'main.blog_rss' else 'gallery' if ep.startswith('main.gallery') else 'about' if ep == 'main.about_me' else 'home' if ep == 'main.home' else 'contact' if ep.startswith('contact.') else '' %}
-    <div class="page-wrapper">
-        <div class="rainbow-bar" aria-hidden="true"></div>
-        <div class="header-top-nav">
-            <span class="theme-hint">{% if current_lang == 'en' %}Choose a theme{% else %}Elige un tema{% endif %}<img
-                    src="{{ icon('bullet_arrow_right.png') }}" alt="" class="nav-icon"></span>
-            {% include "base/_theme_picker.html" %}
-            <a href="/lang/en?next={{ request.path }}" {% if current_lang=='en' %} class="active" {% endif %}><img
-                    src="{{ icon('flag_usa.png') }}" alt="English" class="icon">{% if
-                current_lang == 'en' %}English{% else %}Inglés{% endif %}</a>
-            <a href="/lang/es?next={{ request.path }}" {% if current_lang=='es' %} class="active" {% endif %}><img
-                    src="{{ icon('flag_chile.png') }}" alt="Español" class="icon">{%
-                if
-                current_lang == 'en' %}Spanish{% else %}Español{% endif %}</a>
+    {% set nav_section = 'portfolio' if ep.startswith('main.portfolio') else 'blog' if ep.startswith('main.blog') and ep
+    != 'main.blog_rss' else 'gallery' if ep.startswith('main.gallery') else 'about' if ep == 'main.about_me' else 'home'
+    if ep == 'main.home' else 'contact' if ep.startswith('contact.') else '' %}
+    <div class="site">
+        <div class="topbar">
+            <span class="topbar-greeting">{% if current_lang == 'en' %}YOU ACCEPT EVERYTHING THAT WILL HAPPEN FROM NOW ON.{% else %}ACEPTAS TODO LO QUE PASE A PARTIR DE AHORA.{% endif %}</span>
+            <span class="topbar-langs">
+                <a href="/lang/en?next={{ request.path }}" {% if current_lang=='en' %} class="active"
+                    aria-current="true" {% endif %}><img src="{{ icon('flag_usa.png') }}" alt=""
+                        class="icon">English</a>
+                <a href="/lang/es?next={{ request.path }}" {% if current_lang=='es' %} class="active"
+                    aria-current="true" {% endif %}><img src="{{ icon('flag_chile.png') }}" alt=""
+                        class="icon">Español</a>
+            </span>
         </div>
 
-        <header class="header-main">
-            <div class="logo-area">
-                <div>
-                    <span class="logo-title">AstronautMarkus.Dev</span>
-                    <span class="logo-subtitle">Endless Seeker</span>
-                </div>
-            </div>
-
+        <header class="masthead">
+            <a class="logo-area" href="{{ url_for('main.home') }}">
+                <span class="logo-title">AstronautMarkus<span class="logo-tld">.Dev</span></span>
+                <span class="logo-subtitle">Endless Seeker</span>
+            </a>
         </header>
 
-        <nav class="main-nav">
-            <a href="{{ url_for('main.home') }}"{% if nav_section == 'home' %} aria-current="page"{% endif %}><img src="{{ icon('house.png') }}"
-                    alt="" class="nav-icon">{% if current_lang == 'en' %}Home{% else %}Inicio{% endif %}</a>
-            <a href="{{ url_for('main.about_me') }}"{% if nav_section == 'about' %} aria-current="page"{% endif %}><img
-                    src="{{ icon('vcard.png') }}" alt="" class="nav-icon">{% if
-                current_lang == 'en' %}About Me{% else %}Sobre Mí{% endif
-                %}</a>
-            <a href="{{ url_for('main.portfolio_list') }}"{% if nav_section == 'portfolio' %} aria-current="page"{% endif %}><img
-                    src="{{ icon('briefcase.png') }}" alt="" class="nav-icon">{% if
-                current_lang == 'en' %}Portfolio{% else %}Portafolio{% endif %}</a>
-            <a href="{{ url_for('main.gallery_list') }}"{% if nav_section == 'gallery' %} aria-current="page"{% endif %}><img
-                    src="{{ icon('photos.png') }}" alt="" class="nav-icon">{% if
-                current_lang == 'en' %}Image Gallery{% else %}Galería de Imágenes{% endif %}</a>
-            <a href="{{ url_for('main.blog_list') }}"{% if nav_section == 'blog' %} aria-current="page"{% endif %}><img
-                    src="{{ icon('newspaper.png') }}" alt="" class="nav-icon">{% if
-                current_lang == 'en' %}Blog{% else %}Blog{% endif %}</a>
-            <a href="{{ url_for('contact.contact') }}"{% if nav_section == 'contact' %} aria-current="page"{% endif %}><img
-                    src="{{ icon('email.png') }}" alt="" class="nav-icon">{% if
-                current_lang == 'en' %}Contact Me{% else %}Contáctame{% endif %}</a>
+        <nav class="main-nav" aria-label="{% if current_lang == 'en' %}Main{% else %}Principal{% endif %}">
+            <a href="{{ url_for('main.home') }}" {% if nav_section=='home' %} aria-current="page" {% endif %}><img
+                    src="{{ icon('house.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Home{% else
+                %}Inicio{% endif %}</a>
+            <a href="{{ url_for('main.about_me') }}" {% if nav_section=='about' %} aria-current="page" {% endif %}><img
+                    src="{{ icon('vcard.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}About Me{% else
+                %}Sobre Mí{% endif %}</a>
+            <a href="{{ url_for('main.portfolio_list') }}" {% if nav_section=='portfolio' %} aria-current="page" {%
+                endif %}><img src="{{ icon('briefcase.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en'
+                %}Portfolio{% else %}Portafolio{% endif %}</a>
+            <a href="{{ url_for('main.gallery_list') }}" {% if nav_section=='gallery' %} aria-current="page" {% endif
+                %}><img src="{{ icon('photos.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Gallery{%
+                else %}Galería{% endif %}</a>
+            <a href="{{ url_for('main.blog_list') }}" {% if nav_section=='blog' %} aria-current="page" {% endif %}><img
+                    src="{{ icon('newspaper.svg') }}" alt="" class="nav-icon">Blog</a>
+            <a href="{{ url_for('contact.contact') }}" {% if nav_section=='contact' %} aria-current="page" {% endif
+                %}><img src="{{ icon('email.svg') }}" alt="" class="nav-icon">{% if current_lang == 'en' %}Contact{%
+                else %}Contacto{% endif %}</a>
             <div class="nav-dropdown">
-                <a href="#" class="nav-dropdown-toggle"><img
-                        src="{{ icon('toolbox.png') }}" alt=""
+                <a href="#" class="nav-dropdown-toggle"><img src="{{ icon('toolbox.svg') }}" alt=""
                         class="nav-icon">Extras <span class="nav-caret">&#9662;</span></a>
                 <div class="nav-dropdown-menu">
-                    <a href="{{ url_for('extras.pdf_generator') }}"><img
-                            src="{{ icon('page_white_acrobat.png') }}" alt=""
-                            class="nav-icon">{% if current_lang == 'en' %}PDF Generator{% else %}Generador de PDF{%
-                        endif %}</a>
-                    <a href="{{ url_for('extras.qr_generator') }}"><img
-                            src="{{ icon('qr.png') }}" alt=""
-                            class="nav-icon">{% if current_lang == 'en' %}QR Generator{% else %}Generador de QR{%
-                        endif %}</a>
-                    <a href="{{ url_for('main.widgets') }}"><img
-                            src="{{ icon('share.png') }}" alt=""
+                    <a href="{{ url_for('extras.pdf_generator') }}"><img src="{{ icon('page_white_acrobat.svg') }}"
+                            alt="" class="nav-icon">{% if current_lang == 'en' %}PDF Generator{% else %}Generador de
+                        PDF{% endif %}</a>
+                    <a href="{{ url_for('extras.qr_generator') }}"><img src="{{ icon('qr.svg') }}" alt=""
+                            class="nav-icon">{% if current_lang == 'en' %}QR Generator{% else %}Generador de QR{% endif
+                        %}</a>
+                    <a href="{{ url_for('main.widgets') }}"><img src="{{ icon('share.svg') }}" alt=""
                             class="nav-icon">Widgets</a>
                 </div>
             </div>
         </nav>
 
-        <div class="content-container">
-            <aside class="sidebar">
+        <div class="layout">
+            <aside class="sidebar" aria-label="{% if current_lang == 'en' %}Explore{% else %}Explorar{% endif %}">
                 <div class="panel-box">
+                    <div class="panel-header"><img src="{{ icon('shop_network.svg') }}" alt="" class="nav-icon">{% if
+                        current_lang == 'en' %}Explore{% else %}Explorar{% endif %}</div>
                     <ul class="menu-list">
-                        <li><a href="{{ url_for('main.home') }}"><img
-                                    src="{{ icon('house.png') }}" alt=""
+                        <li><a href="{{ url_for('main.home') }}"><img src="{{ icon('house.svg') }}" alt=""
                                     class="nav-icon">{% if current_lang == 'en' %}Home{% else %}Inicio{% endif %}</a>
                         </li>
+                        <li><a href="{{ url_for('main.news') }}"><img src="{{ icon('newspaper.svg') }}" alt=""
+                                    class="nav-icon">{% if current_lang == 'en' %}News{% else %}Novedades{% endif %}</a>
+                        </li>
                         {% if cv_url %}
-                        <li><a href="{{ cv_url }}"><img
-                                    src="{{ icon('page_white_acrobat.png') }}" alt=""
-                                    class="nav-icon">{% if current_lang == 'en' %}Download CV{% else
-                                %}Descargar CV{% endif %}</a></li>
+                        <li><a href="{{ cv_url }}"><img src="{{ icon('page_white_acrobat.svg') }}" alt=""
+                                    class="nav-icon">{% if current_lang == 'en' %}Download CV{% else %}Descargar CV{%
+                                endif %}</a></li>
                         {% endif %}
-                        <li><a href="{{ url_for('main.homelab') }}"><img
-                                    src="{{ icon('servers.png') }}" alt=""
+                        <li><a href="{{ url_for('main.homelab') }}"><img src="{{ icon('servers.svg') }}" alt=""
                                     class="nav-icon">Homelab</a></li>
-                        <li><a href="{{ url_for('main.setup') }}"><img
-                                    src="{{ icon('apple.png') }}" alt=""
+                        <li><a href="{{ url_for('main.setup') }}"><img src="{{ icon('monitor.svg') }}" alt=""
                                     class="nav-icon">Setup</a></li>
-                        <li><a href="{{ url_for('main.videos_list') }}"><img
-                                    src="{{ icon('rocket.png') }}" alt=""
+                        <li><a href="{{ url_for('main.videos_list') }}"><img src="{{ icon('rocket.svg') }}" alt=""
                                     class="nav-icon">Videos</a></li>
-                        <li><a href="{{ url_for('main.guestbook') }}"><img
-                                    src="{{ icon('book_open.png') }}" alt=""
-                                    class="nav-icon">{% if current_lang == 'en' %}Guest Book{% else %}Libro de
-                                Visitas{% endif %}</a></li>
+                        <li><a href="{{ url_for('main.guestbook') }}"><img src="{{ icon('book_open.svg') }}" alt=""
+                                    class="nav-icon">{% if current_lang == 'en' %}Guest Book{% else %}Libro de Visitas{%
+                                endif %}</a></li>
                         <li><a href="{{ url_for('main.blog_rss', lang='es' if current_lang == 'es' else None) }}"
-                                type="application/rss+xml"><img src="{{ icon('rss.png') }}" alt=""
-                                    class="nav-icon">{% if current_lang == 'en' %}Blog RSS{% else %}RSS del Blog{% endif %}</a></li>
+                                type="application/rss+xml"><img src="{{ icon('rss.svg') }}" alt="" class="nav-icon">{%
+                                if current_lang == 'en' %}Blog RSS{% else %}RSS del Blog{% endif %}</a></li>
                     </ul>
                 </div>
 
-                <div class="panel-box">
-                    <div class="panel-header"><img src="{{ icon('beer.png') }}"
-                            alt="" class="nav-icon">{% if current_lang == 'en' %}BeerCat Project{% else %}Proyecto
-                        BeerCat{%
-                        endif %}</div>
-                    <div class="spotlight-content">
-                        <div>{% if current_lang == 'en' %}Learn more about this project on our
-                            <a href="{{ url_for('main.beercat') }}">dedicated page</a>, or visit the official site: <a
-                                href="https://beercat.cl" target="_blank">BeerCat</a>{% else %}Conoce más sobre este
-                            proyecto en nuestra
-                            <a href="{{ url_for('main.beercat') }}">página dedicada</a>, o visita el sitio oficial: <a
-                                href="https://beercat.cl" target="_blank">BeerCat</a>{% endif %}
-                        </div>
-                        <div class="spotlight-img"></div>
-                    </div>
-                </div>
+                <a href="https://open.spotify.com/playlist/03OXOTX3VQyHLpQMb0lVwW?si=86cf5a71ca834d83" target="_blank"
+                    rel="noopener" class="announcement-link"
+                    title="{% if current_lang == 'en' %}My playlist on Spotify{% else %}Mi playlist en Spotify{% endif %}"><img
+                        src="{{ url_for('static', filename='images/announces/announce.png') }}"
+                        class="announcement-image"
+                        alt="{% if current_lang == 'en' %}My playlist on Spotify{% else %}Mi playlist en Spotify{% endif %}"></a>
 
-                <div class="panel-box">
-                    <div class="panel-header"><img src="{{ icon('medal_award_gold.png') }}"
-                            alt="" class="nav-icon">{% if current_lang == 'en' %}Shiro LQ Project{% else %}Proyecto
-                        Shiro LQ{% endif %}</div>
-                    <div class="spotlight-content">
-                        <div>{% if current_lang == 'en' %}My GTA San Andreas Loquendo channel has its own site, with
-                            videos, mods and skins: <a href="https://shiro.astronautmarkus.dev" target="_blank">Shiro LQ</a>{% else %}Mi
-                            canal de GTA San Andreas Loquendo tiene su propio sitio, con videos, mods y skins:
-                            <a href="https://shiro.astronautmarkus.dev" target="_blank">Shiro LQ</a>{% endif %}
-                        </div>
-                        <div class="spotlight-img spotlight-img--shiro"></div>
-                    </div>
-                </div>
-
-                <a href="https://open.spotify.com/playlist/03OXOTX3VQyHLpQMb0lVwW?si=86cf5a71ca834d83" target="_blank" class="back-to-top" id="back-to-top">
-                    <img src="{{ url_for('static', filename='images/announces/announce.png') }}"
-                        class="announcement-image">
-                </a>
-
-
-                <img src="{{ url_for('utils.visitor_counter') }}"
-                    style="width: 130px; display: block; margin: 0 auto; margin-top: auto; pointer-events: none; user-select: none;"
-                    alt="Visitor Counter">
-
+                <img src="{{ url_for('utils.visitor_counter') }}" class="visitor-counter" alt="Visitor Counter">
             </aside>
 
             <main class="main-content{% block main_class %}{% endblock %}" id="main">
                 {% block content %}{% endblock %}
             </main>
-            {% block window_extra %}{% endblock %}
-        </div>
 
-        <footer>
-            <div>&copy;2024 - {{ current_year }} AstronautMarkus.Dev - {% if current_lang == 'en' %}All Rights Reserved{% else %}Todos los derechos reservados{% endif %}</div>
-            <div>POWERED BY: <a href="https://flask.palletsprojects.com/" target="_blank">Flask</a>, <a
-                    href="https://caddyserver.com/" target="_blank">Caddy Http Server</a>, <a
-                    href="https://aws.amazon.com/" target="_blank">Amazon Web Services</a>, <a
-                    href="https://www.debian.org/" target="_blank">Debian 13</a></div>
+            <aside class="sidebar-right"
+                aria-label="{% if current_lang == 'en' %}Projects{% else %}Proyectos{% endif %}">
+                <div class="panel-box">
+                    <div class="panel-header"><img src="{{ icon('beer.png') }}" alt="" class="nav-icon">BeerCat</div>
+                    <div class="spotlight-content">
+                        <div class="spotlight-img"></div>
+                        <div>{% if current_lang == 'en' %}Learn more on its <a
+                                href="{{ url_for('main.beercat') }}">dedicated page</a>, or visit the <a
+                                href="https://beercat.cl" target="_blank">official site</a>.{% else %}Conoce más en su
+                            <a href="{{ url_for('main.beercat') }}">página dedicada</a>, o visita el <a
+                                href="https://beercat.cl" target="_blank">sitio oficial</a>.{% endif %}</div>
+                    </div>
+                </div>
+
+                <div class="panel-box">
+                    <div class="panel-header"><img src="{{ icon('medal_award_gold.svg') }}" alt=""
+                            class="nav-icon">Shiro LQ</div>
+                    <div class="spotlight-content">
+                        <div class="spotlight-img spotlight-img--shiro"></div>
+                        <div><a href="https://shiro.astronautmarkus.dev"
+                                target="_blank">https://shiro.astronautmarkus.dev</a></div>
+                    </div>
+                </div>
+
+                {% include "main/_pinup_widget.html" %}
+            </aside>
+        </div>
+        {% block window_extra %}{% endblock %}
+
+        <footer class="site-footer">
+            <span>&copy;2024 - {{ current_year }} AstronautMarkus.Dev - {% if current_lang == 'en' %}All Rights
+                Reserved{% else %}Todos los derechos reservados{% endif %}</span>
+            <span>POWERED BY: <a href="https://flask.palletsprojects.com/" target="_blank">Flask</a>, <a
+                    href="https://caddyserver.com/" target="_blank">Caddy</a>, <a href="https://aws.amazon.com/"
+                    target="_blank">AWS</a>, <a href="https://www.debian.org/" target="_blank">Debian 13</a></span>
         </footer>
     </div>
     {% endblock %}
@@ -224,18 +212,16 @@
                 <span class="image-modal-counter" id="image-modal-counter"></span>
                 <button type="button" class="image-modal-close" id="image-modal-close"
                     aria-label="{% if current_lang == 'en' %}Close{% else %}Cerrar{% endif %}"><img
-                        src="{{ icon('cross.png') }}" alt="" class="nav-icon"></button>
+                        src="{{ icon('cross.svg') }}" alt="" class="nav-icon"></button>
             </div>
             <div class="image-modal-body">
                 <button type="button" class="image-modal-nav prev" id="image-modal-prev"
                     aria-label="{% if current_lang == 'en' %}Previous{% else %}Anterior{% endif %}"><img
-                        src="{{ icon('resultset_previous.png') }}" alt=""
-                        class="nav-icon"></button>
+                        src="{{ icon('resultset_previous.svg') }}" alt="" class="nav-icon"></button>
                 <img src="" alt="" class="image-modal-img" id="image-modal-img">
                 <button type="button" class="image-modal-nav next" id="image-modal-next"
                     aria-label="{% if current_lang == 'en' %}Next{% else %}Siguiente{% endif %}"><img
-                        src="{{ icon('resultset_next.png') }}" alt=""
-                        class="nav-icon"></button>
+                        src="{{ icon('resultset_next.svg') }}" alt="" class="nav-icon"></button>
             </div>
             <div class="image-modal-caption" id="image-modal-caption">
                 <div class="image-modal-title" id="image-modal-title"></div>

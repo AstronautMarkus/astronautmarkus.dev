@@ -1,0 +1,12 @@
+{#- Sidebar: this month's page of the workshop calendar (routes/main/workshop.py). -#}
+{% set L = 0 if current_lang == 'en' else 1 %}
+<a href="{{ url_for('main.workshop_calendar', m=pinup.month) }}" class="pinup-mini"
+   title="{{ ('Sensual Things calendar', 'Calendario de Cosas Sensuales')[L] }}">
+    <span class="pinup-mini-rings" aria-hidden="true"></span>
+    <img src="{{ cdn_url(pinup.image) }}" alt="{{ pinup.name }}" loading="lazy">
+    <span class="pinup-mini-caption">
+        <span class="pinup-mini-kicker">{{ ('Sensual thing of %s', 'Cosa sensual de %s')[L] | format(pinup.month_name[L]) }}</span>
+        <span class="pinup-mini-name">{{ pinup.name }}</span>
+    </span>
+    <span class="pinup-mini-sponsor">{{ ('AstronautMarkus Workshop', 'Taller AstronautMarkus')[L] }}</span>
+</a>
