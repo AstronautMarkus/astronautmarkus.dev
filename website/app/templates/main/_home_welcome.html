@@ -1,58 +1,145 @@
-{# Home welcome card, first thing on the page (above the System Monitor): bio + avatar on the left, SDLC ring on the
-   right, so both cards share the first screen. Ring colors follow the rainbow in stage order (home.css). #}
+{# Home welcome card, first thing on the page (above the rap sheet): bio + avatar on the left, SDLC media player on the
+   right, so both cards share the first screen. Track colors follow the rainbow in stage order (home.css). #}
 {% set es = current_lang == 'es' %}
 {% if es %}
 {% set sdlc = [
-    ('Planificar', 'Requisitos y alcance, directo de quienes lo van a usar.'),
-    ('Diseñar', 'Arquitectura, modelos de datos e interfaz antes de programar.'),
-    ('Desarrollar', 'Principalmente Laravel, TailwindCSS, React y Python Flask, pero me adapto al stack que el proyecto necesite.'),
-    ('Probar', 'Tests automáticos y QA, para que los bugs no lleguen al usuario.'),
-    ('Desplegar', 'Gestiono mis propios servidores de punta a punta: desde armar la red hasta elegir la distro e instalar cada dependencia.'),
-    ('Mantener', 'Parcho CVEs, resuelvo issues del código y preparo el terreno para las próximas features.'),
+    ('Planificar', 'Hablar con quien lo va a usar, no con quien lo va a vender.'),
+    ('Diseñar', 'Arquitectura y datos primero. El framework de moda puede esperar.'),
+    ('Desarrollar', 'Laravel, Tailwind, React y Flask casi siempre. Si el proyecto pide otro stack, lo aprendo.'),
+    ('Probar', 'Tests automáticos y QA. Y sí, a veces en producción, como los valientes.'),
+    ('Desplegar', 'Mis propios servidores, de la red a la última dependencia. Viernes 18:00, sin miedo.'),
+    ('Mantener', 'Parchar CVEs y arreglar lo que hice hace 6 meses y ya no entiendo.'),
 ] %}
 {% else %}
 {% set sdlc = [
-    ('Plan', 'Requirements and scope, straight from the people who will use it.'),
-    ('Design', 'Architecture, data models and UI before a single line of code.'),
-    ('Build', 'Mainly Laravel, TailwindCSS, React and Python Flask, but I adapt to whatever stack the project needs.'),
-    ('Test', 'Automated tests and QA, so bugs die before users meet them.'),
-    ('Deploy', 'I run my own servers end to end: from wiring the network to choosing the distro and installing every dependency.'),
-    ('Maintain', "Patching CVEs, fixing code issues and laying the groundwork for the features coming next."),
+    ('Plan', 'Talk to the people who will use it, not the ones who will sell it.'),
+    ('Design', 'Architecture and data first. The framework of the week can wait.'),
+    ('Build', 'Laravel, Tailwind, React and Flask most days. If the project wants another stack, I learn it.'),
+    ('Test', 'Automated tests and QA. And yes, sometimes in production, like the brave.'),
+    ('Deploy', 'My own servers, from the network to the last dependency. Friday 6 PM, no fear.'),
+    ('Maintain', "Patching CVEs and fixing what I wrote 6 months ago and no longer understand."),
 ] %}
 {% endif %}
 
 <section class="welcome-card">
     <div class="card-header">
         <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon">
-        {{ 'Te damos la bienvenida al sitio web de AstronautMarkus.Dev' if es else 'Welcome to the AstronautMarkus.Dev Site' }}
+        {{ 'Estás en mi terreno. No toques nada.' if es else "You're on my turf. Don't touch anything." }}
     </div>
     <div class="welcome-body">
         <div class="welcome-text">
             <a class="feature-image" href="https://github.com/astronautmarkus" target="_blank" aria-label="GitHub"></a>
             <div class="card-text">
                 {% if es %}
-                <p>Desarrollador de software de ciclo de vida completo (SDLC) con experiencia en la creación de aplicaciones
-                    web y móviles, así como en el desarrollo de software de escritorio. Con un enfoque en la calidad del código,
-                    la eficiencia y la experiencia del usuario, busco constantemente mejorar mis habilidades y mantenerme
-                    actualizado con las últimas tecnologías y tendencias en el desarrollo de software.</p>
-                <p>Desarrollar no es solo trabajo, es un estilo de vida. Me apasiona crear soluciones innovadoras y eficientes
-                    que resuelvan problemas del mundo real y mejoren la vida de las personas. Siempre me quedo con un poco de lo
-                    aprendido para mi uso personal y para compartirlo con la comunidad de desarrollo.</p>
+                <p>Hago software de punta a punta: web, móvil, escritorio y los servidores donde corre todo eso.
+                    Lo planifico, lo programo, lo despliego y, si se cae a las 3 AM, soy el que lo levanta.</p>
+                <p>No sigo tendencias por seguirlas: uso lo que sirve, rompo lo que no y después escribo el post.
+                    Lo que aprendo no se queda en mi máquina; termina en este sitio, en un repo abierto o en un
+                    homelab que nadie me pidió armar.</p>
                 {% else %}
-                <p>Full-cycle software developer (SDLC) with experience building web and mobile applications,
-                    as well as desktop software development. Focused on code quality, efficiency, and user
-                    experience, I'm constantly working to improve my skills and stay up to date with the latest
-                    technologies and trends in software development.</p>
-                <p>Development isn't just work, it's a lifestyle. I'm passionate about creating innovative and
-                    efficient solutions that solve real-world problems and improve people's lives. I always keep
-                    a bit of what I learn for personal use and to share with the development community.</p>
+                <p>I build software end to end: web, mobile, desktop and the servers all of it runs on.
+                    I plan it, write it, ship it and, when it falls over at 3 AM, I'm the one who brings it back.</p>
+                <p>I don't chase trends for the sake of it: I use what works, break what doesn't and write the
+                    post afterwards. What I learn doesn't stay on my machine; it ends up on this site, in an open
+                    repo or in a homelab nobody asked me to build.</p>
                 {% endif %}
             </div>
         </div>
-        <ol class="sdlc" aria-label="{{ 'Ciclo de vida del desarrollo de software' if es else 'Software development life cycle' }}">
-            {% for stage, desc in sdlc %}
-            <li><span class="sdlc-node">{{ stage }}</span><span class="sdlc-desc">{{ desc }}</span></li>
-            {% endfor %}
-        </ol>
+        {# The SDLC as a 2007 media player: each stage is a "track" and its caption the lyrics.
+           Works without JS (first track shown, full list below); the script below plays it. #}
+        {% set lengths = ['3:12', '4:05', '5:47', '2:58', '3:33', '6:01'] %}
+        <div class="player" data-player
+             data-playing="{{ 'REPRODUCIENDO' if es else 'NOW PLAYING' }}" data-paused="{{ 'EN PAUSA' if es else 'PAUSED' }}"
+             aria-label="{{ 'Ciclo de vida del desarrollo de software' if es else 'Software development life cycle' }}">
+            <div class="player-lcd">
+                <div class="player-lcd-top">
+                    <span class="player-state" data-state>{{ 'EN PAUSA' if es else 'PAUSED' }}</span>
+                    <span data-track-no>01/06</span>
+                </div>
+                <div class="player-title" data-title>{{ sdlc[0][0] }}</div>
+                <div class="player-artist">AstronautMarkus · SDLC (Full Cycle Edition)</div>
+                <p class="player-desc" data-desc>{{ sdlc[0][1] }}</p>
+                <div class="player-viz" aria-hidden="true">{% for _ in range(18) %}<i style="--d: {{ (loop.index * 37) % 11 / 10 }}s"></i>{% endfor %}</div>
+                <div class="player-progress">
+                    <span data-elapsed>0:00</span>
+                    <span class="player-bar"><span class="player-fill" data-fill></span></span>
+                    <span data-length>{{ lengths[0] }}</span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button type="button" class="player-btn" data-prev aria-label="{{ 'Anterior' if es else 'Previous' }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM14 3v10L6 8z"/></svg></button>
+                <button type="button" class="player-btn player-btn--play" data-toggle aria-label="{{ 'Reproducir o pausar' if es else 'Play or pause' }}"><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/></svg></button>
+                <button type="button" class="player-btn" data-next aria-label="{{ 'Siguiente' if es else 'Next' }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM2 3v10l8-5z"/></svg></button>
+                <span class="player-volume" aria-hidden="true"><span class="player-volume-knob"></span></span>
+            </div>
+            <ol class="player-list">
+                {% for stage, desc in sdlc %}
+                <li style="--c: var(--rainbow-{{ ['green', 'yellow', 'orange', 'red', 'purple', 'blue'][loop.index0] }})">
+                    <button type="button" data-track="{{ loop.index0 }}" data-desc="{{ desc }}" data-length="{{ lengths[loop.index0] }}"{% if loop.first %} aria-current="true"{% endif %}>
+                        <span class="player-list-no">{{ '%02d' % loop.index }}</span>
+                        <span class="player-list-name">{{ stage }}</span>
+                        <span class="player-list-len">{{ lengths[loop.index0] }}</span>
+                    </button>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
     </div>
 </section>
+
+<script>
+    (() => {
+        const p = document.querySelector('[data-player]');
+        if (!p) return;
+        const $ = sel => p.querySelector(sel);
+        const tracks = [...p.querySelectorAll('[data-track]')];
+        const TRACK_MS = 7000;
+        const secs = len => { const [m, s] = len.split(':'); return m * 60 + +s; };
+        const clock = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+        let i = 0, playing = false, start = 0, done = 0, raf = 0;
+
+        const show = n => {
+            i = (n + tracks.length) % tracks.length;
+            const t = tracks[i];
+            tracks.forEach(b => b.removeAttribute('aria-current'));
+            t.setAttribute('aria-current', 'true');
+            $('[data-title]').textContent = t.querySelector('.player-list-name').textContent;
+            $('[data-desc]').textContent = t.dataset.desc;
+            $('[data-length]').textContent = t.dataset.length;
+            $('[data-track-no]').textContent = String(i + 1).padStart(2, '0') + '/' + String(tracks.length).padStart(2, '0');
+            p.style.setProperty('--c', getComputedStyle(t.parentNode).getPropertyValue('--c'));
+            done = 0; start = performance.now(); paint(0);
+        };
+        const paint = f => {
+            $('[data-fill]').style.width = (f * 100) + '%';
+            $('[data-elapsed]').textContent = clock(f * secs(tracks[i].dataset.length));
+        };
+        const tick = now => {
+            const f = Math.min((done + now - start) / TRACK_MS, 1);
+            paint(f);
+            if (f >= 1) show(i + 1);
+            raf = requestAnimationFrame(tick);
+        };
+        const play = on => {
+            playing = on;
+            p.classList.toggle('is-playing', on);
+            $('[data-state]').textContent = on ? p.dataset.playing : p.dataset.paused;
+            cancelAnimationFrame(raf);
+            if (on) { start = performance.now(); raf = requestAnimationFrame(tick); }
+            else { done += performance.now() - start; }
+        };
+
+        $('[data-toggle]').addEventListener('click', () => play(!playing));
+        $('[data-prev]').addEventListener('click', () => show(i - 1));
+        $('[data-next]').addEventListener('click', () => show(i + 1));
+        tracks.forEach((t, n) => t.addEventListener('click', () => { show(n); if (!playing) play(true); }));
+
+        show(0);
+        // autoplay once it scrolls into view, unless the visitor asked for less motion
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            new IntersectionObserver((e, o) => {
+                if (e[0].isIntersecting) { o.disconnect(); play(true); }
+            }, { threshold: 0.4 }).observe(p);
+        }
+    })();
+</script>

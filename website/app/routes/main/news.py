@@ -36,6 +36,8 @@ UPDATES = (
                     'Esta página de Novedades: todas las actualizaciones y proyectos destacados en un solo lugar, fácil de leer.'),
             ('new', 'A new motto in the top bar. You accept everything that will happen from now on.',
                     'Un lema nuevo en la barra superior. Aceptas todo lo que pase a partir de ahora.'),
+            ('improved', 'The home page got some attitude: a new bio, the development cycle as a 2007 media player, a rap sheet instead of a system monitor, and the latest projects, guestbook signatures and 88x31 buttons.',
+                         'El inicio agarró actitud: bio nueva, el ciclo de desarrollo como un reproductor de 2007, un prontuario en vez del monitor del sistema, y los últimos proyectos, firmas del libro de visitas y botones 88x31.'),
             ('improved', 'Both sidebars now follow you as you scroll.',
                          'Las dos barras laterales ahora te siguen al hacer scroll.'),
             ('improved', 'A slimmer footer. The visitor counter and the Spotify playlist moved to the left sidebar.',
