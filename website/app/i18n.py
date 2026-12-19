@@ -113,7 +113,6 @@ ADMIN_STRINGS = {
     'nav.cv_files': {'en': 'CV Files', 'es': 'Archivos CV'},
     'nav.blog_posts': {'en': 'Blog Posts', 'es': 'Entradas del blog'},
     'nav.categories': {'en': 'Categories', 'es': 'Categorías'},
-    'nav.proyectadas': {'en': 'Proyectadas', 'es': 'Proyectadas'},
     'nav.guestbook': {'en': 'Guestbook', 'es': 'Libro de visitas'},
     'nav.inbox': {'en': 'Inbox', 'es': 'Bandeja de entrada'},
     'nav.blocked_senders': {'en': 'Blocked Senders', 'es': 'Remitentes bloqueados'},
@@ -431,22 +430,6 @@ ADMIN_STRINGS = {
     'projects.wizard_partial': {'en': 'Project created, but these photos failed: {files}.', 'es': 'Proyecto creado, pero fallaron estas fotos: {files}.'},
     'projects.wizard_open_project': {'en': 'Open the project to retry →', 'es': 'Abrir el proyecto para reintentar →'},
 
-    # ── Proyectadas ──
-    'proyectadas.title': {'en': 'Proyectadas (personal reflections)', 'es': 'Proyectadas (reflexiones personales)'},
-    'proyectadas.new_btn': {'en': '+ New Proyectada', 'es': '+ Nueva proyectada'},
-    'proyectadas.text_en_col': {'en': 'Text (EN)', 'es': 'Texto (EN)'},
-    'proyectadas.confirm_delete': {'en': 'Delete this proyectada? This cannot be undone.', 'es': '¿Eliminar esta proyectada? Esta acción no se puede deshacer.'},
-    'proyectadas.no_items': {'en': 'There are no proyectadas yet.', 'es': 'Aún no hay proyectadas.'},
-    'proyectadas.create_first': {'en': 'Create the first one →', 'es': 'Crea la primera →'},
-    'proyectadas.edit_title': {'en': 'Edit proyectada', 'es': 'Editar proyectada'},
-    'proyectadas.new_title': {'en': 'New proyectada', 'es': 'Nueva proyectada'},
-    'proyectadas.detail': {'en': 'Detail', 'es': 'Detalle'},
-    'proyectadas.text': {'en': 'Text', 'es': 'Texto'},
-    'proyectadas.enable_es': {'en': 'Enable Spanish content for this proyectada', 'es': 'Habilitar contenido en español para esta proyectada'},
-    'proyectadas.text_es': {'en': 'Text (ES)', 'es': 'Texto (ES)'},
-    'proyectadas.publish_checkbox': {'en': 'Publish (visible on the site)', 'es': 'Publicar (visible en el sitio)'},
-    'proyectadas.save_btn': {'en': 'Save changes', 'es': 'Guardar cambios'},
-    'proyectadas.create_btn': {'en': 'Create proyectada', 'es': 'Crear proyectada'},
 
     # ── Visits ──
     'visits.title': {'en': 'Site Visits', 'es': 'Visitas del sitio'},
@@ -473,14 +456,9 @@ ADMIN_STRINGS = {
     'flash.backup_generated': {'en': 'Backup "{filename}" generated ({kb} KB).', 'es': 'Copia "{filename}" generada ({kb} KB).'},
     'flash.backup_deleted': {'en': 'Backup "{filename}" deleted.', 'es': 'Copia "{filename}" eliminada.'},
 
-    'flash.proyectadas_bulk_deleted': {'en': '{n} proyectada(s) deleted.', 'es': '{n} proyectada(s) eliminada(s).'},
     'flash.no_items_selected': {'en': 'No items selected.', 'es': 'No se seleccionaron elementos.'},
     'flash.en_text_required': {'en': 'The English text is required.', 'es': 'El texto en inglés es obligatorio.'},
     'flash.text_too_long': {'en': 'The text cannot exceed 10,000 characters.', 'es': 'El texto no puede superar los 10 000 caracteres.'},
-    'flash.proyectada_created': {'en': 'Proyectada created.', 'es': 'Proyectada creada.'},
-    'flash.proyectada_not_found': {'en': 'Proyectada not found.', 'es': 'Proyectada no encontrada.'},
-    'flash.proyectada_updated': {'en': 'Proyectada updated.', 'es': 'Proyectada actualizada.'},
-    'flash.proyectada_deleted': {'en': 'Proyectada deleted.', 'es': 'Proyectada eliminada.'},
 
     'flash.language_required': {'en': 'Language is required.', 'es': 'El idioma es obligatorio.'},
     'flash.cv_generation_failed': {'en': 'CV generation failed: {exc}', 'es': 'Error al generar el CV: {exc}'},

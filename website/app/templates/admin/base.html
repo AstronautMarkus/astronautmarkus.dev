@@ -127,11 +127,6 @@
           <i class="fa-solid fa-tags menu-icon"></i><span>{{ t('nav.categories') }}</span>
         </a>
       </li>
-      <li class="{{ 'active' if request.endpoint and 'proyectada' in request.endpoint else '' }}">
-        <a href="{{ url_for('admin.proyectadas_list') }}">
-          <i class="fa-solid fa-rocket menu-icon"></i><span>{{ t('nav.proyectadas') }}</span>
-        </a>
-      </li>
       <li class="{{ 'active' if request.endpoint and 'guestbook' in request.endpoint else '' }}">
         <a href="{{ url_for('admin.guestbook_list') }}">
           <i class="fa-solid fa-book-open menu-icon"></i><span>{{ t('nav.guestbook') }}</span>

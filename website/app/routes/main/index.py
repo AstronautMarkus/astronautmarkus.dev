@@ -4,7 +4,7 @@ from app.routes.main import main_bp
 from app.i18n import render_localized_template
 from app.utils import today
 from app import db
-from app.models.models import BlogPost, BlogTag, PortfolioProject, Proyectada, SyncedSnapshot, Visit
+from app.models.models import BlogPost, BlogTag, PortfolioProject, SyncedSnapshot, Visit
 
 PAYDAY_SCREENSHOTS_DIR = 'images/home/payday-bank'
 # Served from the CDN (see cdn_url), so they're listed here instead of read from static/
@@ -53,14 +53,6 @@ def home():
         .all()
     )
 
-    latest_proyectadas = (
-        Proyectada.query
-        .filter_by(published=True)
-        .order_by(Proyectada.created_at.desc())
-        .limit(3)
-        .all()
-    )
-
     all_tags = BlogTag.query.order_by(BlogTag.name).all()
     total_visits = Visit.query.count()
     caffeine_days = (today() - CAFFEINE_SINCE).days
@@ -69,7 +61,6 @@ def home():
         'main/home.html',
         projects=projects,
         latest_posts=latest_posts,
-        latest_proyectadas=latest_proyectadas,
         all_tags=all_tags,
         total_visits=total_visits,
         years_coding=today().year - CODING_SINCE,

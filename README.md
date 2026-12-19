@@ -35,7 +35,7 @@ Public site:
 - Guestbook with anti-spam measures
 - Contact form with Turnstile, blocked senders and a kill switch
 - MySpace-style profile page
-- Proyectadas (personal reflections), Beercat project page
+- Beercat project page
 - Extras: PDF generator, QR generator (client-side only, nothing stored or proxied), embeddable SVG widget cards
 - One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `static/css/tokens.css` and `static/css/styles.css`
 - Localized 404 / 500 pages, SEO meta tags, Open Graph, sitemap and robots.txt
@@ -43,7 +43,7 @@ Public site:
 Admin panel:
 
 - Dashboard, visit tracking
-- Management for blog posts and categories, portfolio projects, gallery, guestbook, proyectadas and CVs
+- Management for blog posts and categories, portfolio projects, gallery, guestbook and CVs
 - Contact inbox with bulk delete
 - CV builder that generates RenderCV YAML and renders it to PDF
 - AI-generated blog excerpt and tag suggestions (Gemini)

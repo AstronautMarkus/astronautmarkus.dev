@@ -148,6 +148,15 @@
                                 if current_lang == 'en' %}Blog RSS{% else %}RSS del Blog{% endif %}</a></li>
                     </ul>
                 </div>
+
+                <a href="https://open.spotify.com/playlist/03OXOTX3VQyHLpQMb0lVwW?si=86cf5a71ca834d83" target="_blank"
+                    rel="noopener" class="announcement-link"
+                    title="{% if current_lang == 'en' %}My playlist on Spotify{% else %}Mi playlist en Spotify{% endif %}"><img
+                        src="{{ url_for('static', filename='images/announces/announce.png') }}"
+                        class="announcement-image"
+                        alt="{% if current_lang == 'en' %}My playlist on Spotify{% else %}Mi playlist en Spotify{% endif %}"></a>
+
+                <img src="{{ url_for('utils.visitor_counter') }}" class="visitor-counter" alt="Visitor Counter">
             </aside>
 
             <main class="main-content{% block main_class %}{% endblock %}" id="main">
@@ -177,15 +186,6 @@
                                 target="_blank">https://shiro.astronautmarkus.dev</a></div>
                     </div>
                 </div>
-
-                <a href="https://open.spotify.com/playlist/03OXOTX3VQyHLpQMb0lVwW?si=86cf5a71ca834d83" target="_blank"
-                    rel="noopener" class="announcement-link"
-                    title="{% if current_lang == 'en' %}My playlist on Spotify{% else %}Mi playlist en Spotify{% endif %}"><img
-                        src="{{ url_for('static', filename='images/announces/announce.png') }}"
-                        class="announcement-image"
-                        alt="{% if current_lang == 'en' %}My playlist on Spotify{% else %}Mi playlist en Spotify{% endif %}"></a>
-
-                <img src="{{ url_for('utils.visitor_counter') }}" class="visitor-counter" alt="Visitor Counter">
             </aside>
         </div>
         {% block window_extra %}{% endblock %}
