@@ -129,6 +129,9 @@
                         <li><a href="{{ url_for('main.home') }}"><img src="{{ icon('house.svg') }}" alt=""
                                     class="nav-icon">{% if current_lang == 'en' %}Home{% else %}Inicio{% endif %}</a>
                         </li>
+                        <li><a href="{{ url_for('main.news') }}"><img src="{{ icon('newspaper.svg') }}" alt=""
+                                    class="nav-icon">{% if current_lang == 'en' %}News{% else %}Novedades{% endif %}</a>
+                        </li>
                         {% if cv_url %}
                         <li><a href="{{ cv_url }}"><img src="{{ icon('page_white_acrobat.svg') }}" alt=""
                                     class="nav-icon">{% if current_lang == 'en' %}Download CV{% else %}Descargar CV{%

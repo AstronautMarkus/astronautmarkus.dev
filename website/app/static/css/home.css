@@ -699,3 +699,91 @@
         grid-column: 1 / -1;
     }
 }
+
+/* ── Featured projects list (main/_home_featured.html) ──────────────────
+   One row per project; the full write-ups live on the news page. */
+.featured-list {
+    list-style: none;
+}
+
+.featured-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: var(--divider);
+}
+
+.featured-item:nth-child(even) {
+    background: var(--mac-grey-1);
+}
+
+.featured-item:last-child {
+    border-bottom: none;
+}
+
+.featured-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.featured-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.featured-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--link);
+    text-decoration: none;
+    margin-right: 6px;
+}
+
+.featured-name:hover {
+    text-decoration: underline;
+}
+
+.featured-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    vertical-align: middle;
+}
+
+.featured-tags .payday-tag {
+    font-size: 8.5px;
+    padding: 1px 6px;
+}
+
+.featured-desc {
+    margin-top: 3px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: var(--mac-grey-6);
+}
+
+.featured-more {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.featured-more:hover {
+    color: var(--link);
+}
+
+.alert-footer a {
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.alert-footer a:hover {
+    color: var(--link);
+}
