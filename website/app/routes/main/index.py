@@ -4,7 +4,7 @@ from app.routes.main import main_bp
 from app.i18n import render_localized_template
 from app.utils import today
 from app import db
-from app.models.models import BlogPost, BlogTag, PortfolioProject, SyncedSnapshot, Visit
+from app.models.models import BlogPost, GuestbookEntry, PortfolioProject, SyncedSnapshot, Visit
 from app.routes.main.news import FEATURED, TAGS, UPDATES
 
 CODING_SINCE = 2022
@@ -30,7 +30,14 @@ def home():
         .all()
     )
 
-    all_tags = BlogTag.query.order_by(BlogTag.name).all()
+    guestbook_entries = (
+        GuestbookEntry.query
+        .filter_by(approved=True)
+        .order_by(GuestbookEntry.created_at.desc())
+        .limit(3)
+        .all()
+    )
+
     total_visits = Visit.query.count()
     caffeine_days = (today() - CAFFEINE_SINCE).days
 
@@ -38,7 +45,7 @@ def home():
         'main/home.html',
         projects=projects,
         latest_posts=latest_posts,
-        all_tags=all_tags,
+        guestbook_entries=guestbook_entries,
         total_visits=total_visits,
         years_coding=today().year - CODING_SINCE,
         coffee_cups=int(caffeine_days * COFFEE_PER_DAY),

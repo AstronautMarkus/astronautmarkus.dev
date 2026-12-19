@@ -10,10 +10,13 @@
     <div class="alert-body">
         <div class="alert-intro">{{ u.intro[L] }}</div>
         <ul class="alert-list">
-            {% for tag, en, es in u.changes %}
+            {% for tag, en, es in u.changes[:5] %}
             <li><span class="alert-tag {{ tags[tag][0] }}">{{ tags[tag][1 + L] }}</span> {{ (en, es)[L] }}</li>
             {% endfor %}
         </ul>
+        {% if u.changes | length > 5 %}
+        <a href="{{ url_for('main.news') }}#{{ u.id }}" class="alert-more">{{ ('…and %d more changes', '…y %d cambios más')[L] | format(u.changes | length - 5) }}</a>
+        {% endif %}
     </div>
     <div class="alert-footer">
         <a href="{{ url_for('main.news') }}#updates">{{ ('Every update since 2.0', 'Todas las actualizaciones desde la 2.0')[L] }}

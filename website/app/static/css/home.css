@@ -787,3 +787,211 @@
 .alert-footer a:hover {
     color: var(--link);
 }
+
+/* ── Latest projects (main/_home_projects.html) ─────────────────────────
+   Four covers in a row; two on narrow panes. */
+.latest-projects {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 12px;
+}
+
+.latest-project {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.latest-project-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    background: var(--mac-grey-1);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.latest-project-cover--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.latest-project-cover--empty img {
+    width: 40%;
+    opacity: 0.5;
+}
+
+.latest-project:hover .latest-project-cover {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(63, 180, 240, 0.45);
+}
+
+.latest-project-title {
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.latest-project:hover .latest-project-title {
+    color: var(--link);
+}
+
+.latest-project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.latest-project-status,
+.latest-project-tech {
+    font-size: 8.5px;
+    font-weight: bold;
+    padding: 1px 5px;
+    border-radius: var(--radius-tag);
+}
+
+.latest-project-tech {
+    color: var(--mac-grey-6);
+    border: 1px solid var(--line);
+}
+
+.latest-project-status {
+    color: #ffffff;
+    background: var(--badge-bg);
+}
+
+.latest-project-status.status-production { background: var(--rainbow-green); }
+.latest-project-status.status-development { background: var(--rainbow-orange); color: #000000; }
+.latest-project-status.status-archived { background: var(--mac-grey-4); }
+
+/* ── Latest posts + guestbook, side by side ─────────────────────────── */
+.home-duo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0 15px;
+    align-items: start;
+}
+
+.gb-latest {
+    list-style: none;
+}
+
+.gb-latest li {
+    padding: 8px 10px;
+    border-bottom: var(--divider);
+}
+
+.gb-latest li:nth-child(even) {
+    background: var(--mac-grey-1);
+}
+
+.gb-latest-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--mac-black);
+}
+
+.gb-latest-head time {
+    font-size: 9px;
+    color: var(--mac-grey-5);
+    white-space: nowrap;
+}
+
+.gb-latest p {
+    margin-top: 3px;
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--mac-grey-6);
+    overflow-wrap: anywhere;
+}
+
+.gb-latest-empty {
+    padding: 14px 12px;
+    font-size: 10.5px;
+    color: var(--mac-grey-6);
+}
+
+/* "…and 6 more changes" under the update card */
+.alert-more {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--link);
+}
+
+/* ── 88x31 buttons (main/_home_buttons.html) ─────────────────────────── */
+.buttons-body {
+    padding: 12px;
+}
+
+.buttons-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    /* four per row, so eight buttons make two even rows */
+    max-width: calc(4 * 88px + 3 * 6px);
+    margin: 0 auto;
+}
+
+.button-88 {
+    display: block;
+    width: 88px;
+    height: 31px;
+    image-rendering: pixelated;
+    transition: transform 0.1s, filter 0.1s;
+}
+
+.buttons-row a:hover .button-88 {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.buttons-linkback {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 10px;
+    color: var(--mac-grey-6);
+}
+
+.buttons-linkback span {
+    flex-shrink: 0;
+}
+
+.buttons-linkback input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--mac-black);
+    background: var(--mac-grey-1);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .latest-projects {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .buttons-linkback {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

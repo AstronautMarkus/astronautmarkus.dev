@@ -14,10 +14,11 @@
 
 {% include "main/_home_stats.html" %}
 
-{% include "main/_home_update.html" %}
+{% include "main/_home_projects.html" %}
 
 {% include "main/_home_featured.html" %}
 
+<div class="home-duo">
 {% if latest_posts %}
 <section class="welcome-card">
     <div class="card-header">
@@ -37,4 +38,11 @@
     </div>
 </section>
 {% endif %}
+
+{% include "main/_home_guestbook.html" %}
+</div>
+
+{% include "main/_home_update.html" %}
+
+{% include "main/_home_buttons.html" %}
 {% endblock %}
