@@ -1,0 +1,58 @@
+// Short UI strings. Long-form copy lives in src/content/ (one typed object per
+// language), and prose-heavy pages get one component per language.
+export default {
+  common: {
+    loadError: "Couldn't load this right now.",
+    retry: 'Try again',
+    close: 'Close',
+    previous: 'Previous',
+    next: 'Next',
+  },
+  layout: {
+    motto: 'YOU ACCEPT EVERYTHING THAT WILL HAPPEN FROM NOW ON.',
+    mainNav: 'Main',
+    explore: 'Explore',
+    projects: 'Projects',
+    rights: 'All Rights Reserved',
+    poweredBy: 'POWERED BY',
+    playlist: 'My playlist on Spotify',
+    visitorCounter: 'Visitor Counter',
+    imageViewer: 'Image viewer',
+    beercat: {
+      before: 'Learn more on its ',
+      page: 'dedicated page',
+      middle: ', or visit the ',
+      site: 'official site',
+      after: '.',
+    },
+    pinup: {
+      title: 'Sensual Things calendar',
+      kicker: 'Sensual thing of {month}',
+      sponsor: 'AstronautMarkus Workshop',
+    },
+  },
+  nav: {
+    home: 'Home',
+    about: 'About Me',
+    portfolio: 'Portfolio',
+    gallery: 'Gallery',
+    blog: 'Blog',
+    contact: 'Contact',
+    extras: 'Extras',
+    pdf: 'PDF Generator',
+    qr: 'QR Generator',
+    widgets: 'Widgets',
+    news: 'News',
+    cv: 'Download CV',
+    homelab: 'Homelab',
+    setup: 'Setup',
+    videos: 'Videos',
+    guestbook: 'Guest Book',
+    rss: 'Blog RSS',
+  },
+  notFound: {
+    title: 'Page not found',
+    body: "There's nothing here. Maybe it moved, maybe it never existed.",
+    back: 'Back home',
+  },
+}

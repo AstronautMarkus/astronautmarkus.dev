@@ -4,11 +4,11 @@ Personal website of Marcos Reyes (AstronautMarkus). This README documents the **
 
 ## What this version is
 
-A personal website in a dark Frutiger Aero style (late 2000s portal look: black glass, glossy buttons, Oxylite icons) backed by a Flask application with its own admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
+A personal website in a dark Frutiger Aero style (late 2000s portal look: black glass, glossy buttons, Oxylite icons): a Vue single-page app on a Flask JSON API, with a Flask/Jinja admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
 
 ## Stack
 
-- Python 3, Flask, Jinja2
+- Python 3, Flask (JSON API, admin panel in Jinja2)
 - SQLAlchemy + Flask-Migrate (Alembic), MySQL / MariaDB (PyMySQL)
 - Flask-Login for admin authentication
 - Flask-Mail for contact notifications and autoresponses
@@ -19,7 +19,7 @@ A personal website in a dark Frutiger Aero style (late 2000s portal look: black 
 - Cloudflare Turnstile for anti-spam
 - Google Gemini for AI suggestions in the admin
 - RenderCV / Typst for CV generation, ReportLab for PDF reports
-- Plain HTML, CSS and JavaScript on the frontend (no frontend framework)
+- Vue 3 + TypeScript (Vite, Vue Router, vue-i18n) on the frontend
 
 ## Features
 
@@ -37,7 +37,7 @@ Public site:
 - MySpace-style profile page
 - Beercat project page
 - Extras: PDF generator, QR generator (client-side only, nothing stored or proxied), embeddable SVG widget cards
-- One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `static/css/tokens.css` and `static/css/styles.css`
+- One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `frontend/public/static/css/tokens.css` and `styles.css`
 - Localized 404 / 500 pages, SEO meta tags, Open Graph, sitemap and robots.txt
 
 Admin panel:
@@ -53,7 +53,7 @@ Admin panel:
 ## Project structure
 
 ```
-website/
+backend/
   main.py              App entry point (Flask dev server / Gunicorn)
   requirements.txt
   .env.example         All configuration variables
@@ -64,29 +64,38 @@ website/
     services/          AI, backups, GitHub, YouTube, RenderCV, feeds
     storage/           Local and S3 storage drivers
     middleware/        Visit tracking
-    templates/         Jinja2 templates (English and Spanish)
-    static/            CSS, JS, images, icons
+    routes/api/        JSON API under /api/v1, used by the Vue app
+    spa.py             Serves frontend/dist with each page's SEO tags
+    templates/         Jinja2: admin, login, error, email, SVG card and SEO head templates
     scripts/           Database setup, sync, data export, user creation, tests
+frontend/
+  src/                 Vue 3 + TypeScript app
+  public/static/       Images, icons, admin CSS/JS: served at /static (Vite in dev, Flask in production)
+  dist/                Production build (npm run build), served by Flask; not in git
 cron/                  Hourly sync job (YouTube, GitHub)
 systemd/               Gunicorn service unit
 ```
 
 ## Running locally
 
+The site is a Flask backend (`backend/`, JSON API under `/api/v1`, admin panel) and a Vue 3 + TypeScript frontend (`frontend/`).
+
 ```
-cd website
-python -m venv .venv
+python -m venv .venv                       # at the repo root
 source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # fill in the values
-python app/scripts/create_db.py
-python app/scripts/data/create_user.py
-python main.py              # http://127.0.0.1:5001
+pip install -r backend/requirements.txt
+cp backend/.env.example backend/.env       # fill in the values
+(cd backend && python app/scripts/create_db.py && python app/scripts/data/create_user.py)
+
+python dev.py                              # Flask on :5001 + Vite on :5173 -> open http://127.0.0.1:5173
 ```
+
+`dev.py` installs the frontend's npm packages on first run, prefixes each server's output, and stops both on Ctrl+C. Use `--only back` or `--only front` to run one side. Both servers listen on `0.0.0.0` by default, so other devices on the LAN can open the site (the script prints the address); Flask runs in debug mode, so pass `--host 127.0.0.1` on networks you don't trust. Vite serves `/static` itself from `frontend/public/static` (Flask's `static_folder` points there too) and proxies `/api`, `/media`, `/admin`, `/auth` and the other Flask-only paths to the backend, so everything is served from one origin in development.
 
 ## Deployment
 
 - The app lives in `/var/www/astronautmarkus.dev` and runs with Gunicorn on `127.0.0.1:5016` through [systemd/astronautmarkus_daemon.service](systemd/astronautmarkus_daemon.service).
+- Build the frontend on every deploy: `cd frontend && npm ci && npm run build`. Flask serves `frontend/dist`: every public page route answers with its `index.html`, with the page's title, description, Open Graph and canonical tags filled in for crawlers and link previews (`backend/app/spa.py`), and `/assets/` with long-lived caching. Without a build the pages answer 503 with instructions.
 - External data is synced every hour by [cron/astronautmarkus_sync](cron/astronautmarkus_sync), which runs `app/scripts/sync.py`.
 - A reverse proxy sits in front of Gunicorn (ProxyFix is configured for two proxy hops).
 
@@ -94,9 +103,9 @@ python main.py              # http://127.0.0.1:5001
 
 Heavy page assets (images for home, about, setup, homelab, the header banner, the page background (`images/background.jpg`), the Sensual Things calendar photos (`images/sensual_stuff/01.webp` to `12.webp`) and email banners) are served from an AWS CloudFront distribution instead of the Flask server.
 
-- The CDN mirrors the `static/` folder with the same relative paths, e.g. `static/images/banner.png` lives at `https://dxxxx.cloudfront.net/images/banner.png`.
-- Templates use the `cdn_url('images/...')` helper ([app/utils.py](website/app/utils.py)). When `CDN_URL` is set in `.env`, it returns the CloudFront URL; when it is empty, it falls back to the local `/static` path, so development works without the CDN.
-- New assets must be uploaded to the CloudFront origin with the same path they have in `static/`, otherwise they will 404 in production.
+- The CDN mirrors the `frontend/public/static/` folder with the same relative paths, e.g. `static/images/banner.png` lives at `https://dxxxx.cloudfront.net/images/banner.png`.
+- Templates use the `cdn_url('images/...')` helper ([app/utils.py](backend/app/utils.py)). When `CDN_URL` is set in `.env`, it returns the CloudFront URL; when it is empty, it falls back to the local `/static` path, so development works without the CDN.
+- New assets must be uploaded to the CloudFront origin with the same path they have in `frontend/public/static/`, otherwise they will 404 in production.
 
 ## License
 

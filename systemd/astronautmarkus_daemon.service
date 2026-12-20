@@ -6,7 +6,7 @@ After=network.target
 User=astronautmarkus
 Group=astronautmarkus
 
-WorkingDirectory=/var/www/astronautmarkus.dev
+WorkingDirectory=/var/www/astronautmarkus.dev/backend
 
 Environment="PATH=/var/www/astronautmarkus.dev/.venv/bin"
 Environment="PYTHONUNBUFFERED=1"

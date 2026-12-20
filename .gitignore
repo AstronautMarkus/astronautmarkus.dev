@@ -208,5 +208,7 @@ __marimo__/
 
 .DS_Store
 
-storage/
+/backend/storage/
 dumps/
+
+.vscode/
