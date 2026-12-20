@@ -410,6 +410,12 @@ a:hover {
     min-width: 0;
 }
 
+/* under the sticky max-height, shrinking clipped the overflow:hidden panels */
+.sidebar > *,
+.sidebar-right > * {
+    flex-shrink: 0;
+}
+
 /* Wide screens: both side columns follow the page while it scrolls. They
    are capped at the viewport height; a column taller than that scrolls on
    its own (no visible scrollbar) instead of being cut off. */
@@ -831,6 +837,20 @@ hr {
             "main"
             "left"
             "right";
+    }
+
+    /* photos share one width, the playlist banner's own 420px; the explore menu stays full width */
+    .sidebar-right {
+        width: 100%;
+        max-width: 420px;
+        justify-self: center;
+    }
+
+    .announcement-link,
+    .agustin-image {
+        width: 100%;
+        max-width: 420px;
+        align-self: center;
     }
 
     .main-content {
