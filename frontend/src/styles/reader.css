@@ -576,7 +576,7 @@
 }
 
 /* Table of contents: a collapsible panel above the text. On desktop reader.js
-   moves it to the top of the sidebar, where it stays in view while the
+   moves it to the top of the right sidebar, where it stays in view while the
    content pane scrolls. */
 .article-toc {
     margin-bottom: 24px;
@@ -628,25 +628,25 @@
     font-weight: bold;
 }
 
-.sidebar > .article-toc {
+.sidebar-right > .article-toc {
     flex-shrink: 0;
-    order: 2;
+    order: -1;
 }
 
-.sidebar > .article-toc #toc-list {
+.sidebar-right > .article-toc #toc-list {
     max-height: 45vh;
     font-size: 12px;
 }
 
-.sidebar > .article-toc #toc-list a {
+.sidebar-right > .article-toc #toc-list a {
     padding: 3px 8px;
 }
 
-.sidebar > .article-toc #toc-list [data-depth="1"] a {
+.sidebar-right > .article-toc #toc-list [data-depth="1"] a {
     padding-left: 18px;
 }
 
-.sidebar > .article-toc #toc-list [data-depth="2"] a {
+.sidebar-right > .article-toc #toc-list [data-depth="2"] a {
     padding-left: 28px;
 }
 

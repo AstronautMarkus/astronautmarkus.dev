@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Table of contents for an article (blog post, portfolio project). On wide
-// screens it moves to the left sidebar and stays open; on phones it sits above
+// screens it moves to the top of the right sidebar and stays open; on phones it sits above
 // the text, folded, and folds again after a pick so the jump lands right.
 import { ref } from 'vue'
 import type { TocEntry } from '@/composables/useArticle'
@@ -20,7 +20,7 @@ function onPick(): void {
 </script>
 
 <template>
-  <Teleport v-if="toc.length" to=".sidebar" defer :disabled="!wide">
+  <Teleport v-if="toc.length" to=".sidebar-right" defer :disabled="!wide">
     <nav class="article-toc" :aria-label="label">
       <details class="panel-box" :open="wide || open" @toggle="onToggle">
         <summary class="panel-header">{{ label }}</summary>
