@@ -136,6 +136,8 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
           class="visitor-counter"
           :alt="$t('layout.visitorCounter')"
         />
+
+        <img :src="staticUrl('images/announces/agustin.webp')" class="agustin-image" alt="Agustín" />
       </aside>
 
       <main id="main" class="main-content" :class="{ 'main-content--reader': readerPane }">

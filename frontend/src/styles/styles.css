@@ -528,7 +528,6 @@ a:hover {
 .announcement-link {
     display: block;
     border-radius: var(--radius-card);
-    transition: transform 0.15s ease;
 }
 
 .announcement-link:hover {
@@ -857,7 +856,6 @@ hr {
     border-radius: 3px;
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.5);
     transform: rotate(1.2deg);
-    transition: transform 0.15s;
 }
 
 .pinup-mini:hover {
@@ -918,4 +916,8 @@ hr {
     font-size: 8.5px;
     font-style: italic;
     text-align: center;
+}
+
+.agustin-image:hover{
+    transform: scale(1.02);
 }
