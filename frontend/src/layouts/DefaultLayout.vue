@@ -9,6 +9,7 @@ import ImageModal from '@/components/layout/ImageModal.vue'
 import NavProgress from '@/components/layout/NavProgress.vue'
 import NavDropdown from '@/components/layout/NavDropdown.vue'
 import PinupWidget from '@/components/layout/PinupWidget.vue'
+import PspWidget from '@/components/layout/PspWidget.vue'
 import { useLang } from '@/composables/useLang'
 import { useSite } from '@/composables/useSite'
 import { pageLeft } from '@/router/pageTransition'
@@ -87,6 +88,7 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
         <span class="logo-title">AstronautMarkus<span class="logo-tld">.Dev</span></span>
         <span class="logo-subtitle">Endless Seeker</span>
       </AppLink>
+      <PspWidget />
     </header>
 
     <nav class="main-nav" :aria-label="$t('layout.mainNav')">

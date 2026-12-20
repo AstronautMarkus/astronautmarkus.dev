@@ -941,3 +941,55 @@ hr {
 .agustin-image:hover{
     transform: scale(1.02);
 }
+
+/* ── Banner: a PSP right of the wordmark playing a random GIF (PspWidget.vue) ──
+   The photo (static/images/home/psp.webp, 800×345) is a frame with a
+   transparent screen; the GIF sits under it, 3 source px past the hole on every side
+   so the bezel hides its edges. Hole in the original pixels: 591,94 to
+   2262,1000 of 2877×1239. */
+.psp {
+    position: absolute;
+    top: 50%;
+    right: 4%;
+    /* sized off the banner's width so it shrinks with it and always fits its height */
+    width: 24%;
+    transform: translateY(-50%) rotate(-6deg);
+    filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.6));
+    pointer-events: none;
+}
+
+.psp-body {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.psp-screen {
+    position: absolute;
+    left: 20.44%;
+    top: 7.34%;
+    width: 58.33%;
+    height: 73.61%;
+    background: #000000;
+    overflow: hidden;
+}
+
+.psp-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .psp-screen img {
+        display: none;
+    }
+}
+
+/* below the layout's 1100px breakpoint it would run into the wordmark */
+@media (max-width: 1100px) {
+    .psp {
+        display: none;
+    }
+}
