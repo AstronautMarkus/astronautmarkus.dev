@@ -58,7 +58,7 @@ def create_app():
 			return None
 
 	# Reverse proxies in front of gunicorn (PROXY_HOPS): 2 for Caddy (edge) ->
-	# Apache2 (lab-01), 1 for Caddy alone (caddy/astronautmarkus.dev.caddy).
+	# Apache2 (lab-01) (caddy/ and apache/astronautmarkus.dev.*), 1 for a single proxy.
 	# Each hop appends to X-Forwarded-For; trusting fewer than there are drops
 	# the visitor's real IP, trusting more lets a visitor spoof it.
 	hops = app.config['PROXY_HOPS']
