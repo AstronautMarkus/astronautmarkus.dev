@@ -17,6 +17,9 @@ export interface HomeCopy {
     previous: string
     toggle: string
     next: string
+    menu: string
+    select: string
+    library: string
     tracks: { stage: string; desc: string }[]
   }
   stats: {
@@ -65,6 +68,9 @@ const en: HomeCopy = {
     previous: 'Previous',
     toggle: 'Play or pause',
     next: 'Next',
+    menu: 'Menu: show the stages',
+    select: 'Select',
+    library: 'SDLC',
     tracks: [
       { stage: 'Plan', desc: 'Talk to the people who will use it, not the ones who will sell it.' },
       { stage: 'Design', desc: 'Architecture and data first. The framework of the week can wait.' },
@@ -128,6 +134,9 @@ const es: HomeCopy = {
     previous: 'Anterior',
     toggle: 'Reproducir o pausar',
     next: 'Siguiente',
+    menu: 'Menú: ver las fases',
+    select: 'Seleccionar',
+    library: 'SDLC',
     tracks: [
       { stage: 'Planificar', desc: 'Hablar con quien lo va a usar, no con quien lo va a vender.' },
       { stage: 'Diseñar', desc: 'Arquitectura y datos primero. El framework de moda puede esperar.' },

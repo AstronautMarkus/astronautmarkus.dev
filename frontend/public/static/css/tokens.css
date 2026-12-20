@@ -97,7 +97,10 @@
     /* surfaces and art */
     /* --scene-photo (the backdrop photo) is set in base.html from
        BACKGROUND_IMAGE in app/__init__.py, through the CDN like the banner */
-    --desktop-bg: var(--scene-photo) center / cover no-repeat fixed, #0c0f0d;
+    /* not `fixed`: background-attachment: fixed repaints the whole box on
+       every scroll frame. The page backdrop pins its own layer instead
+       (body::before in styles.css), which the compositor just moves. */
+    --desktop-bg: var(--scene-photo) center / cover no-repeat, #0c0f0d;
     --banner-image: var(--banner-art);
     /* a glossy red, green and blue bar: header rules, reading progress */
     --accent-stripe:

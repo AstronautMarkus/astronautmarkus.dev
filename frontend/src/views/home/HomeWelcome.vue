@@ -1,21 +1,34 @@
 <script setup lang="ts">
-// Bio + avatar, and the SDLC as a 2007 media player: each stage is a "track",
-// its caption the lyrics. Autoplays once in view unless motion is reduced.
+// Bio + avatar, and the SDLC as a classic click-wheel music player: each stage
+// is a "track", its caption the lyrics. The player is a photo of the device
+// with a live screen set into its window and invisible buttons laid over the
+// printed wheel (MENU, previous, next, play/pause and the centre button).
+// Spinning the wheel (drag in a circle, or the mouse wheel over it) steps
+// through the stages. Autoplays once in view unless motion is reduced.
 import { computed, onBeforeUnmount, ref } from 'vue'
 import type { HomeCopy } from '@/content/home'
 import { prefersReducedMotion, useInViewOnce } from '@/composables/useInView'
-import { icon } from '@/utils/assets'
+import { icon, staticUrl } from '@/utils/assets'
+import '@/styles/pages/ipod.css'
 
 const props = defineProps<{ copy: HomeCopy }>()
 
 const TRACK_MS = 7000
 const LENGTHS = ['3:12', '4:05', '5:47', '2:58', '3:33', '6:01']
 const COLORS = ['green', 'yellow', 'orange', 'red', 'purple', 'blue']
+/** degrees of wheel travel per step, like the detents of the real thing */
+const SPIN_STEP = 36
+/** mouse-wheel delta per step */
+const WHEEL_STEP = 60
 
 const player = ref<HTMLElement | null>(null)
 const index = ref(0)
 const playing = ref(false)
 const progress = ref(0)
+/** what the screen shows: the now-playing view or the stage list */
+const view = ref<'now' | 'menu'>('now')
+/** highlighted row in the menu */
+const cursor = ref(0)
 
 const tracks = computed(() => props.copy.player.tracks)
 const track = computed(() => tracks.value[index.value]!)
@@ -25,14 +38,18 @@ const seconds = (len: string): number => {
 }
 const clock = (n: number): string => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`
 const pad2 = (n: number): string => String(n).padStart(2, '0')
-const elapsed = computed(() => clock(progress.value * seconds(LENGTHS[index.value]!)))
+const length = computed(() => seconds(LENGTHS[index.value]!))
+const elapsed = computed(() => clock(progress.value * length.value))
+/** what's left, shown as -m:ss on the right like the real thing */
+const remaining = computed(() => clock(length.value - Math.floor(progress.value * length.value)))
+const wrap = (n: number): number => (n + tracks.value.length) % tracks.value.length
 
 let start = 0
 let done = 0
 let raf = 0
 
 function show(n: number): void {
-  index.value = (n + tracks.value.length) % tracks.value.length
+  index.value = wrap(n)
   done = 0
   start = performance.now()
   progress.value = 0
@@ -56,9 +73,97 @@ function play(on: boolean): void {
   }
 }
 
+// ── the wheel's buttons ────────────────────────────────────────────────
+function pressMenu(): void {
+  if (view.value === 'now') {
+    cursor.value = index.value
+    view.value = 'menu'
+  } else {
+    view.value = 'now'
+  }
+}
+
+function step(dir: 1 | -1): void {
+  if (view.value === 'menu') cursor.value = wrap(cursor.value + dir)
+  else show(index.value + dir)
+}
+
+function pressCenter(): void {
+  if (view.value === 'menu') pick(cursor.value)
+  else play(!playing.value)
+}
+
 function pick(n: number): void {
   show(n)
+  view.value = 'now'
   if (!playing.value) play(true)
+}
+
+// ── spinning the wheel ─────────────────────────────────────────────────
+// A drag only becomes a spin once it has turned a full step: until then the
+// pointer is not captured, so a plain press still clicks the button under it.
+const wheel = ref<HTMLElement | null>(null)
+let lastAngle: number | null = null
+let turned = 0
+let spun = false
+
+function angleOf(e: PointerEvent): number {
+  const r = wheel.value!.getBoundingClientRect()
+  return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI
+}
+
+function spinStart(e: PointerEvent): void {
+  if (e.button !== 0) return
+  lastAngle = angleOf(e)
+  turned = 0
+  spun = false
+}
+
+function spinMove(e: PointerEvent): void {
+  if (lastAngle === null) return
+  const a = angleOf(e)
+  let d = a - lastAngle
+  if (d > 180) d -= 360
+  if (d < -180) d += 360
+  lastAngle = a
+  turned += d
+  while (Math.abs(turned) >= SPIN_STEP) {
+    const dir = turned > 0 ? 1 : -1
+    step(dir)
+    turned -= dir * SPIN_STEP
+    if (!spun) {
+      spun = true
+      try {
+        wheel.value?.setPointerCapture(e.pointerId)
+      } catch {
+        // the pointer is already gone: nothing to hold on to
+      }
+    }
+  }
+}
+
+function spinEnd(): void {
+  lastAngle = null
+}
+
+/** a button on the wheel ignores the release that ends a spin */
+function onWheelButton(action: () => void): void {
+  if (spun) {
+    spun = false
+    return
+  }
+  action()
+}
+
+let wheelDelta = 0
+function onMouseWheel(e: WheelEvent): void {
+  e.preventDefault()
+  wheelDelta += e.deltaY
+  while (Math.abs(wheelDelta) >= WHEEL_STEP) {
+    const dir = wheelDelta > 0 ? 1 : -1
+    step(dir)
+    wheelDelta -= dir * WHEEL_STEP
+  }
 }
 
 useInViewOnce(
@@ -87,57 +192,102 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
 
       <div
         ref="player"
-        class="player"
+        class="ipod"
         :class="{ 'is-playing': playing }"
         :style="{ '--c': `var(--rainbow-${COLORS[index]})` }"
+        role="group"
         :aria-label="copy.player.label"
       >
-        <div class="player-lcd">
-          <div class="player-lcd-top">
-            <span class="player-state">{{ playing ? copy.player.playing : copy.player.paused }}</span>
-            <span>{{ pad2(index + 1) }}/{{ pad2(tracks.length) }}</span>
+        <img :src="staticUrl('images/home/ipod.webp')" alt="" class="ipod-body" width="500" height="432" />
+
+        <div class="ipod-screen" aria-live="polite">
+          <div class="ipod-status">
+            <span class="ipod-status-play" aria-hidden="true"></span>
+            <span class="ipod-status-title">{{
+              view === 'menu' ? copy.player.library : playing ? copy.player.playing : copy.player.paused
+            }}</span>
+            <span class="ipod-battery" aria-hidden="true"></span>
           </div>
-          <div class="player-title">{{ track.stage }}</div>
-          <div class="player-artist">AstronautMarkus · SDLC (Full Cycle Edition)</div>
-          <p class="player-desc">{{ track.desc }}</p>
-          <div class="player-viz" aria-hidden="true">
-            <i v-for="n in 18" :key="n" :style="{ '--d': `${((n * 37) % 11) / 10}s` }"></i>
+
+          <div v-if="view === 'now'" class="ipod-now">
+            <div class="ipod-track">
+              <div class="ipod-art" aria-hidden="true">
+                <span class="ipod-art-no">{{ pad2(index + 1) }}</span>
+                <span class="ipod-viz"><i v-for="n in 7" :key="n" :style="{ '--d': `${((n * 37) % 11) / 10}s` }"></i></span>
+              </div>
+              <div class="ipod-meta">
+                <div class="ipod-title">{{ track.stage }}</div>
+                <div class="ipod-artist">AstronautMarkus</div>
+                <div class="ipod-album">SDLC · {{ pad2(index + 1) }}/{{ pad2(tracks.length) }}</div>
+              </div>
+            </div>
+            <p class="ipod-desc">{{ track.desc }}</p>
+            <div class="ipod-progress">
+              <span>{{ elapsed }}</span>
+              <span class="ipod-bar"><span class="ipod-fill" :style="{ transform: `scaleX(${progress})` }"></span></span>
+              <span>-{{ remaining }}</span>
+            </div>
           </div>
-          <div class="player-progress">
-            <span>{{ elapsed }}</span>
-            <span class="player-bar"><span class="player-fill" :style="{ width: `${progress * 100}%` }"></span></span>
-            <span>{{ LENGTHS[index] }}</span>
-          </div>
+
+          <ol v-else class="ipod-menu">
+            <li v-for="(t, i) in tracks" :key="t.stage">
+              <button
+                type="button"
+                :class="{ 'is-cursor': i === cursor }"
+                :aria-current="i === index ? 'true' : undefined"
+                @click="pick(i)"
+              >
+                <span class="ipod-menu-no">{{ pad2(i + 1) }}</span>
+                <span class="ipod-menu-name">{{ t.stage }}</span>
+                <span v-if="i === index && playing" class="ipod-menu-playing" aria-hidden="true"></span>
+                <span class="ipod-menu-chevron" aria-hidden="true">›</span>
+              </button>
+            </li>
+          </ol>
         </div>
-        <div class="player-controls">
-          <button type="button" class="player-btn" :aria-label="copy.player.previous" @click="show(index - 1)">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM14 3v10L6 8z" /></svg>
-          </button>
+
+        <!-- the click wheel: invisible buttons over the printed labels -->
+        <div
+          ref="wheel"
+          class="ipod-wheel"
+          @pointerdown="spinStart"
+          @pointermove="spinMove"
+          @pointerup="spinEnd"
+          @pointercancel="spinEnd"
+          @wheel="onMouseWheel"
+        >
           <button
             type="button"
-            class="player-btn player-btn--play"
+            class="ipod-key ipod-key--menu"
+            :aria-label="copy.player.menu"
+            :aria-pressed="view === 'menu'"
+            @click="onWheelButton(pressMenu)"
+          ></button>
+          <button
+            type="button"
+            class="ipod-key ipod-key--prev"
+            :aria-label="copy.player.previous"
+            @click="onWheelButton(() => step(-1))"
+          ></button>
+          <button
+            type="button"
+            class="ipod-key ipod-key--next"
+            :aria-label="copy.player.next"
+            @click="onWheelButton(() => step(1))"
+          ></button>
+          <button
+            type="button"
+            class="ipod-key ipod-key--play"
             :aria-label="copy.player.toggle"
-            @click="play(!playing)"
-          >
-            <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" /></svg>
-            <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" />
-            </svg>
-          </button>
-          <button type="button" class="player-btn" :aria-label="copy.player.next" @click="show(index + 1)">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM2 3v10l8-5z" /></svg>
-          </button>
-          <span class="player-volume" aria-hidden="true"><span class="player-volume-knob"></span></span>
+            @click="onWheelButton(() => play(!playing))"
+          ></button>
+          <button
+            type="button"
+            class="ipod-key ipod-key--center"
+            :aria-label="view === 'menu' ? copy.player.select : copy.player.toggle"
+            @click="onWheelButton(pressCenter)"
+          ></button>
         </div>
-        <ol class="player-list">
-          <li v-for="(t, i) in tracks" :key="t.stage" :style="{ '--c': `var(--rainbow-${COLORS[i]})` }">
-            <button type="button" :aria-current="i === index ? 'true' : undefined" @click="pick(i)">
-              <span class="player-list-no">{{ pad2(i + 1) }}</span>
-              <span class="player-list-name">{{ t.stage }}</span>
-              <span class="player-list-len">{{ LENGTHS[i] }}</span>
-            </button>
-          </li>
-        </ol>
       </div>
     </div>
   </section>

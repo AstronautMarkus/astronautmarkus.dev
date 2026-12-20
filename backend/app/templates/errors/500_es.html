@@ -5,32 +5,43 @@
 {% block robots %}noindex, follow{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/errors.css') }}">
 {% endblock %}
 
 {% block content %}
-<section class="welcome-card">
-    <div class="card-header error-banner-title">
-        <img src="{{ icon('computer_error.svg') }}" class="icon" alt="">
-        <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> Error 500
+{#- Same dialog as the Vue 404 (frontend/src/views/NotFoundView.vue), in red. -#}
+<section class="nf" aria-labelledby="nf-title">
+    <div class="nf-titlebar">
+        <img src="{{ icon('computer_error.svg') }}" alt="" class="nav-icon">
+        <span>Error 500</span>
+        <span class="nf-lights" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
-    <div id="error-page">
-        <p class="error-code error-code-danger">500</p>
-        <h2 class="error-title">Error Interno del Servidor</h2>
-        <p class="error-subtitle">
-            Houston, tenemos un problema mayor. Algo falló de nuestro lado,
-            no del tuyo — la tripulación ya fue notificada y está revisando el problema.
-        </p>
 
-        <div class="error-actions">
-            <a href="{{ url_for('main.home') }}" class="error-btn">Volver al Inicio</a>
-            <a href="{{ url_for('contact.contact') }}" class="error-btn error-btn-outline">Contáctame</a>
+    <div class="nf-sky nf-sky--danger">
+        <div class="nf-hero" aria-hidden="true">
+            <img src="{{ url_for('static', filename='images/tux-240.webp') }}" alt="" class="nf-tux nf-tux--down" width="120" height="120">
+            <span class="nf-code nf-code--danger">500</span>
         </div>
 
-        <p class="error-hint">
-            Intentaste acceder a: <code>{{ request.path }}</code>
-        </p>
+        <h1 id="nf-title" class="nf-title nf-title--danger">Error Interno del Servidor</h1>
+        <p class="nf-lead">Houston, tenemos un problema mayor. Algo falló de nuestro lado, no del tuyo. La tripulación ya fue notificada y está revisando el problema.</p>
+
+        <p class="nf-path">Intentaste acceder a: <code>{{ request.path }}</code></p>
+
+        <div class="nf-actions">
+            <a href="{{ request.full_path.rstrip('?') }}" class="aero-btn">&#x21bb; Reintentar</a>
+            <a href="{{ url_for('main.home') }}" class="aero-btn"><img src="{{ icon('house.svg') }}" alt="" class="nav-icon">Volver al Inicio</a>
+            <a href="{{ url_for('contact.contact') }}" class="aero-btn"><img src="{{ icon('email.svg') }}" alt="" class="nav-icon">Contáctame</a>
+        </div>
+    </div>
+
+    <div class="nf-suggest">
+        <p class="nf-suggest-title">Mientras tanto</p>
+        <ul class="nf-steps">
+            <li>Espera unos segundos y vuelve a intentarlo: muchas veces es un tropiezo puntual.</li>
+            <li>Si sigue pasando, el resto del sitio puede que funcione: vuelve al inicio.</li>
+            <li>¿Sigue roto? Avísame desde la página de contacto.</li>
+        </ul>
     </div>
 </section>
 {% endblock %}
