@@ -23,6 +23,8 @@ export interface SiteInfo {
   visitorCounterUrl: string
   cvUrl: string | null
   githubUsername: string
+  /** base of CDN-served static files (Flask's cdn_url()): the CDN, or /static */
+  cdnUrl: string
   pinup: Pinup
   user: { authenticated: boolean }
 }
@@ -202,4 +204,46 @@ export interface NewsData {
     shiro: { cover: string; screenshots: Screenshot[] }
     payday: { cover: string; screenshots: Screenshot[] }
   }
+}
+
+export interface TechTag {
+  name: string
+  bg: string
+  fg: string
+}
+
+export interface TechGroup {
+  title: string
+  tags: TechTag[]
+}
+
+export interface GithubLanguage {
+  name: string
+  color: string | null
+  pct: number
+}
+
+export interface GithubRepo {
+  name: string
+  description: string | null
+  url: string
+  stars: number
+  language: string | null
+  color: string | null
+}
+
+/** The About page's fuller GitHub snapshot. */
+export interface GithubProfile extends GithubSnapshot {
+  commits: number
+  pullRequests: number
+  currentStreak: number
+  longestStreak: number
+  languages: GithubLanguage[]
+  pinned: GithubRepo[]
+}
+
+export interface AboutData {
+  techStack: TechGroup[]
+  github: GithubProfile | null
+  yearsCoding: number
 }

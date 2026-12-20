@@ -49,3 +49,27 @@ def post_link(post, lang: str) -> dict:
 def guestbook_entry(entry, max_length: int | None = None) -> dict:
     message = entry.message if max_length is None else truncate(entry.message, max_length)
     return {'name': entry.name, 'message': message, 'createdAt': iso(entry.created_at)}
+
+
+def github_snapshot(snapshot, full: bool = False) -> dict | None:
+    """The hourly GitHub sync: the calendar for the home page; `full` adds the
+    numbers, languages and pinned repos the About page shows."""
+    if not snapshot:
+        return None
+    data = snapshot.data
+    out = {
+        'contributions': data['contributions'],
+        'publicRepos': data['public_repos'],
+        'weeks': data['weeks'],  # [[isoDate, count, level 0-4], ...] per week, Sunday first
+        'syncedAt': snapshot.synced_at.isoformat() if snapshot.synced_at else None,
+    }
+    if full:
+        out.update({
+            'commits': data.get('commits', 0),
+            'pullRequests': data.get('pull_requests', 0),
+            'currentStreak': data.get('current_streak', 0),
+            'longestStreak': data.get('longest_streak', 0),
+            'languages': data.get('languages', []),  # [{name, color, pct}]
+            'pinned': data.get('pinned', []),  # [{name, description, url, stars, language, color}]
+        })
+    return out

@@ -52,6 +52,8 @@ def site():
         'lang': lang,
         'languages': list(SUPPORTED_LANGUAGES),
         'year': datetime.now().year,
+        # base of cdn_url(): the CDN when set, else Flask's /static (same relative paths)
+        'cdnUrl': current_app.config.get('CDN_URL') or url_for('static', filename='').rstrip('/'),
         'bannerUrl': cdn_url(f'images/{BANNER_IMAGE}'),
         'backgroundUrl': cdn_url(f'images/{BACKGROUND_IMAGE}'),
         'visitorCounterUrl': url_for('utils.visitor_counter'),

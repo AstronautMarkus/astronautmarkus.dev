@@ -8,7 +8,7 @@ import type { HomeCopy, StatCopy } from '@/content/home'
 import { prefersReducedMotion, useInViewOnce } from '@/composables/useInView'
 import { icon } from '@/utils/assets'
 import { formatNumber } from '@/utils/format'
-import GithubCalendar from './GithubCalendar.vue'
+import GithubCalendar from '@/components/github/GithubCalendar.vue'
 
 const props = defineProps<{ data: HomeData; copy: HomeCopy; lang: Lang }>()
 

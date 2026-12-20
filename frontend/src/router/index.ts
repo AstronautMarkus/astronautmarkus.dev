@@ -72,6 +72,27 @@ export const router = createRouter({
           meta: { reader: true },
         },
         {
+          path: 'about-me',
+          name: 'about',
+          component: () => import('@/views/about/AboutView.vue'),
+          meta: { section: 'about' },
+        },
+        {
+          path: 'setup',
+          name: 'setup',
+          component: () => import('@/views/setup/SetupView.vue'),
+        },
+        {
+          path: 'homelab',
+          name: 'homelab',
+          component: () => import('@/views/homelab/HomelabView.vue'),
+        },
+        {
+          path: 'beercat',
+          name: 'beercat',
+          component: () => import('@/views/beercat/BeercatView.vue'),
+        },
+        {
           path: ':pathMatch(.*)*',
           name: 'not-found',
           component: () => import('@/views/NotFoundView.vue'),
