@@ -251,7 +251,7 @@ def create_app():
 	@app.errorhandler(404)
 	def page_not_found(e):
 		if is_api_request():
-			return api_error('Not found.', 404)
+			return http_exception_response(e)
 		return render_localized_template('errors/404.html'), 404
 
 	@app.errorhandler(500)

@@ -19,14 +19,13 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div :aria-busy="props.state.loading.value">
-    <slot v-if="props.state.error.value" name="error" :error="props.state.error.value" :retry="props.state.refresh">
-      <div class="load-error" role="alert">
-        <p>{{ t('common.loadError') }}</p>
-        <button type="button" @click="props.state.refresh()">{{ t('common.retry') }}</button>
-      </div>
-    </slot>
-    <slot v-else-if="props.state.data.value !== null" :data="props.state.data.value as T" />
-    <slot v-else-if="props.state.showSkeleton.value" name="skeleton" />
-  </div>
+  <!-- no wrapper element: page CSS has direct-child rules (e.g. .main-content--reader > .article) -->
+  <slot v-if="props.state.error.value" name="error" :error="props.state.error.value" :retry="props.state.refresh">
+    <div class="load-error" role="alert">
+      <p>{{ t('common.loadError') }}</p>
+      <button type="button" @click="props.state.refresh()">{{ t('common.retry') }}</button>
+    </div>
+  </slot>
+  <slot v-else-if="props.state.data.value !== null" :data="props.state.data.value as T" />
+  <slot v-else-if="props.state.showSkeleton.value" name="skeleton" />
 </template>

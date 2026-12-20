@@ -129,7 +129,7 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
         />
       </aside>
 
-      <main id="main" class="main-content">
+      <main id="main" class="main-content" :class="{ 'main-content--reader': route.meta.reader }">
         <RouterView />
       </main>
 

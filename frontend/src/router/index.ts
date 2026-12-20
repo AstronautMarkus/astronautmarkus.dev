@@ -6,6 +6,8 @@ import DefaultLayout from '@/layouts/DefaultLayout.vue'
 declare module 'vue-router' {
   interface RouteMeta {
     section?: 'home' | 'about' | 'portfolio' | 'gallery' | 'blog' | 'contact'
+    /** reading pages (blog, portfolio): roomier pane and reader.css */
+    reader?: boolean
   }
 }
 
@@ -21,6 +23,24 @@ export const router = createRouter({
           name: 'home',
           component: () => import('@/views/home/HomeView.vue'),
           meta: { section: 'home' },
+        },
+        {
+          path: 'blog/',
+          name: 'blog',
+          component: () => import('@/views/blog/BlogListView.vue'),
+          meta: { section: 'blog', reader: true },
+        },
+        {
+          path: 'blog/category/:slug',
+          name: 'blog-category',
+          component: () => import('@/views/blog/BlogListView.vue'),
+          meta: { section: 'blog', reader: true },
+        },
+        {
+          path: 'blog/:slug',
+          name: 'blog-post',
+          component: () => import('@/views/blog/BlogPostView.vue'),
+          meta: { section: 'blog', reader: true },
         },
         {
           path: ':pathMatch(.*)*',

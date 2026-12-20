@@ -1,0 +1,884 @@
+/* ── Reading styles (templates/base/reader.html): blog + portfolio ─────────
+   These pages use the same layout as the rest of the site; this file
+   only styles what goes inside .main-content. Every colour, line, radius
+   and font comes from tokens.css. */
+
+/* Long reads: a bit more padding than other pages and a larger body size. */
+.main-content--reader {
+    padding: 24px 28px 36px;
+    color: var(--mac-black);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* lists use the whole pane; an article keeps a readable measure in its middle */
+.main-content--reader > .article {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* pinned to the top edge of the browser window while the page scrolls */
+.read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 4px;
+    background: var(--accent-stripe);
+    box-shadow: 0 0 6px rgba(80, 200, 60, 0.6);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* ── Shared pieces ─────────────────────────────────────────────────────── */
+
+.reader-kicker,
+.reader-meta,
+.reader-section-title {
+    font-family: var(--font-chrome);
+    font-size: var(--chrome-size);
+    font-weight: var(--chrome-weight);
+    text-transform: var(--chrome-case);
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+    color: var(--mac-grey-6);
+}
+
+.reader-kicker {
+    margin-bottom: 12px;
+}
+
+.reader-kicker a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.reader-kicker a:hover {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+.reader-title {
+    font-size: 26px;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--mac-black);
+}
+
+/* a swatch of the theme's accent stripe, like the bands on the home cards */
+.reader-title::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 5px;
+    margin-top: 12px;
+    background: var(--accent-stripe);
+}
+
+.reader-lede {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--mac-grey-6);
+}
+
+.reader-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* inline-block keeps a link's underline off the separator */
+.reader-meta > * + *::before {
+    content: "·";
+    display: inline-block;
+    margin: 0 0.6em;
+}
+
+.reader-meta a {
+    color: var(--link);
+}
+
+/* category chips, pager buttons, share links */
+.reader-chip {
+    display: inline-block;
+    min-width: 32px;
+    padding: 5px 10px;
+    font-family: var(--font-chrome);
+    font-size: var(--chrome-size);
+    font-weight: var(--chrome-weight);
+    text-transform: var(--chrome-case);
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    color: var(--mac-black);
+    background: var(--button-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-button);
+}
+
+.reader-chip:hover,
+.reader-chip[aria-current] {
+    background: var(--select-bg);
+    color: var(--select-text);
+    text-decoration: none;
+}
+
+/* underlined too: on themes where --button-bg equals --select-bg (Cyberpunk)
+   the fill alone doesn't show which chip is selected */
+.reader-chip[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.reader-chip.is-disabled {
+    opacity: 0.45;
+}
+
+.reader-chip--primary {
+    background: var(--select-bg);
+    color: var(--select-text);
+}
+
+.reader-chip-count {
+    opacity: 0.7;
+}
+
+.reader-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ── List header: intro on the left, live numbers on the right ──────── */
+
+.reader-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 48px;
+}
+
+.reader-hero-text {
+    flex: 1 1 420px;
+    max-width: 780px;
+}
+
+.reader-hero-note {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--mac-grey-6);
+}
+
+.reader-hero .reader-actions {
+    margin-top: 20px;
+}
+
+.reader-stats {
+    display: flex;
+    background: var(--mac-white);
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-flat-2);
+}
+
+/* column-reverse: the number reads first, the dt stays first for screen readers */
+.reader-stats > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 10px 16px;
+    text-align: center;
+}
+
+.reader-stats > div + div {
+    border-left: var(--divider);
+}
+
+.reader-stats dt {
+    font-family: var(--font-chrome);
+    font-size: var(--chrome-size);
+    font-weight: var(--chrome-weight);
+    text-transform: var(--chrome-case);
+    letter-spacing: 0.5px;
+    color: var(--mac-grey-6);
+}
+
+.reader-stats dd {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: var(--mac-black);
+    white-space: nowrap;
+}
+
+.reader-stats dd.reader-stat-small {
+    font-size: 13px;
+    line-height: 1.85; /* same box height as the 20px numbers */
+}
+
+@media (max-width: 640px) {
+    .reader-stats {
+        flex: 1 1 100%;
+    }
+
+    .reader-stats > div {
+        padding: 12px 8px;
+    }
+
+    .reader-stats dd {
+        font-size: 18px;
+    }
+}
+
+/* ── List: card grid (main/blog_list*.html, main/portfolio_list*.html) ── */
+
+.reader-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 20px;
+}
+
+.reader-search {
+    display: flex;
+    gap: 8px;
+    flex: 1 1 260px;
+    max-width: 440px;
+}
+
+.reader-search[hidden] {
+    display: none;
+}
+
+.reader-search input {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px; /* 16px on phones (below): under that iOS zooms on focus */
+}
+
+.reader-count {
+    margin-left: auto;
+}
+
+.reader-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.reader-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.reader-item {
+    display: flex;
+    min-width: 0;
+    background: var(--mac-white);
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-flat-2);
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* author display: flex would otherwise beat the hidden attribute (filters) */
+.reader-item[hidden] {
+    display: none;
+}
+
+.reader-item:hover,
+.reader-item:focus-within {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-flat-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reader-item {
+        transition: none;
+    }
+
+    .reader-item:hover,
+    .reader-item:focus-within {
+        transform: none;
+    }
+}
+
+/* The whole card is clickable: on the blog .reader-item-body is the link
+   itself; on the portfolio the title link stretches over the card, so the
+   Visit/Source buttons can be links of their own (links can't nest). */
+.reader-item-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    font-weight: normal;
+    text-decoration: none;
+}
+
+.reader-item-body:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: calc(-1 * var(--focus-offset) - 2px);
+}
+
+.reader-item-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px 16px;
+}
+
+.reader-item-cover {
+    flex: none;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: var(--frame);
+}
+
+/* no cover: the theme's desktop pattern keeps every card the same shape */
+.reader-item-cover--empty {
+    background: var(--desktop-bg);
+}
+
+.reader-item-title {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--mac-black);
+}
+
+.reader-item-title a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: inherit;
+}
+
+.reader-item-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* margin-top: auto pins Visit/Source to the bottom of uneven cards */
+.reader-item-text .reader-actions {
+    position: relative;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.reader-item-body:hover .reader-item-title {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+.reader-item-excerpt {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--mac-grey-6);
+}
+
+.reader-item--lead {
+    grid-column: 1 / -1;
+}
+
+.reader-item--lead .reader-item-title {
+    font-size: 19px;
+}
+
+.reader-item--lead .reader-item-excerpt {
+    font-size: 13px;
+}
+
+@media (min-width: 820px) {
+    .reader-item--lead .reader-item-body {
+        flex-direction: row;
+    }
+
+    .reader-item--lead .reader-item-cover {
+        width: 50%;
+        aspect-ratio: 16 / 9;
+        border-bottom: 0;
+        border-right: var(--frame);
+    }
+
+    .reader-item--lead .reader-item-text {
+        justify-content: center;
+        padding: 20px 24px;
+    }
+}
+
+.reader-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+    padding-top: 24px;
+    border-top: var(--divider);
+}
+
+.reader-empty {
+    margin-top: 32px;
+    font-style: italic;
+    color: var(--mac-grey-6);
+}
+
+/* ── Portfolio: badges and tech tags (markup in main/_portfolio_macros.html) */
+
+.portfolio-badges,
+.portfolio-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.portfolio-badges + .reader-item-title {
+    margin-top: 10px;
+}
+
+.portfolio-tags {
+    margin-top: 12px;
+}
+
+.portfolio-badge {
+    padding: 2px 8px;
+    font-family: var(--font-chrome);
+    font-size: var(--chrome-size);
+    font-weight: var(--chrome-weight);
+    text-transform: var(--chrome-case);
+    line-height: 1.5;
+    color: var(--mac-black);
+    background: var(--mac-grey-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+}
+
+.portfolio-badge.featured {
+    background: var(--select-bg);
+    color: var(--select-text);
+}
+
+/* status dots keep fixed traffic-light colours: they carry meaning */
+.portfolio-badge[class*="status-"]::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: var(--mac-grey-6);
+}
+
+.portfolio-badge.status-production::before {
+    background: #43A047;
+}
+
+.portfolio-badge.status-development::before {
+    background: #F9A825;
+}
+
+.portfolio-badge.status-completed::before {
+    background: #1E88E5;
+}
+
+/* non-software types: a bar on the left tells them apart at a glance */
+.portfolio-badge[class*="category-"] {
+    border-left: 4px solid var(--category-color, var(--mac-grey-6));
+}
+
+.portfolio-badge.category-infrastructure { --category-color: #6D4C41; }
+.portfolio-badge.category-networking     { --category-color: #1565C0; }
+.portfolio-badge.category-hardware       { --category-color: #37474F; }
+
+/* client · location · dates, under the badges (markup in facts()) */
+.portfolio-facts {
+    margin-top: 8px;
+}
+
+.portfolio-fact-label {
+    font-weight: bold;
+}
+
+.reader-chips--types + .reader-chips {
+    margin-top: 10px;
+}
+
+/* each technology's own brand colours, from app/tech_stack.py */
+.portfolio-tag {
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.5;
+    color: var(--tag-fg, var(--mac-black));
+    background: var(--tag-bg, var(--mac-grey-1));
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+}
+
+.article-head .portfolio-badges {
+    margin-top: 20px;
+}
+
+.article-head .reader-actions {
+    margin-top: 20px;
+}
+
+/* ── Article ───────────────────────────────────────────────────────────── */
+
+.article-head {
+    margin-bottom: 24px;
+}
+
+.article-head .reader-meta {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: var(--divider);
+}
+
+.article-head .reader-meta.portfolio-facts {
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.article-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-bottom: 24px;
+    border: var(--frame);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-flat-2);
+}
+
+.modal-image {
+    cursor: zoom-in;
+}
+
+/* Table of contents: a collapsible panel above the text. On desktop reader.js
+   moves it to the top of the sidebar, where it stays in view while the
+   content pane scrolls. */
+.article-toc {
+    margin-bottom: 24px;
+}
+
+.article-toc .panel-box {
+    margin: 0;
+}
+
+.article-toc summary {
+    cursor: pointer;
+}
+
+#toc-list {
+    list-style: none;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 6px 0;
+    font-size: 12px;
+    line-height: 1.4;
+    scrollbar-width: thin;
+}
+
+#toc-list a {
+    display: block;
+    padding: 4px 12px;
+    border-left: 3px solid transparent;
+    color: var(--mac-grey-6);
+    font-weight: normal;
+    text-decoration: none;
+}
+
+#toc-list [data-depth="1"] a {
+    padding-left: 24px;
+}
+
+#toc-list [data-depth="2"] a {
+    padding-left: 36px;
+}
+
+#toc-list a:hover,
+#toc-list a.is-active {
+    color: var(--mac-black);
+    background: var(--mac-grey-1);
+}
+
+#toc-list a.is-active {
+    border-left-color: var(--accent);
+    font-weight: bold;
+}
+
+.sidebar > .article-toc {
+    flex-shrink: 0;
+    order: 2;
+}
+
+.sidebar > .article-toc #toc-list {
+    max-height: 45vh;
+    font-size: 12px;
+}
+
+.sidebar > .article-toc #toc-list a {
+    padding: 3px 8px;
+}
+
+.sidebar > .article-toc #toc-list [data-depth="1"] a {
+    padding-left: 18px;
+}
+
+.sidebar > .article-toc #toc-list [data-depth="2"] a {
+    padding-left: 28px;
+}
+
+/* ── Prose (rendered markdown) ─────────────────────────────────────────── */
+
+.prose {
+    font-family: var(--font-body);
+    overflow-wrap: break-word;
+}
+
+.prose > * + * {
+    margin-top: 1.15em;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) {
+    line-height: 1.25;
+    color: var(--mac-black);
+    /* a little air above a heading jumped to from the table of contents */
+    scroll-margin-top: 16px;
+}
+
+.prose > :is(h1, h2) {
+    margin-top: 1.9em;
+}
+
+.prose > :is(h3, h4, h5, h6) {
+    margin-top: 1.6em;
+}
+
+.prose h1 {
+    font-size: 1.65em;
+}
+
+.prose h2 {
+    font-size: 1.4em;
+    padding-bottom: 0.3em;
+    border-bottom: var(--divider);
+}
+
+.prose h3 {
+    font-size: 1.18em;
+}
+
+.prose :is(h4, h5, h6) {
+    font-size: 1em;
+}
+
+.prose a {
+    color: var(--link);
+    font-weight: inherit;
+    text-underline-offset: 2px;
+}
+
+.prose :is(ul, ol) {
+    padding-left: 1.5em;
+}
+
+.prose li + li,
+.prose li > :is(ul, ol) {
+    margin-top: 0.35em;
+}
+
+.prose blockquote {
+    margin: 0;
+    padding: 0.8em 1.2em;
+    border-left: 4px solid var(--accent);
+    background: var(--mac-grey-1);
+    color: var(--mac-black);
+}
+
+.prose blockquote > * + * {
+    margin-top: 0.6em;
+}
+
+.prose hr {
+    border: 0;
+    border-top: var(--divider);
+    margin: 2.2em 0;
+}
+
+.prose :is(img, video, iframe) {
+    display: block;
+    max-width: 100%;
+    margin-inline: auto;
+    border: var(--frame);
+    border-radius: var(--radius-card);
+}
+
+.prose :is(img, video) {
+    width: auto;
+    height: auto;
+    max-height: 75vh;
+}
+
+.prose iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.prose figure {
+    margin-inline: 0;
+    margin-bottom: 0;
+}
+
+.prose figcaption {
+    margin-top: 0.6em;
+    text-align: center;
+    font-size: 0.85em;
+    color: var(--mac-grey-6);
+}
+
+.prose code {
+    font-size: 0.86em;
+}
+
+.prose pre {
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.prose pre code {
+    font-size: inherit;
+}
+
+.prose table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.9em;
+}
+
+.code-block-wrap {
+    position: relative;
+}
+
+/* look comes from the themed tag-level button styles in styles.css */
+.code-copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    font-size: var(--chrome-size);
+    font-weight: var(--chrome-weight);
+    text-transform: var(--chrome-case);
+    opacity: 0.85;
+}
+
+.code-copy-btn:hover,
+.code-copy-btn.copied {
+    opacity: 1;
+}
+
+/* ── Gallery + article footer ──────────────────────────────────────────── */
+
+.article-gallery {
+    margin-top: 48px;
+}
+
+.reader-section-title {
+    margin-bottom: 12px;
+}
+
+.article-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+.article-gallery-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tag);
+}
+
+.article-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: var(--divider);
+}
+
+.article-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.article-share .reader-section-title {
+    margin: 0 4px 0 0;
+}
+
+/* ── Small screens ─────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .main-content--reader {
+        padding: 24px 16px 32px;
+        font-size: 15px;
+    }
+
+    .reader-title {
+        font-size: 24px;
+    }
+
+    .reader-search input {
+        font-size: 16px;
+    }
+
+    .reader-hero-note {
+        font-size: 13px;
+    }
+
+}
+
+@media (max-width: 640px) {
+    .reader-lede {
+        font-size: 15px;
+    }
+
+    .reader-item-title {
+        font-size: 17px;
+    }
+
+    .reader-item-excerpt {
+        font-size: 14px;
+    }
+}

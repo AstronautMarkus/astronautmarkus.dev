@@ -84,3 +84,47 @@ export interface HomeData {
   update: SiteUpdate
   featured: FeaturedProject[]
 }
+
+export interface BlogCategory {
+  id: number
+  slug: string
+  name: string
+}
+
+export interface PostSummary {
+  slug: string
+  title: string
+  description: string | null
+  createdAt: string
+  category: BlogCategory | null
+  coverUrl: string | null
+}
+
+export interface Pagination {
+  page: number
+  pages: number
+  total: number
+  perPage: number
+  /** page numbers, null where the pager shows "…" */
+  pageList: (number | null)[]
+}
+
+export interface BlogList {
+  posts: PostSummary[]
+  pagination: Pagination
+  categories: BlogCategory[]
+  /** set on /blog/category/<slug> pages */
+  category: BlogCategory | null
+  currentCat: number | null
+  currentTag: number | null
+  search: string
+  stats: { totalPosts: number; latestPostAt: string | null }
+}
+
+export interface BlogPost extends PostSummary {
+  contentHtml: string | null
+  words: number
+  viewCount: number
+  hasEs: boolean
+  images: string[]
+}

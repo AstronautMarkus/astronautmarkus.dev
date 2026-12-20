@@ -41,3 +41,21 @@ export function formatNumber(value: number, lang: Lang, decimals = 0): string {
     maximumFractionDigits: decimals,
   })
 }
+
+/** "%B %d, %Y" as the blog templates wrote it: "January 05, 2026" / "enero 05, 2026". */
+export function formatDateLong(value: string | Date | null | undefined, lang: Lang): string {
+  if (!value) return '—'
+  const d = toDate(value)
+  if (Number.isNaN(d.getTime())) return '—'
+  const month = d.toLocaleString(LOCALES[lang], { month: 'long' })
+  const name = lang === 'es' ? month.toLowerCase() : month
+  return `${name} ${String(d.getDate()).padStart(2, '0')}, ${d.getFullYear()}`
+}
+
+/** Jinja's `truncate(length)`: cut on a word boundary and add "...", with 5 chars of leeway. */
+export function truncate(text: string, length: number, end = '...', leeway = 5): string {
+  if (text.length <= length + leeway) return text
+  const cut = text.slice(0, length - end.length)
+  const lastSpace = cut.lastIndexOf(' ')
+  return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut) + end
+}
