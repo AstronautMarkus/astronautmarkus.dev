@@ -3,6 +3,7 @@ import type en from './en'
 export default {
   common: {
     loadError: 'No se pudo cargar esto ahora.',
+    loadErrorHint: 'Puede que se haya caído la conexión o que el servidor esté teniendo un mal momento.',
     retry: 'Reintentar',
     close: 'Cerrar',
     previous: 'Anterior',
@@ -52,7 +53,29 @@ export default {
   },
   notFound: {
     title: 'Página no encontrada',
-    body: 'Aquí no hay nada. Quizás se movió, quizás nunca existió.',
-    back: 'Volver al inicio',
+    body: 'Houston, tenemos un problema. La página que buscas se fue a la deriva en el espacio profundo y ya no está en estas coordenadas.',
+    reasons: 'Quizás fue eliminada, quizás nunca existió, o quizás la URL tiene un error.',
+    tried: 'Intentaste llegar a',
+    home: 'Volver al inicio',
+    goBack: 'Volver atrás',
+    suggest: 'Quizás buscabas',
+    post: {
+      title: 'Artículo no encontrado',
+      body: 'Este artículo no está en el archivo. Puede que se haya despublicado o cambiado de nombre.',
+      action: 'Todos los artículos',
+    },
+    project: {
+      title: 'Proyecto no encontrado',
+      body: 'Este proyecto no está en el portafolio. Puede que se haya archivado o cambiado de nombre.',
+      action: 'Todos los proyectos',
+    },
+    category: {
+      title: 'Categoría no encontrada',
+      body: 'No hay ninguna categoría del blog con ese nombre.',
+      action: 'Todos los artículos',
+    },
+  },
+  empty: {
+    soon: 'Vuelve pronto.',
   },
 } satisfies typeof en

@@ -3,6 +3,7 @@
 import { computed } from 'vue'
 import { fetchVideos } from '@/api/pages'
 import type { YoutubeVideo } from '@/api/types'
+import EmptyState from '@/components/EmptyState.vue'
 import LoadState from '@/components/LoadState.vue'
 import { SkeletonLine, SkeletonText } from '@/components/skeleton'
 import { useApi } from '@/composables/useApi'
@@ -134,9 +135,7 @@ usePageMeta(() => ({ title: 'Videos', description: copy.value.description }))
         </section>
       </template>
       <section v-else class="welcome-card">
-        <div class="videos-empty">
-          <div class="card-text">{{ copy.empty }}</div>
-        </div>
+        <EmptyState icon="rocket.svg" :title="copy.empty" />
       </section>
     </template>
   </LoadState>

@@ -6,6 +6,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError } from '@/api/client'
 import { fetchBlogList } from '@/api/blog'
+import EmptyState from '@/components/EmptyState.vue'
 import LoadState from '@/components/LoadState.vue'
 import ReaderPager from '@/components/reader/ReaderPager.vue'
 import { useApi } from '@/composables/useApi'
@@ -67,7 +68,7 @@ usePageMeta(() => ({
 </script>
 
 <template>
-  <NotFoundView v-if="notFound" />
+  <NotFoundView v-if="notFound" kind="category" />
   <template v-else>
     <header class="reader-hero">
       <div class="reader-hero-text">
@@ -163,7 +164,7 @@ usePageMeta(() => ({
           </ol>
           <ReaderPager :pagination="page.pagination" :label="copy.pagination" :newer="copy.newer" :older="copy.older" />
         </template>
-        <p v-else class="reader-empty">{{ page.search ? copy.noMatch(page.search) : copy.empty }}</p>
+        <EmptyState v-else icon="newspaper.svg" :title="page.search ? copy.noMatch(page.search) : copy.empty" />
       </template>
     </LoadState>
   </template>

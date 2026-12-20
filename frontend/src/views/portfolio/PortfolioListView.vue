@@ -8,6 +8,7 @@ import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import { fetchPortfolio } from '@/api/portfolio'
 import type { PortfolioProject } from '@/api/types'
 import AppLink from '@/components/AppLink.vue'
+import EmptyState from '@/components/EmptyState.vue'
 import LoadState from '@/components/LoadState.vue'
 import ProjectBadges from '@/components/portfolio/ProjectBadges.vue'
 import ProjectFacts from '@/components/portfolio/ProjectFacts.vue'
@@ -222,9 +223,9 @@ usePageMeta(() => ({ title: copy.value.list.title, description: copy.value.list.
             </div>
           </li>
         </ol>
-        <p v-show="!visible.length" class="reader-empty">{{ copy.list.noMatch }}</p>
+        <EmptyState v-show="!visible.length" icon="briefcase.svg" :title="copy.list.noMatch" />
       </template>
-      <p v-else class="reader-empty">{{ copy.list.empty }}</p>
+      <EmptyState v-else icon="briefcase.svg" :title="copy.list.empty" />
     </template>
   </LoadState>
 </template>

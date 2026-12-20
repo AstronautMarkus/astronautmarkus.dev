@@ -2,6 +2,7 @@
 // /gallery/ (was main/gallery_list*.html). Each tile opens the shared image viewer.
 import { computed } from 'vue'
 import { fetchGallery } from '@/api/pages'
+import EmptyState from '@/components/EmptyState.vue'
 import LoadState from '@/components/LoadState.vue'
 import { useApi } from '@/composables/useApi'
 import { useLang } from '@/composables/useLang'
@@ -77,9 +78,7 @@ usePageMeta(() => ({ title: copy.value.title, description: copy.value.descriptio
             </span>
           </button>
         </div>
-        <div v-else class="gallery-empty">
-          <div class="card-text">{{ copy.empty }}</div>
-        </div>
+        <EmptyState v-else icon="photos.svg" :title="copy.empty" />
       </template>
     </LoadState>
   </section>

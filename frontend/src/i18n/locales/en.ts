@@ -3,6 +3,7 @@
 export default {
   common: {
     loadError: "Couldn't load this right now.",
+    loadErrorHint: "The connection may have dropped, or the server is having a moment.",
     retry: 'Try again',
     close: 'Close',
     previous: 'Previous',
@@ -52,7 +53,29 @@ export default {
   },
   notFound: {
     title: 'Page not found',
-    body: "There's nothing here. Maybe it moved, maybe it never existed.",
-    back: 'Back home',
+    body: "Houston, we have a problem. The page you're looking for drifted into deep space and is no longer at these coordinates.",
+    reasons: 'Maybe it was deleted, maybe it never existed, or maybe the URL has a typo.',
+    tried: 'Tried to reach',
+    home: 'Back home',
+    goBack: 'Go back',
+    suggest: 'Maybe you were looking for',
+    post: {
+      title: 'Post not found',
+      body: "This post isn't in the archive. It may have been unpublished or renamed.",
+      action: 'All posts',
+    },
+    project: {
+      title: 'Project not found',
+      body: "This project isn't in the portfolio. It may have been archived or renamed.",
+      action: 'All projects',
+    },
+    category: {
+      title: 'Category not found',
+      body: "There's no blog category with that name.",
+      action: 'All posts',
+    },
+  },
+  empty: {
+    soon: 'Check back soon.',
   },
 }

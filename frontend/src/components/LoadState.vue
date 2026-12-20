@@ -7,6 +7,7 @@
 //   </LoadState>
 import { useI18n } from 'vue-i18n'
 import type { UseApi } from '@/composables/useApi'
+import { icon } from '@/utils/assets'
 
 const props = defineProps<{ state: UseApi<T> }>()
 defineSlots<{
@@ -22,8 +23,14 @@ const { t } = useI18n()
   <!-- no wrapper element: page CSS has direct-child rules (e.g. .main-content--reader > .page-view > .article) -->
   <slot v-if="props.state.error.value" name="error" :error="props.state.error.value" :retry="props.state.refresh">
     <div class="load-error" role="alert">
-      <p>{{ t('common.loadError') }}</p>
-      <button type="button" @click="props.state.refresh()">{{ t('common.retry') }}</button>
+      <img :src="icon('computer_error.svg')" alt="" class="load-error-icon" />
+      <div class="load-error-text">
+        <p class="load-error-title">{{ t('common.loadError') }}</p>
+        <p class="load-error-detail">{{ t('common.loadErrorHint') }}</p>
+      </div>
+      <button type="button" class="aero-btn aero-btn--blue" @click="props.state.refresh()">
+        &#x21bb; {{ t('common.retry') }}
+      </button>
     </div>
   </slot>
   <slot v-else-if="props.state.data.value !== null" :data="props.state.data.value as T" />

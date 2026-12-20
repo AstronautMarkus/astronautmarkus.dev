@@ -53,7 +53,7 @@ usePageMeta(() => ({
 </script>
 
 <template>
-  <NotFoundView v-if="notFound" />
+  <NotFoundView v-if="notFound" kind="post" />
   <LoadState v-else :state="post">
     <template #skeleton><ArticleSkeleton /></template>
     <template #default="{ data }">

@@ -5,6 +5,7 @@ import { computed, nextTick, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { fetchGuestbook, signGuestbook, submitFailure } from '@/api/forms'
 import FormField from '@/components/forms/FormField.vue'
+import EmptyState from '@/components/EmptyState.vue'
 import LoadState from '@/components/LoadState.vue'
 import { SkeletonLine, SkeletonText } from '@/components/skeleton'
 import { useApi } from '@/composables/useApi'
@@ -149,9 +150,7 @@ usePageMeta(() => ({ title: copy.value.title, description: copy.value.descriptio
             </div>
           </div>
         </template>
-        <div v-else class="guestbook-empty">
-          <div class="card-text">{{ copy.empty }}</div>
-        </div>
+        <EmptyState v-else icon="book_open.svg" :title="copy.empty" />
       </template>
     </LoadState>
   </section>

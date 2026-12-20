@@ -77,12 +77,6 @@
     text-align: left;
 }
 
-/* ── Empty state ───────────────────────────────────────────────────────── */
-
-.gallery-empty {
-    padding: 12px;
-}
-
 @media (max-width: 480px) {
     .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
