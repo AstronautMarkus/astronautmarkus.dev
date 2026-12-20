@@ -28,7 +28,7 @@ const { t } = useI18n()
         <p class="load-error-title">{{ t('common.loadError') }}</p>
         <p class="load-error-detail">{{ t('common.loadErrorHint') }}</p>
       </div>
-      <button type="button" class="aero-btn aero-btn--blue" @click="props.state.refresh()">
+      <button type="button" class="aero-btn" @click="props.state.refresh()">
         &#x21bb; {{ t('common.retry') }}
       </button>
     </div>

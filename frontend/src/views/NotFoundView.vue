@@ -71,10 +71,10 @@ usePageMeta(() => ({ title: title.value }))
       </p>
 
       <div class="nf-actions">
-        <RouterLink to="/" class="aero-btn aero-btn--green"
+        <RouterLink to="/" class="aero-btn"
           ><img :src="icon('house.svg')" alt="" class="nav-icon" />{{ t('notFound.home') }}</RouterLink
         >
-        <RouterLink v-if="listLink" :to="listLink.to" class="aero-btn aero-btn--blue"
+        <RouterLink v-if="listLink" :to="listLink.to" class="aero-btn"
           ><img :src="icon('newspaper.svg')" alt="" class="nav-icon" />{{ listLink.label }}</RouterLink
         >
         <button v-if="canGoBack" type="button" class="aero-btn" @click="router.back()">
