@@ -16,3 +16,62 @@
     font: inherit;
     cursor: pointer;
 }
+
+/* ── Page transitions (DefaultLayout) ─────────────────────────────────────
+   Only the content pane animates; the window around it stays put. Opacity
+   and transform only, so it runs on the compositor. */
+.page-enter-active {
+    transition: opacity 0.22s ease-out, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.page-leave-active {
+    transition: opacity 0.12s ease-in, transform 0.12s ease-in;
+}
+
+.page-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.page-leave-to {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-enter-active,
+    .page-leave-active {
+        transition: none;
+    }
+
+    .page-enter-from,
+    .page-leave-to {
+        transform: none;
+    }
+}
+
+/* a glossy bar on the top edge while a slow navigation loads */
+.nav-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    height: 3px;
+    background: var(--accent-stripe);
+    box-shadow: 0 0 6px rgba(63, 168, 240, 0.6);
+    transform-origin: left;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.2s ease-out, opacity 0.2s 0.05s;
+}
+
+.nav-progress--on {
+    opacity: 1;
+    transition: transform 0.2s ease-out, opacity 0s;
+}
+
+.nav-progress--on.nav-progress--done {
+    opacity: 0;
+    transition: transform 0.15s ease-out, opacity 0.2s 0.1s;
+}

@@ -565,7 +565,9 @@
 
 .player-viz i {
     width: 6px;
-    height: 20%;
+    height: 100%;
+    transform: scaleY(0.2);
+    transform-origin: bottom;
     background: linear-gradient(to top, #2b4150, #5b7d90);
     animation: player-bar 0.9s ease-in-out infinite alternate;
     animation-delay: calc(var(--d) * -1);
@@ -577,10 +579,10 @@
 }
 
 @keyframes player-bar {
-    0% { height: 15%; }
-    30% { height: 85%; }
-    60% { height: 40%; }
-    100% { height: 100%; }
+    0% { transform: scaleY(0.15); }
+    30% { transform: scaleY(0.85); }
+    60% { transform: scaleY(0.4); }
+    100% { transform: scaleY(1); }
 }
 
 .player-progress {

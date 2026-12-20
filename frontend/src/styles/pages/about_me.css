@@ -281,6 +281,8 @@
 .os-journey {
     --t: 8s;
     position: relative;
+    /* lets the packet travel in cqw (a transform) instead of animating left */
+    container-type: inline-size;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     list-style: none;
@@ -358,9 +360,9 @@
 
 /* travel 0-75%, rest on Darwin, fade, start over */
 @keyframes os-packet {
-    0% { left: 12.5%; opacity: 1; }
-    75%, 85% { left: 87.5%; opacity: 1; }
-    95%, 100% { left: 87.5%; opacity: 0; }
+    0% { transform: translateX(0); opacity: 1; }
+    75%, 85% { transform: translateX(75cqw); opacity: 1; }
+    95%, 100% { transform: translateX(75cqw); opacity: 0; }
 }
 
 @keyframes os-node {

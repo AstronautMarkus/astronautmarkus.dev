@@ -19,7 +19,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <!-- no wrapper element: page CSS has direct-child rules (e.g. .main-content--reader > .article) -->
+  <!-- no wrapper element: page CSS has direct-child rules (e.g. .main-content--reader > .page-view > .article) -->
   <slot v-if="props.state.error.value" name="error" :error="props.state.error.value" :retry="props.state.refresh">
     <div class="load-error" role="alert">
       <p>{{ t('common.loadError') }}</p>

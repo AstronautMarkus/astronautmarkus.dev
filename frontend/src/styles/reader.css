@@ -12,7 +12,7 @@
 }
 
 /* lists use the whole pane; an article keeps a readable measure in its middle */
-.main-content--reader > .article {
+.main-content--reader > .page-view > .article {
     max-width: 600px;
     margin: 0 auto;
 }

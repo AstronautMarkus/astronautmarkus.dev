@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import { trackNavigation, waitForPageLeave } from './pageTransition'
 
 // Every public page. Flask still serves the admin, auth and file routes (see
 // BACKEND_PATHS in vite.config.ts). `section` marks the main-nav button as current.
@@ -131,5 +132,12 @@ export const router = createRouter({
       ],
     },
   ],
-  scrollBehavior: (to, _from, saved) => saved ?? (to.hash ? { el: to.hash } : { top: 0 }),
+  // a new page scrolls once the old one has faded out (see pageTransition.ts);
+  // same-page moves (hash, query) scroll right away
+  async scrollBehavior(to, from, saved) {
+    if (from.matched.length && to.path !== from.path) await waitForPageLeave()
+    return saved ?? (to.hash ? { el: to.hash } : { top: 0 })
+  },
 })
+
+trackNavigation(router)

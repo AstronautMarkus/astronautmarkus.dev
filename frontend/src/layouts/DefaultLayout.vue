@@ -1,15 +1,17 @@
 <script setup lang="ts">
 // The site shell, a copy of backend/app/templates/base/base.html: top strip,
 // banner, main nav, explore sidebar, content, projects sidebar and footer.
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import type { Lang } from '@/api/types'
 import AppLink from '@/components/AppLink.vue'
 import ImageModal from '@/components/layout/ImageModal.vue'
+import NavProgress from '@/components/layout/NavProgress.vue'
 import NavDropdown from '@/components/layout/NavDropdown.vue'
 import PinupWidget from '@/components/layout/PinupWidget.vue'
 import { useLang } from '@/composables/useLang'
 import { useSite } from '@/composables/useSite'
+import { pageLeft } from '@/router/pageTransition'
 import { icon, staticUrl } from '@/utils/assets'
 
 const route = useRoute()
@@ -51,6 +53,13 @@ const languages: { code: Lang; label: string; flag: string }[] = [
   { code: 'en', label: 'English', flag: 'flag_usa.png' },
   { code: 'es', label: 'Español', flag: 'flag_chile.png' },
 ]
+
+// The reader look follows the page on screen, not the route: during the
+// out-in transition the old page keeps its own padding and type size.
+const readerPane = ref(Boolean(route.meta.reader))
+const onPageEnter = (): void => {
+  readerPane.value = Boolean(route.meta.reader)
+}
 
 const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
 </script>
@@ -129,8 +138,13 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
         />
       </aside>
 
-      <main id="main" class="main-content" :class="{ 'main-content--reader': route.meta.reader }">
-        <RouterView />
+      <main id="main" class="main-content" :class="{ 'main-content--reader': readerPane }">
+        <!-- keyed by path: a new page animates, a query or hash change does not -->
+        <RouterView v-slot="{ Component, route: viewRoute }">
+          <Transition name="page" mode="out-in" @before-enter="onPageEnter" @after-leave="pageLeft">
+            <div :key="viewRoute.path" class="page-view"><component :is="Component" /></div>
+          </Transition>
+        </RouterView>
       </main>
 
       <aside class="sidebar-right" :aria-label="$t('layout.projects')">
@@ -173,4 +187,5 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
   </div>
 
   <ImageModal />
+  <NavProgress />
 </template>
