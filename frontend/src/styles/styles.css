@@ -645,8 +645,8 @@ input[type="button"]:active {
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
-/* the main action of a form reads as the green "go" button */
-button[type="submit"],
+/* the main action of a form reads as the green "go" button, unless it opts into .aero-btn (app.css) */
+button[type="submit"]:not(.aero-btn),
 input[type="submit"] {
     background: var(--aero-gloss-green);
     border-color: #1f5c0b;
@@ -654,7 +654,7 @@ input[type="submit"] {
     text-shadow: 0 1px 2px rgba(0, 40, 0, 0.85);
 }
 
-button[type="submit"]:hover,
+button[type="submit"]:not(.aero-btn):hover,
 input[type="submit"]:hover {
     background: linear-gradient(#c8f88a, #7fd84a 48%, #48ad22 52%, #74d040);
 }

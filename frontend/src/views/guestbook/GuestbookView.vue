@@ -91,7 +91,7 @@ usePageMeta(() => ({ title: copy.value.title, description: copy.value.descriptio
         <textarea id="message" v-model="form.message" name="message" rows="4" :placeholder="copy.message.placeholder" maxlength="1000"></textarea>
       </FormField>
 
-      <button type="submit" class="contact-btn" :disabled="sending">
+      <button type="submit" class="aero-btn" :disabled="sending">
         <img :src="icon('pencil.svg')" alt="" class="nav-icon" /> {{ copy.submit }}
       </button>
     </form>

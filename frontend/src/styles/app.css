@@ -40,6 +40,16 @@
     border-color: var(--aero-edge-red);
 }
 
+/* while a form sends: no red on hover */
+.aero-btn:disabled {
+    background: var(--aero-gloss-pressed);
+    border-color: #000000;
+    box-shadow: none;
+    color: var(--mac-grey-5);
+    text-shadow: none;
+    cursor: not-allowed;
+}
+
 /* ── Load error (LoadState) ────────────────────────────────────────────── */
 .load-error {
     display: flex;

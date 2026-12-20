@@ -99,7 +99,9 @@ usePageMeta(() => ({ title: copy.value.title, description: copy.value.descriptio
 
       <div v-if="siteKey" ref="turnstileEl" class="cf-turnstile"></div>
 
-      <button type="submit" class="contact-btn" :disabled="sending">{{ copy.submit }}</button>
+      <button type="submit" class="aero-btn" :disabled="sending">
+        <img :src="icon('email.svg')" alt="" class="nav-icon" /> {{ copy.submit }}
+      </button>
     </form>
   </section>
 </template>

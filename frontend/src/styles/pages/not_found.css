@@ -1,8 +1,8 @@
 /* ── 404: a dark Aero dialog window ─────────────────────────────────────
-   Title bar, a starry pane with Tux drifting next to a glossy 404, the
+   Title bar, a starry pane with Tux flipping next to a glossy 404, the
    ways out, then a row of suggested pages. Self-contained: it does not
    lean on home.css, so a direct hit on a missing URL is styled too.
-   The only motion is Tux's float (a transform), off with reduced motion. */
+   The only motion is Tux's flip (a transform), off with reduced motion. */
 
 .nf {
     overflow: clip;
@@ -75,33 +75,41 @@
     width: 96px;
     height: 96px;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
-    animation: nf-float 6s ease-in-out infinite;
+    transform: rotate(5deg);
+    /* steps(1): a hard mirror every second, no in-between frames */
+    animation: nf-flip 2s steps(1) infinite;
 }
 
-@keyframes nf-float {
-    0%, 100% { transform: translateY(0) rotate(-8deg); }
-    50% { transform: translateY(-10px) rotate(6deg); }
+@keyframes nf-flip {
+    0% { transform: rotate(5deg); }
+    50% { transform: scaleX(-1) rotate(5deg); }
 }
 
-/* glossy numerals: bright top half, a sharp horizon, a deeper bottom */
+/* glossy numerals: red all the way, one thin white shine near the top,
+   a sharp horizon at the middle and a deeper bottom */
 .nf-code {
     font-family: var(--font-wordmark);
     font-size: 104px;
     font-weight: 900;
     line-height: 0.9;
     letter-spacing: -4px;
-    background: linear-gradient(#ffffff, #d8f3c4 46%, #72d13a 50%, #3a9a18 82%, #62c232);
+    background: linear-gradient(
+        #ff8f80 16%,
+        #ffffff 17%, #ffffff 20%,
+        #ff9a8a 21%, #ec5a4a 49%,
+        #c42418 51%, #a01c12 82%, #e44a3a
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 0 14px rgba(114, 209, 58, 0.25));
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 0 14px rgba(236, 90, 74, 0.25));
 }
 
 .nf-title {
     margin-bottom: 8px;
     font-family: var(--font-chrome);
     font-size: 20px;
-    color: var(--aero-heading);
+    color: var(--rainbow-red);
     text-shadow: 0 1px 0 #000000;
 }
 
@@ -205,6 +213,5 @@
 @media (prefers-reduced-motion: reduce) {
     .nf-tux {
         animation: none;
-        transform: rotate(-8deg);
     }
 }

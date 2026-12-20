@@ -1,7 +1,7 @@
 /* ── Guestbook: entry wall ────────────────────────────────────────────────
    Reuses .welcome-card/.card-header (home.css) for banners and the whole
-   .contact-form/.contact-alert/.contact-btn set (contact.css) for the sign
-   form. Only the entry list and its pagination are new here.
+   .contact-form/.contact-alert set (contact.css) and .aero-btn (app.css)
+   for the sign form. Only the entry list and its pagination are new here.
 */
 
 .guestbook-wall {
