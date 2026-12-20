@@ -1,0 +1,72 @@
+# astronautmarkus.dev: the Vue frontend and the Flask backend behind one Caddy site.
+#
+# Caddy serves the files that need no Python: the Vue build's assets and
+# /static. Everything else goes to Gunicorn (systemd/astronautmarkus_daemon.service):
+# the pages too, because Flask writes each page's title, description and
+# Open Graph tags into index.html (backend/app/spa.py), plus /api, /media,
+# /admin, /auth, /cv, the RSS feed, sitemap, robots.txt, SVG cards and the
+# honeypot routes.
+#
+# Install:
+#   1. The repo at /var/www/astronautmarkus.dev, the frontend built:
+#        cd /var/www/astronautmarkus.dev/frontend && npm ci && npm run build
+#   2. Caddy is then the only proxy in front of Gunicorn: in backend/.env set
+#        PROXY_HOPS=1
+#      and restart the app (sudo systemctl restart astronautmarkus_daemon).
+#      If another proxy still sits in front of this Caddy, see the note at the end.
+#   3. In /etc/caddy/Caddyfile:
+#        import /var/www/astronautmarkus.dev/caddy/astronautmarkus.dev.caddy
+#      then: sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# The caddy user only needs to read frontend/dist and frontend/public.
+
+www.astronautmarkus.dev {
+	redir https://astronautmarkus.dev{uri} permanent
+}
+
+astronautmarkus.dev {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# The Vue build. Vite puts a content hash in every file name here, so a
+	# file never changes: browsers can keep it for a year.
+	handle /assets/* {
+		root * /var/www/astronautmarkus.dev/frontend/dist
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Images, icons and the admin's CSS/JS (backend/app/utils.py STATIC_DIR).
+	# Their names don't change between deploys, so browsers revalidate them
+	# with the ETag Caddy sends instead of caching them blindly.
+	handle /static/* {
+		root * /var/www/astronautmarkus.dev/frontend/public
+		file_server
+	}
+
+	# Pages, API, admin and the rest: Flask.
+	handle {
+		reverse_proxy 127.0.0.1:5016
+	}
+
+	log {
+		output file /var/log/caddy/astronautmarkus.dev.log
+	}
+}
+
+# Behind another proxy (for example an edge Caddy forwarding to this machine):
+# this Caddy must trust it, or it drops the visitor's IP from X-Forwarded-For.
+# Add to the global options block at the top of /etc/caddy/Caddyfile:
+#
+#   {
+#   	servers {
+#   		trusted_proxies static <edge proxy IP>
+#   	}
+#   }
+#
+# and keep PROXY_HOPS=2 in backend/.env (edge proxy + this Caddy).

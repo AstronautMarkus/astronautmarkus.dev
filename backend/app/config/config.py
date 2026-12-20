@@ -28,6 +28,9 @@ class Config:
         f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    # Reverse proxies in front of gunicorn: 1 = Caddy only, 2 = Caddy -> Apache, 0 = none (dev).
+    PROXY_HOPS = int(clean_env(os.getenv('PROXY_HOPS'), '2'))
     MAIL_SERVER = os.getenv('MAIL_SERVER', 'smtp.gmail.com')
     MAIL_PORT = int(os.getenv('MAIL_PORT', 587))
     MAIL_TIMEOUT = float(os.getenv('MAIL_TIMEOUT', 10))

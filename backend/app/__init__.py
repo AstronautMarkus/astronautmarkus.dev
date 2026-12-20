@@ -57,10 +57,13 @@ def create_app():
 		except (TypeError, ValueError):
 			return None
 
-	# Two reverse-proxy hops in front of gunicorn: Caddy (edge, public-facing)
-	# -> Apache2 (lab-01). Each hop appends its own IP to X-Forwarded-For,
-	# so both must be trusted or the visitor's real IP gets discarded.
-	app.wsgi_app = ProxyFix(app.wsgi_app, x_for=2, x_proto=2)
+	# Reverse proxies in front of gunicorn (PROXY_HOPS): 2 for Caddy (edge) ->
+	# Apache2 (lab-01), 1 for Caddy alone (caddy/astronautmarkus.dev.caddy).
+	# Each hop appends to X-Forwarded-For; trusting fewer than there are drops
+	# the visitor's real IP, trusting more lets a visitor spoof it.
+	hops = app.config['PROXY_HOPS']
+	if hops:
+		app.wsgi_app = ProxyFix(app.wsgi_app, x_for=hops, x_proto=hops)
 	from app.middleware.register_visit import init_visit_middleware
 	init_visit_middleware(app)
 
