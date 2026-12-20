@@ -8,6 +8,7 @@ from app.i18n import LANG_COOKIE_NAME, SUPPORTED_LANGUAGES, get_current_language
 from app.utils import cdn_url
 from . import api_bp
 from .errors import api_error
+from .serializers import pinup_entry
 
 LANG_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
@@ -15,20 +16,7 @@ LANG_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 def _pinup(lang: str) -> dict:
     from app.routes.main.workshop import pinup_of_month
 
-    i = 1 if lang == 'es' else 0
-    p = pinup_of_month()
-    author, license_, source = p['credit']
-    return {
-        'month': p['month'],
-        'monthName': p['month_name'][i],
-        'name': p['name'],
-        'origin': p['origin'][i],
-        'stats': p['stats'][i],
-        'likes': p['likes'][i],
-        'dislikes': p['dislikes'][i],
-        'image': cdn_url(p['image']),
-        'credit': {'author': author, 'license': license_, 'url': source},
-    }
+    return pinup_entry(pinup_of_month(), lang)
 
 
 def _cv_url(lang: str) -> str | None:

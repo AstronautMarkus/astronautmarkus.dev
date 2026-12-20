@@ -1,0 +1,83 @@
+.widget-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.widget-body p {
+    margin: 0;
+}
+
+.widget-preview img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 6px;
+}
+
+.widget-snippet-label {
+    font-family: var(--font-chrome);
+    font-size: var(--chrome-size);
+    font-weight: var(--chrome-weight);
+    text-transform: var(--chrome-case);
+}
+
+.widget-snippet {
+    margin: 0;
+    padding: 8px 72px 8px 10px;
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.widget-project {
+    border-top: var(--divider);
+}
+
+.widget-project summary {
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* copy button on the snippets (static/js/widgets.js) */
+.code-block-wrap {
+    position: relative;
+}
+
+.code-copy-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: var(--button-bg);
+    color: var(--mac-black);
+    font-family: var(--font-chrome);
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: var(--chrome-case);
+    letter-spacing: 0.3px;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-button);
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.code-copy-btn:hover {
+    opacity: 1;
+    background: var(--select-bg);
+    color: var(--select-text);
+}
+
+.code-copy-btn.copied {
+    opacity: 1;
+    background: var(--rainbow-green);
+    color: var(--mac-black);
+    border-color: var(--line);
+}
+

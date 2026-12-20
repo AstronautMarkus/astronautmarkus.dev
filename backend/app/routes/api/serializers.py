@@ -85,3 +85,22 @@ def pagination(p) -> dict:
         # page numbers with None for the "…" gaps, like the Jinja pager
         'pageList': list(p.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2)),
     }
+
+
+def pinup_entry(p: dict, lang: str) -> dict:
+    """A month of the workshop calendar (routes/main/workshop.py pinup()), localized."""
+    from app.utils import cdn_url
+
+    i = 1 if lang == 'es' else 0
+    author, license_, source = p['credit']
+    return {
+        'month': p['month'],
+        'monthName': p['month_name'][i],
+        'name': p['name'],
+        'origin': p['origin'][i],
+        'stats': p['stats'][i],
+        'likes': p['likes'][i],
+        'dislikes': p['dislikes'][i],
+        'image': cdn_url(p['image']),
+        'credit': {'author': author, 'license': license_, 'url': source},
+    }

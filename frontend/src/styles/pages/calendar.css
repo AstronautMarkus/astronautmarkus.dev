@@ -1,0 +1,321 @@
+/* ── Sensual Things, the workshop calendar (main/workshop_calendar.html) ──
+   A garage wall calendar where every month stars a piece of hardware: a paper
+   page hanging from a metal spiral, the photo, a data sheet,
+   the month grid with Sundays and holidays in red, and the sponsor line. */
+
+.wallcal-wrap {
+    padding: 22px 16px 16px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05), transparent 70%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 6px);
+}
+
+/* the paper page */
+.wallcal {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 18px 16px 10px;
+    color: #1b1b1b;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 30%),
+        linear-gradient(#f7f3ea, #ebe4d4);
+    border-radius: 3px;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.4) inset,
+        0 18px 30px rgba(0, 0, 0, 0.6),
+        0 3px 6px rgba(0, 0, 0, 0.5);
+    transform: rotate(-0.6deg);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* metal spiral across the top: rings drawn with a repeating gradient */
+.wallcal-rings {
+    position: absolute;
+    top: -9px;
+    left: 18px;
+    right: 18px;
+    height: 20px;
+    background:
+        repeating-linear-gradient(90deg,
+            transparent 0 7px,
+            #6d7175 7px 8px, #e9ecee 8px 10px, #8c9195 10px 12px, #3a3d40 12px 13px,
+            transparent 13px 20px);
+    -webkit-mask: linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0);
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.6));
+    border-radius: 6px;
+}
+
+/* punched holes under the spiral */
+.wallcal-rings::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 5px;
+    background: radial-gradient(circle, #2a2c2e 0 2px, transparent 2.5px) 0 0 / 20px 5px repeat-x;
+    background-position: 10px 0;
+}
+
+.wallcal-photo {
+    position: relative;
+    margin: 4px 0 0;
+    background: #111111;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.wallcal-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+/* the "sensual thing of the month" banner across the bottom of the photo */
+.wallcal-banner {
+    position: absolute;
+    left: -8px;
+    bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 16px 7px 14px;
+    color: #ffffff;
+    background: linear-gradient(#e2322a, #a3150f);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+}
+
+.wallcal-kicker {
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 22px;
+    line-height: 1;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.wallcal-name {
+    margin-top: 2px;
+    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.wallcal-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+/* the data sheet */
+.wallcal-sheet {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 8px;
+    align-content: start;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.wallcal-sheet dt {
+    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #a3150f;
+}
+
+.wallcal-sheet dd {
+    font-style: italic;
+}
+
+.wallcal-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-size: 12px;
+    text-align: center;
+}
+
+.wallcal-grid caption {
+    margin-bottom: 4px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.wallcal-grid th {
+    font-size: 9px;
+    color: #6b6457;
+    border-bottom: 1px solid #b9b09c;
+}
+
+.wallcal-grid td {
+    height: 19px;
+    color: #1b1b1b;
+}
+
+.wallcal-grid th:last-child,
+.wallcal-grid td.is-red {
+    color: #c41e16;
+}
+
+/* today: circled in red marker */
+.wallcal-grid td.is-today {
+    position: relative;
+}
+
+.wallcal-grid td.is-today::after {
+    content: "";
+    position: absolute;
+    inset: -1px 2px;
+    border: 2px solid rgba(196, 30, 22, 0.85);
+    border-radius: 50%;
+    transform: rotate(-8deg);
+}
+
+.wallcal-sponsor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 2px solid #1b1b1b;
+    text-align: center;
+}
+
+.wallcal-sponsor strong {
+    font-family: Impact, 'Arial Narrow Bold', sans-serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.wallcal-sponsor span {
+    font-size: 10.5px;
+    font-style: italic;
+}
+
+.wallcal-credit {
+    margin-top: 6px;
+    font-family: var(--font-body);
+    font-size: 8.5px;
+    color: #6b6457;
+    text-align: right;
+}
+
+.wallcal-credit a {
+    color: inherit;
+}
+
+.wallcal-nav {
+    display: flex;
+    justify-content: space-between;
+    max-width: 520px;
+    margin: 18px auto 0;
+}
+
+.wallcal-btn {
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--mac-black);
+    text-decoration: none;
+    background: var(--aero-gloss-black, var(--button-bg));
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.wallcal-btn:hover {
+    color: var(--link);
+    text-decoration: none;
+}
+
+/* the whole year, small */
+.wallcal-months {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    padding: 12px;
+}
+
+.wallcal-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.wallcal-thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    filter: saturate(0.6) brightness(0.8);
+    transition: filter 0.15s, border-color 0.15s;
+}
+
+.wallcal-thumb:hover {
+    color: var(--mac-black);
+    text-decoration: none;
+}
+
+.wallcal-thumb:hover img,
+.wallcal-thumb[aria-current] img {
+    filter: none;
+    border-color: var(--accent);
+}
+
+.wallcal-thumb-month {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.wallcal-thumb[aria-current] .wallcal-thumb-month {
+    color: var(--link);
+}
+
+.wallcal-thumb-name {
+    font-size: 9px;
+    color: var(--mac-grey-5);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wallcal-credits {
+    padding: 0 12px 12px;
+    font-size: 9.5px;
+    line-height: 1.5;
+    color: var(--mac-grey-6);
+}
+
+.wallcal-credits ul {
+    margin-top: 4px;
+    padding-left: 16px;
+}
+
+.wallcal-credits a {
+    color: var(--link);
+}
+
+@media (max-width: 768px) {
+    .wallcal-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .wallcal-months {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .wallcal {
+        transform: none;
+    }
+}

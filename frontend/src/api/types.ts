@@ -260,3 +260,26 @@ export interface ContactFormInfo {
   turnstileSiteKey: string | null
   formTs: number
 }
+
+
+export interface CalendarData {
+  year: number
+  month: number
+  /** Monday-first weeks; 0 is an empty cell */
+  weeks: number[][]
+  holidays: number[]
+  todayDay: number | null
+  months: Pinup[]
+}
+
+export interface WidgetCard {
+  label: string
+  img: string
+  link: string
+}
+
+export interface WidgetsData {
+  cards: WidgetCard[]
+  projects: WidgetCard[]
+  counter: WidgetCard
+}

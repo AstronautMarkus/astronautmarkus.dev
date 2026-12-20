@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 
-// Pages move here from Jinja one at a time; frontend/legacy-routes.ts lists the
-// ones still in Flask. `section` marks the main-nav button as current.
+// Every public page. Flask still serves the admin, auth and file routes (see
+// BACKEND_PATHS in vite.config.ts). `section` marks the main-nav button as current.
 declare module 'vue-router' {
   interface RouteMeta {
     section?: 'home' | 'about' | 'portfolio' | 'gallery' | 'blog' | 'contact'
@@ -102,6 +102,26 @@ export const router = createRouter({
           name: 'contact',
           component: () => import('@/views/contact/ContactView.vue'),
           meta: { section: 'contact' },
+        },
+        {
+          path: 'calendar',
+          name: 'calendar',
+          component: () => import('@/views/calendar/CalendarView.vue'),
+        },
+        {
+          path: 'widgets',
+          name: 'widgets',
+          component: () => import('@/views/widgets/WidgetsView.vue'),
+        },
+        {
+          path: 'extras/qr-generator',
+          name: 'qr-generator',
+          component: () => import('@/views/extras/QrView.vue'),
+        },
+        {
+          path: 'extras/pdf-generator',
+          name: 'pdf-generator',
+          component: () => import('@/views/extras/PdfView.vue'),
         },
         {
           path: ':pathMatch(.*)*',
