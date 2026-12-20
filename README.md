@@ -87,7 +87,7 @@ cp backend/.env.example backend/.env       # fill in the values
 python dev.py                              # Flask on :5001 + Vite on :5173 -> open http://127.0.0.1:5173
 ```
 
-`dev.py` installs the frontend's npm packages on first run, prefixes each server's output, and stops both on Ctrl+C. Use `--only back` or `--only front` to run one side. Vite serves `/static` itself from `frontend/public/static` (Flask's `static_folder` points there too) and proxies `/api`, `/media`, `/admin`, `/login` and the other Flask-only paths to the backend, so everything is served from one origin in development.
+`dev.py` installs the frontend's npm packages on first run, prefixes each server's output, and stops both on Ctrl+C. Use `--only back` or `--only front` to run one side. Both servers listen on `0.0.0.0` by default, so other devices on the LAN can open the site (the script prints the address); Flask runs in debug mode, so pass `--host 127.0.0.1` on networks you don't trust. Vite serves `/static` itself from `frontend/public/static` (Flask's `static_folder` points there too) and proxies `/api`, `/media`, `/admin`, `/login` and the other Flask-only paths to the backend, so everything is served from one origin in development.
 
 ## Deployment
 

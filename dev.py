@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run the Flask backend and the Vite frontend together for development.
 
-    python dev.py                 # both: Flask on :5001, Vite on :5173 (open this one)
+    python dev.py                 # both: Flask on :5001, Vite on :5173 (open this one), on every interface
+    python dev.py --host 127.0.0.1  # only reachable from this machine
     python dev.py --only back     # just Flask
     python dev.py --only front    # just Vite
     python dev.py --install       # npm install first (also done automatically if node_modules is missing)
@@ -9,11 +10,15 @@
 Each server's output is prefixed and colored. Ctrl+C stops both; if one of
 them dies, the other is stopped too. Vite proxies /api, /media, /static... to
 Flask (frontend/vite.config.ts), so the browser only ever talks to :5173.
+
+By default both listen on 0.0.0.0, so phones and other machines on the LAN can
+open the site too. Flask runs in debug mode: use this on trusted networks only.
 """
 import argparse
 import os
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import threading
@@ -49,6 +54,21 @@ def find_python() -> str:
             # don't resolve(): following the venv's symlink would drop its site-packages
             return str(candidate)
     return sys.executable
+
+
+WILDCARD_HOSTS = ('0.0.0.0', '::', '')
+
+
+def lan_ip() -> str | None:
+    """This machine's address on the local network: the source address the OS would
+    pick for an outside route. A UDP connect sends no packet, it only picks the route."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(('10.255.255.255', 1))
+            ip = s.getsockname()[0]
+    except OSError:
+        return None
+    return None if ip.startswith('127.') else ip
 
 
 def find_npm() -> str:
@@ -122,11 +142,15 @@ def main() -> int:
     install_signal_handlers()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--only', choices=('back', 'front'), help='run just one side')
-    parser.add_argument('--host', default='127.0.0.1', help='host for both servers (default 127.0.0.1)')
+    parser.add_argument('--host', default='0.0.0.0',
+                        help='host for both servers (default 0.0.0.0: every interface, LAN included)')
     parser.add_argument('--backend-port', type=int, default=5001)
     parser.add_argument('--frontend-port', type=int, default=5173)
     parser.add_argument('--install', action='store_true', help='run npm install before starting')
     args = parser.parse_args()
+
+    # where to reach a server from this machine: a wildcard bind address is not one
+    local_host = '127.0.0.1' if args.host in WILDCARD_HOSTS else args.host
 
     run_back = args.only in (None, 'back')
     run_front = args.only in (None, 'front')
@@ -153,13 +177,17 @@ def main() -> int:
         if run_front:
             front_env = {
                 **env,
-                'BACKEND_URL': f'http://{args.host}:{args.backend_port}',
+                'BACKEND_URL': f'http://{local_host}:{args.backend_port}',
                 'FRONTEND_PORT': str(args.frontend_port),
             }
             procs['vite'] = start('vite', [npm, 'run', 'dev', '--', '--host', args.host], FRONTEND, front_env)
 
-        if run_front:
-            log('dev', f'open http://{args.host}:{args.frontend_port}  (Ctrl+C stops everything)')
+        port = args.frontend_port if run_front else args.backend_port
+        log('dev', f'open http://{local_host}:{port}  (Ctrl+C stops everything)')
+        if args.host in WILDCARD_HOSTS:
+            ip = lan_ip()
+            if ip:
+                log('dev', f'on your network: http://{ip}:{port}')
 
         while True:
             for name, proc in procs.items():
