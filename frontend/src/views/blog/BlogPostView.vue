@@ -1,22 +1,23 @@
 <script setup lang="ts">
 // /blog/<slug> (was main/blog_post*.html + reader.js). The Markdown arrives
 // rendered from Flask; useArticle builds the table of contents, progress bar
-// and copy buttons on top of it. On wide screens the contents go to the left
-// sidebar, as before.
+// and copy buttons on top of it (shown by ArticleToc and ReadProgress).
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ApiError } from '@/api/client'
 import { fetchBlogPost } from '@/api/blog'
 import LoadState from '@/components/LoadState.vue'
 import { useApi } from '@/composables/useApi'
-import { useArticle, useWideLayout } from '@/composables/useArticle'
+import ArticleSkeleton from '@/components/reader/ArticleSkeleton.vue'
+import ArticleToc from '@/components/reader/ArticleToc.vue'
+import ReadProgress from '@/components/reader/ReadProgress.vue'
+import { useArticle } from '@/composables/useArticle'
 import { useLang } from '@/composables/useLang'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { blogCopy } from '@/content/blog'
 import NotFoundView from '@/views/NotFoundView.vue'
 import '@/styles/reader.css'
 import { formatDateLong, isoDay } from '@/utils/format'
-import BlogPostSkeleton from './BlogPostSkeleton.vue'
 
 const route = useRoute()
 const { lang, setLang } = useLang()
@@ -32,8 +33,6 @@ const { toc, activeIndex, progress } = useArticle(
   () => post.data.value?.contentHtml,
   computed(() => ({ copy: copy.value.copy, copied: copy.value.copied })),
 )
-const wide = useWideLayout()
-const tocOpen = ref(wide.value)
 
 const minutes = computed(() => Math.ceil((post.data.value?.words ?? 0) / 220))
 const pageUrl = computed(() => `${location.origin}${route.path}`)
@@ -47,11 +46,6 @@ const share = computed(() => {
   ]
 })
 
-function onTocClick(): void {
-  // inline (narrow) contents sit above the text: fold them before the jump lands
-  if (!wide.value) tocOpen.value = false
-}
-
 usePageMeta(() => ({
   title: post.data.value?.title ?? 'Blog',
   description: post.data.value?.description || post.data.value?.title,
@@ -61,11 +55,9 @@ usePageMeta(() => ({
 <template>
   <NotFoundView v-if="notFound" />
   <LoadState v-else :state="post">
-    <template #skeleton><BlogPostSkeleton /></template>
+    <template #skeleton><ArticleSkeleton /></template>
     <template #default="{ data }">
-      <Teleport to="body">
-        <div class="read-progress" aria-hidden="true" :style="{ transform: `scaleX(${progress})` }"></div>
-      </Teleport>
+      <ReadProgress :value="progress" />
 
       <article class="article">
         <header class="article-head">
@@ -99,18 +91,7 @@ usePageMeta(() => ({
           :alt="data.title"
         />
 
-        <Teleport v-if="toc.length" to=".sidebar" defer :disabled="!wide">
-          <nav class="article-toc" :aria-label="copy.contents">
-            <details class="panel-box" :open="wide || tocOpen" @toggle="tocOpen = ($event.target as HTMLDetailsElement).open">
-              <summary class="panel-header">{{ copy.contents }}</summary>
-              <ol id="toc-list" @click="onTocClick">
-                <li v-for="(entry, i) in toc" :key="entry.id" :data-depth="entry.depth">
-                  <a :href="`#${entry.id}`" :class="{ 'is-active': i === activeIndex }">{{ entry.text }}</a>
-                </li>
-              </ol>
-            </details>
-          </nav>
-        </Teleport>
+        <ArticleToc :toc="toc" :active-index="activeIndex" :label="copy.contents" />
 
         <!-- trusted HTML: rendered and escaped by Flask's render_markdown -->
         <div v-if="data.contentHtml" ref="prose" class="prose" v-html="data.contentHtml"></div>

@@ -43,6 +43,18 @@ export const router = createRouter({
           meta: { section: 'blog', reader: true },
         },
         {
+          path: 'portfolio/',
+          name: 'portfolio',
+          component: () => import('@/views/portfolio/PortfolioListView.vue'),
+          meta: { section: 'portfolio', reader: true },
+        },
+        {
+          path: 'portfolio/:slug',
+          name: 'portfolio-project',
+          component: () => import('@/views/portfolio/PortfolioProjectView.vue'),
+          meta: { section: 'portfolio', reader: true },
+        },
+        {
           path: ':pathMatch(.*)*',
           name: 'not-found',
           component: () => import('@/views/NotFoundView.vue'),

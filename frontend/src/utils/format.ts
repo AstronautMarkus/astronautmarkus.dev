@@ -59,3 +59,14 @@ export function truncate(text: string, length: number, end = '...', leeway = 5):
   const lastSpace = cut.lastIndexOf(' ')
   return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut) + end
 }
+
+/** "%b %Y" via dtfmt: "Mar 2025" / "mar 2025". */
+export function formatMonthYear(value: string | Date, lang: Lang): string {
+  const d = toDate(value)
+  const month = monthShort(d, lang)
+  const name = lang === 'en' ? month.charAt(0).toUpperCase() + month.slice(1) : month
+  return `${name} ${d.getFullYear()}`
+}
+
+/** For <time datetime="YYYY-MM">. */
+export const isoMonth = (value: string | Date): string => isoDay(value).slice(0, 7)

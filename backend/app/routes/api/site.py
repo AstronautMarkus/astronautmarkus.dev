@@ -1,7 +1,7 @@
 """Site-wide data the layout needs on every page (the old Jinja context processor)."""
 from datetime import datetime
 
-from flask import jsonify, make_response, request, url_for
+from flask import current_app, jsonify, make_response, request, url_for
 from flask_login import current_user
 
 from app.i18n import LANG_COOKIE_NAME, SUPPORTED_LANGUAGES, get_current_language
@@ -56,6 +56,7 @@ def site():
         'backgroundUrl': cdn_url(f'images/{BACKGROUND_IMAGE}'),
         'visitorCounterUrl': url_for('utils.visitor_counter'),
         'cvUrl': _cv_url(lang),
+        'githubUsername': current_app.config.get('GITHUB_USERNAME'),
         'pinup': _pinup(lang),
         'user': {'authenticated': bool(current_user.is_authenticated)},
     })

@@ -4,7 +4,6 @@
 export const LEGACY_PAGE_PATHS = [
   '/lang',
   '/about-me',
-  '/portfolio',
   '/gallery',
   '/contact',
   '/news',

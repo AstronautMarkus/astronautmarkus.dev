@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Placeholder for a post: kicker, title, lede, meta line, cover and paragraphs,
+// Placeholder for a blog post or portfolio project: kicker, title, lede, meta line, cover and paragraphs,
 // inside .article so it keeps the reading measure.
 import { SkeletonLine, SkeletonText } from '@/components/skeleton'
 </script>

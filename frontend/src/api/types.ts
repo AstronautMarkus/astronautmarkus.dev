@@ -22,6 +22,7 @@ export interface SiteInfo {
   backgroundUrl: string
   visitorCounterUrl: string
   cvUrl: string | null
+  githubUsername: string
   pinup: Pinup
   user: { authenticated: boolean }
 }
@@ -125,6 +126,49 @@ export interface BlogPost extends PostSummary {
   contentHtml: string | null
   words: number
   viewCount: number
+  hasEs: boolean
+  images: string[]
+}
+
+export interface TechTag {
+  key: string
+  name: string
+  bg: string
+  fg: string
+}
+
+export interface PortfolioProject {
+  slug: string
+  title: string
+  description: string | null
+  category: string
+  categoryLabel: string
+  isSoftware: boolean
+  featured: boolean
+  status: string | null
+  statusLabel: string | null
+  role: string | null
+  roleLabel: string | null
+  client: string | null
+  location: string | null
+  /** ISO dates; only year and month matter */
+  startedOn: string | null
+  finishedOn: string | null
+  tags: TechTag[]
+  imageUrl: string | null
+  projectUrl: string | null
+  githubRepoUrl: string | null
+  createdAt: string
+}
+
+export interface PortfolioList {
+  projects: PortfolioProject[]
+  techFilters: (TechTag & { count: number })[]
+  categoryFilters: { key: string; label: string; count: number }[]
+}
+
+export interface PortfolioProjectDetail extends PortfolioProject {
+  contentHtml: string | null
   hasEs: boolean
   images: string[]
 }
