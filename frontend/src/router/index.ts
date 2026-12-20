@@ -93,6 +93,17 @@ export const router = createRouter({
           component: () => import('@/views/beercat/BeercatView.vue'),
         },
         {
+          path: 'guestbook',
+          name: 'guestbook',
+          component: () => import('@/views/guestbook/GuestbookView.vue'),
+        },
+        {
+          path: 'contact',
+          name: 'contact',
+          component: () => import('@/views/contact/ContactView.vue'),
+          meta: { section: 'contact' },
+        },
+        {
           path: ':pathMatch(.*)*',
           name: 'not-found',
           component: () => import('@/views/NotFoundView.vue'),

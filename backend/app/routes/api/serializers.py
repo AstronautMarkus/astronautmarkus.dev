@@ -73,3 +73,15 @@ def github_snapshot(snapshot, full: bool = False) -> dict | None:
             'pinned': data.get('pinned', []),  # [{name, description, url, stars, language, color}]
         })
     return out
+
+
+def pagination(p) -> dict:
+    """A Flask-SQLAlchemy pagination, like the Jinja pagers use it."""
+    return {
+        'page': p.page,
+        'pages': p.pages,
+        'total': p.total,
+        'perPage': p.per_page,
+        # page numbers with None for the "…" gaps, like the Jinja pager
+        'pageList': list(p.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2)),
+    }

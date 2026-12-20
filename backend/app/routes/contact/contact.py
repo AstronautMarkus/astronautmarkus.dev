@@ -140,6 +140,77 @@ def _check_rate_limit_and_maybe_ban(email: str, ip: str | None) -> bool:
     return False
 
 
+# ─── Submission (Jinja page and API) ──────────────────────────────────────────
+
+def contact_enabled() -> bool:
+    return bool(current_app.config.get('CONTACT_FORM_ENABLED', True))
+
+
+def submit_contact(fields: dict, honeypot: str, form_ts, turnstile_token: str, ip: str | None, lang: str) -> tuple[str, list[str], dict]:
+    """Validate, store and mail a contact message. Returns (outcome, field_errors, form_data),
+    outcome one of 'sent' (also for bots and banned senders, so they don't adapt), 'invalid',
+    'turnstile' (security check failed) or 'disabled'."""
+    name = (fields.get('name') or '').strip()
+    email = (fields.get('email') or '').strip().lower()
+    subject = (fields.get('subject') or '').strip()
+    message = (fields.get('message') or '').strip()
+    form_data = {'name': name, 'email': email, 'subject': subject, 'message': message}
+
+    if not contact_enabled():
+        return 'disabled', [], form_data
+
+    # Honeypot — a hidden field real visitors never fill. Pretend success so bots don't adapt.
+    if (honeypot or '').strip():
+        current_app.logger.warning('Contact form: honeypot triggered from ip=%s', ip)
+        return 'sent', [], {}
+
+    # Timing trap — forms submitted faster than a human can fill are almost certainly scripted.
+    try:
+        rendered_at = float(form_ts or '')
+    except (TypeError, ValueError):
+        rendered_at = 0.0
+    if rendered_at and (time.time() - rendered_at) < MIN_SUBMIT_SECONDS:
+        current_app.logger.warning('Contact form: submitted too fast from ip=%s', ip)
+        return 'sent', [], {}
+
+    # Already-banned senders are dropped silently, before any validation/API calls.
+    if _is_blocked(email, ip):
+        return 'sent', [], {}
+
+    field_errors: list[str] = []
+    if not name:
+        field_errors.append('name')
+    if not email or not _EMAIL_RE.match(email):
+        field_errors.append('email')
+    if not subject:
+        field_errors.append('subject')
+    if not message:
+        field_errors.append('message')
+    if field_errors:
+        return 'invalid', field_errors, form_data
+
+    if not _verify_turnstile(turnstile_token, ip):
+        return 'turnstile', [], form_data
+
+    # Rate limit — too many attempts from this email/IP in the window bans them going forward.
+    if _check_rate_limit_and_maybe_ban(email, ip):
+        return 'sent', [], {}
+
+    # Persist
+    entry = ContactMessage(name=name, email=email, subject=subject, message=message, language=lang)
+    db.session.add(entry)
+    db.session.commit()
+
+    # Send emails (non-fatal)
+    try:
+        _send_notification(lang, name, email, subject, message)
+        _send_autoresponse(lang, name, email, subject, message)
+    except Exception as exc:
+        current_app.logger.error('Contact mail error: %s', exc)
+
+    return 'sent', [], form_data
+
+
 # ─── Route ────────────────────────────────────────────────────────────────────
 
 @contact_bp.route('/contact', methods=['GET', 'POST'])
@@ -147,103 +218,35 @@ def contact():
     lang = get_current_language()
     turnstile_site_key = current_app.config.get('TURNSTILE_SITE_KEY', '')
 
-    if not current_app.config.get('CONTACT_FORM_ENABLED', True):
+    def render(field_errors=(), form_data=None, turnstile_error=False, **extra):
         return render_localized_template(
             'main/contact.html',
-            field_errors=[],
-            form_data={},
+            field_errors=list(field_errors),
+            form_data=form_data or {},
             turnstile_site_key=turnstile_site_key,
-            turnstile_error=False,
-            form_disabled=True,
+            turnstile_error=turnstile_error,
             form_ts=time.time(),
+            **extra,
         )
 
+    if not contact_enabled():
+        return render(form_disabled=True)
+
     if request.method == 'POST':
-        ip = request.remote_addr
-        name = request.form.get('name', '').strip()
-        email = request.form.get('email', '').strip().lower()
-        subject = request.form.get('subject', '').strip()
-        message = request.form.get('message', '').strip()
-        form_data = {'name': name, 'email': email, 'subject': subject, 'message': message}
-
-        # Honeypot — a hidden field real visitors never fill. Pretend success so bots don't adapt.
-        if request.form.get(HONEYPOT_FIELD, '').strip():
-            current_app.logger.warning('Contact form: honeypot triggered from ip=%s', ip)
-            flash('sent', 'success')
-            return redirect(url_for('contact.contact'))
-
-        # Timing trap — forms submitted faster than a human can fill are almost certainly scripted.
-        try:
-            rendered_at = float(request.form.get('form_ts', ''))
-        except ValueError:
-            rendered_at = 0.0
-        if rendered_at and (time.time() - rendered_at) < MIN_SUBMIT_SECONDS:
-            current_app.logger.warning('Contact form: submitted too fast from ip=%s', ip)
-            flash('sent', 'success')
-            return redirect(url_for('contact.contact'))
-
-        # Already-banned senders are dropped silently, before any validation/API calls.
-        if _is_blocked(email, ip):
-            flash('sent', 'success')
-            return redirect(url_for('contact.contact'))
-
-        field_errors: list[str] = []
-        if not name:
-            field_errors.append('name')
-        if not email or not _EMAIL_RE.match(email):
-            field_errors.append('email')
-        if not subject:
-            field_errors.append('subject')
-        if not message:
-            field_errors.append('message')
-
-        if field_errors:
+        outcome, field_errors, form_data = submit_contact(
+            request.form,
+            request.form.get(HONEYPOT_FIELD, ''),
+            request.form.get('form_ts', ''),
+            request.form.get('cf-turnstile-response', ''),
+            request.remote_addr,
+            lang,
+        )
+        if outcome == 'invalid':
             flash('validation_error', 'error')
-            return render_localized_template(
-                'main/contact.html',
-                field_errors=field_errors,
-                form_data=form_data,
-                turnstile_site_key=turnstile_site_key,
-                turnstile_error=False,
-                form_ts=time.time(),
-            )
-
-        turnstile_token = request.form.get('cf-turnstile-response', '')
-        if not _verify_turnstile(turnstile_token, ip):
-            return render_localized_template(
-                'main/contact.html',
-                field_errors=[],
-                form_data=form_data,
-                turnstile_site_key=turnstile_site_key,
-                turnstile_error=True,
-                form_ts=time.time(),
-            )
-
-        # Rate limit — too many attempts from this email/IP in the window bans them going forward.
-        if _check_rate_limit_and_maybe_ban(email, ip):
-            flash('sent', 'success')
-            return redirect(url_for('contact.contact'))
-
-        # Persist
-        entry = ContactMessage(name=name, email=email, subject=subject, message=message, language=lang)
-        db.session.add(entry)
-        db.session.commit()
-
-        # Send emails (non-fatal)
-        try:
-            _send_notification(lang, name, email, subject, message)
-            _send_autoresponse(lang, name, email, subject, message)
-        except Exception as exc:
-            current_app.logger.error('Contact mail error: %s', exc)
-
+            return render(field_errors, form_data)
+        if outcome == 'turnstile':
+            return render(form_data=form_data, turnstile_error=True)
         flash('sent', 'success')
         return redirect(url_for('contact.contact'))
 
-    return render_localized_template(
-        'main/contact.html',
-        field_errors=[],
-        form_data={},
-        turnstile_site_key=turnstile_site_key,
-        turnstile_error=False,
-        form_ts=time.time(),
-    )
+    return render()

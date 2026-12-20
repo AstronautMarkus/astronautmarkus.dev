@@ -3,8 +3,6 @@
 // Remove a path here (and add it to src/router) when its Vue page lands.
 export const LEGACY_PAGE_PATHS = [
   '/lang',
-  '/contact',
-  '/guestbook',
   '/calendar',
   '/profile',
   '/widgets',

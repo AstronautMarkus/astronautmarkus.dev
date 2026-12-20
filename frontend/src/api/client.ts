@@ -5,11 +5,14 @@ export const API_BASE = '/api/v1'
 
 export class ApiError extends Error {
   readonly status: number
+  /** the JSON error body ({error, code, ...extras like `fields`}), if any */
+  readonly body: Record<string, unknown> | null
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, body: Record<string, unknown> | null = null) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.body = body
   }
 }
 
@@ -57,7 +60,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
       data && typeof data === 'object' && 'error' in data && typeof data.error === 'string'
         ? data.error
         : response.statusText
-    throw new ApiError(message, response.status)
+    throw new ApiError(message, response.status, data && typeof data === 'object' ? (data as Record<string, unknown>) : null)
   }
   return data as T
 }

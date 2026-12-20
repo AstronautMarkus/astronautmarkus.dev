@@ -247,3 +247,16 @@ export interface AboutData {
   github: GithubProfile | null
   yearsCoding: number
 }
+
+export interface GuestbookPage {
+  entries: GuestbookEntry[]
+  pagination: Pagination
+  /** server time the form was shown, sent back on submit (timing trap) */
+  formTs: number
+}
+
+export interface ContactFormInfo {
+  enabled: boolean
+  turnstileSiteKey: string | null
+  formTs: number
+}

@@ -9,8 +9,8 @@ def is_api_request() -> bool:
     return request.path.startswith(API_PREFIX)
 
 
-def api_error(message: str, status: int):
-    return jsonify({'error': message, 'code': status}), status
+def api_error(message: str, status: int, **extra):
+    return jsonify({'error': message, 'code': status, **extra}), status
 
 
 def http_exception_response(exc: HTTPException):

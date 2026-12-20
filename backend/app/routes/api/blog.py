@@ -20,7 +20,7 @@ from app.routes.main.blog import (
 )
 from app.utils import storage_url
 from . import api_bp
-from .serializers import iso, pick
+from .serializers import iso, pagination, pick
 
 SEARCH_MAX = 100
 _WORD = re.compile(r'\w+')  # what Jinja's `wordcount` counts
@@ -41,17 +41,6 @@ def _post_summary(post, lang: str) -> dict:
         'createdAt': iso(post.created_at),
         'category': _category(post.category, lang),
         'coverUrl': storage_url(post.cover_image_path) or None,
-    }
-
-
-def _pagination(p) -> dict:
-    return {
-        'page': p.page,
-        'pages': p.pages,
-        'total': p.total,
-        'perPage': p.per_page,
-        # page numbers with None for the "…" gaps, like the Jinja pager
-        'pageList': list(p.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2)),
     }
 
 
@@ -76,12 +65,12 @@ def blog_list():
     if tag_id:
         q = q.filter(BlogPost.tags.any(BlogTag.id == tag_id))
 
-    pagination = q.order_by(BlogPost.created_at.desc()).paginate(page=page, per_page=PER_PAGE, error_out=False)
+    paged = q.order_by(BlogPost.created_at.desc()).paginate(page=page, per_page=PER_PAGE, error_out=False)
     stats = _blog_stats()
 
     return jsonify({
-        'posts': [_post_summary(p, lang) for p in pagination.items],
-        'pagination': _pagination(pagination),
+        'posts': [_post_summary(p, lang) for p in paged.items],
+        'pagination': pagination(paged),
         'categories': [_category(c, lang) for c in BlogCategory.query.order_by(BlogCategory.name).all()],
         'category': _category(category, lang),
         'currentCat': cat_id,
