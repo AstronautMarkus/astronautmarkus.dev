@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-// Generated from templates/main/pdf_generator.html; English copy of the page.
+// Converted from the old Jinja page (main/pdf_generator.html); English copy of the page.
 import { icon } from '@/utils/assets'
 
 // a plain form post: the API answers with the PDF as a download, in the site's language

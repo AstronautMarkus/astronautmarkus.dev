@@ -1,16 +1,17 @@
-from flask import abort, redirect, request, url_for
+from flask import abort, redirect, url_for
 
 from app import db
-from app.i18n import get_current_language, render_localized_template
+from app.i18n import get_current_language
 from app.models.models import PORTFOLIO_CATEGORIES, PortfolioProject
 from app.routes.main import main_bp
+from app.spa import media_url, page
 from app.storage import storage
 from app.tech_stack import get_tags
 from app.utils import expand_media_shorthand, render_markdown
 
 
 def portfolio_list_data(lang: str) -> dict:
-    """Every project plus the type and technology filter chips; shared by the Jinja page and /api/v1/portfolio."""
+    """Every project plus the type and technology filter chips, for /api/v1/portfolio."""
     projects = (
         PortfolioProject.query
         .order_by(PortfolioProject.featured.desc(), PortfolioProject.created_at.desc())
@@ -43,31 +44,12 @@ def portfolio_list_data(lang: str) -> dict:
 
 @main_bp.get('/portfolio/')
 def portfolio_list():
-    lang = get_current_language()
-    d = portfolio_list_data(lang)
-    projects, tags_by_project = d['projects'], d['tags_by_project']
-
-    requested = request.args.get('tech', '').strip().lower()
-    active_tech = requested if requested in d['tech_counts'] else ''
-    requested = request.args.get('category', '').strip().lower()
-    active_category = requested if requested in d['category_counts'] else ''
-    # Every project is rendered and the rest get `hidden`: list_filter.js re-filters
-    # in place, and without JS the ?category= / ?tech= links still show the right subset.
-    visible = {
-        p.id for p in projects
-        if (not active_category or p.category == active_category)
-        and (not active_tech or any(tag['key'].lower() == active_tech for tag in tags_by_project[p.id]))
-    }
-
-    return render_localized_template(
-        'main/portfolio_list.html',
-        projects=projects,
-        visible=visible,
-        tags_by_project=tags_by_project,
-        tech_filters=d['tech_filters'],
-        active_tech=active_tech,  # lowercase key; compare with tag.key|lower
-        category_filters=d['category_filters'],
-        active_category=active_category,
+    return page(
+        ('Portfolio', 'Portafolio'),
+        ('Software, infrastructure and networking projects built by AstronautMarkus.dev.',
+         'Proyectos de software, infraestructura y redes construidos por AstronautMarkus.dev.'),
+        ('portfolio, projects, web development, python, flask, react, infrastructure, networking, servers',
+         'portafolio, proyectos, desarrollo web, python, flask, react, infraestructura, redes, servidores'),
     )
 
 
@@ -80,12 +62,15 @@ def portfolio_detail(slug):
         # Old /portfolio/<id> links (shared, indexed) move permanently to the slug URL.
         return redirect(url_for('main.portfolio_detail', slug=project.slug), 301)
 
-    lang = get_current_language()
-    return render_localized_template(
-        'main/portfolio_detail.html',
-        project=project,
-        content_html=portfolio_content_html(project, lang),
-        tags=get_tags(project.tech_list, lang),
+    use_es = get_current_language() == 'es' and project.has_es
+    title = (project.title_es if use_es and project.title_es else None) or project.title
+    description = (project.description_es if use_es and project.description_es else None) or project.description
+    return page(
+        title,
+        description or title,
+        f'{"portafolio" if use_es else "portfolio"}, {title}, AstronautMarkus.dev',
+        og_type='article',
+        image=media_url(project.image_path),
     )
 
 

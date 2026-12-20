@@ -1,13 +1,15 @@
 from app.routes.main import main_bp
-from app import db, render_localized_template
-from app.models.models import SyncedSnapshot
-from app.i18n import get_current_language
-from app.tech_stack import get_tech_stack
-from app.utils import today
-from app.routes.main.index import CODING_SINCE
+from app.spa import page
+
 
 @main_bp.route('/about-me')
 def about_me():
-    return render_localized_template('main/about.html', tech_stack=get_tech_stack(get_current_language()),
-                                     github=db.session.get(SyncedSnapshot, 'github'),
-                                     years_coding=today().year - CODING_SINCE)
+    return page(
+        ('About me', 'Sobre Mí'),
+        ('Full-cycle software developer with experience in web, mobile, and desktop development — tech stack, '
+         'career timeline, and background of AstronautMarkus.',
+         'Desarrollador de software full-cycle con experiencia en desarrollo web, móvil y de escritorio — stack '
+         'tecnológico, cronología profesional y trayectoria de AstronautMarkus.'),
+        ('AstronautMarkus, about me, tech stack, developer, python, flask, react, linux',
+         'AstronautMarkus, sobre mí, stack tecnológico, desarrollador, python, flask, react, linux'),
+    )

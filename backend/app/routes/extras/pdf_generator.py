@@ -2,7 +2,6 @@ import os
 from io import BytesIO
 from datetime import datetime
 
-from flask import request, send_file
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
 from reportlab.lib import colors
@@ -23,7 +22,7 @@ from faker import Faker
 from random import randint, uniform, choice
 
 from app.routes.extras import extras_bp
-from app.i18n import get_current_language, render_localized_template
+from app.spa import page
 from app.utils import STATIC_DIR
 
 # ─── Colour palette ───────────────────────────────────────────────────────────
@@ -695,21 +694,15 @@ def generate_pdf(mode: str, lang: str) -> bytes:
 
 
 # ─── Route ────────────────────────────────────────────────────────────────────
+# The form posts to /api/v1/pdf (app/routes/api/extras.py), which calls generate_pdf().
 
-@extras_bp.route('/extras/pdf-generator', methods=['GET', 'POST'])
+@extras_bp.get('/extras/pdf-generator')
 def pdf_generator():
-    if request.method == 'POST':
-        mode = request.form.get('mode', 'light')
-        if mode not in ('light', 'heavy'):
-            mode = 'light'
-        lang = get_current_language()
-        pdf_bytes = generate_pdf(mode, lang)
-        ts = datetime.now().strftime('%Y%m%d_%H%M%S')
-        filename = f'dummy_{mode}_{ts}.pdf'
-        return send_file(
-            BytesIO(pdf_bytes),
-            mimetype='application/pdf',
-            as_attachment=True,
-            download_name=filename,
-        )
-    return render_localized_template('main/pdf_generator.html')
+    return page(
+        ('PDF Generator', 'Generador de PDF'),
+        ('Generate a dummy PDF document — lightweight or heavy corporate report — for testing and demonstration '
+         'purposes.',
+         'Genera un documento PDF de relleno — informe ligero o corporativo completo — para pruebas y demostración.'),
+        ('PDF generator, dummy PDF, test PDF, AstronautMarkus',
+         'generador PDF, PDF de prueba, PDF de relleno, AstronautMarkus'),
+    )

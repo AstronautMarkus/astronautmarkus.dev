@@ -1,4 +1,4 @@
-/* ── Reading styles (templates/base/reader.html): blog + portfolio ─────────
+/* ── Reading styles: blog posts and portfolio projects ─────────────────────
    These pages use the same layout as the rest of the site; this file
    only styles what goes inside .main-content. Every colour, line, radius
    and font comes from tokens.css. */
@@ -442,7 +442,7 @@
     color: var(--mac-grey-6);
 }
 
-/* ── Portfolio: badges and tech tags (markup in main/_portfolio_macros.html) */
+/* ── Portfolio: badges and tech tags (markup in components/portfolio) */
 
 .portfolio-badges,
 .portfolio-tags {

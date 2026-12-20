@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Generated from templates/main/beercat_es.html; Spanish copy of the page.
+// Converted from the old Jinja page (main/beercat_es.html); Spanish copy of the page.
 import { icon, staticUrl } from '@/utils/assets'
 </script>
 

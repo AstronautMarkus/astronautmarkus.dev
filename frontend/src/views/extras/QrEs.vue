@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Generated from templates/main/qr_generator_es.html; Spanish copy of the page.
+// Converted from the old Jinja page (main/qr_generator_es.html); Spanish copy of the page.
 import { useQrGenerator } from '@/composables/useQrGenerator'
 import { icon } from '@/utils/assets'
 

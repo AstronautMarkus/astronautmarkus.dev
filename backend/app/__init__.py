@@ -145,6 +145,10 @@ def create_app():
 	from app.routes.api import api_bp
 	app.register_blueprint(api_bp)
 
+	# The built Vue app: its assets, and the page every public route answers with
+	from app.spa import spa_bp
+	app.register_blueprint(spa_bp)
+
 	# ── Media proxy ───────────────────────────────────────────────
 	# All stored files are served through /media/<path> so the
 	# real storage backend (local or S3) is never exposed to the
@@ -248,11 +252,18 @@ def create_app():
 	def http_error(e):
 		return http_exception_response(e) if is_api_request() else e
 
+	# Files that don't exist get a bare 404; any other path gets the Vue app,
+	# which shows its not-found page (with a 404 status for crawlers).
+	_FILE_PREFIXES = ('/static/', '/assets/', '/media/', '/card/', '/icons/')
+
 	@app.errorhandler(404)
 	def page_not_found(e):
 		if is_api_request():
 			return http_exception_response(e)
-		return render_localized_template('errors/404.html'), 404
+		if request.path.startswith(_FILE_PREFIXES):
+			return e
+		from app.spa import not_found
+		return not_found()
 
 	@app.errorhandler(500)
 	def internal_server_error(e):

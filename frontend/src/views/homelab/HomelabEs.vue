@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Generated from templates/main/homelab_es.html; Spanish copy of the page.
+// Converted from the old Jinja page (main/homelab_es.html); Spanish copy of the page.
 import HomelabTopology from './topology/HomelabTopology.vue'
 import { useCdn } from '@/composables/useCdn'
 import { icon } from '@/utils/assets'

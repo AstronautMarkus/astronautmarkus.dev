@@ -1,11 +1,11 @@
 import time
 
-from flask import current_app, flash, redirect, request, url_for
+from flask import current_app
 
 from app import db
-from app.i18n import render_localized_template
 from app.models.models import GuestbookEntry
 from app.routes.main import main_bp
+from app.spa import page
 
 # ─── Anti-spam ─────────────────────────────────────────────────────────────────
 
@@ -17,20 +17,8 @@ NAME_MAX_LEN = 100
 MESSAGE_MAX_LEN = 1000
 
 
-def _render(form_data, field_errors, form_ts):
-    pagination = approved_entries(request.args.get('page', 1, type=int))
-    return render_localized_template(
-        'main/guestbook.html',
-        entries=pagination.items,
-        pagination=pagination,
-        form_data=form_data,
-        field_errors=field_errors,
-        form_ts=form_ts,
-    )
-
-
 def approved_entries(page: int):
-    """One page of approved entries, newest first (Jinja page and API)."""
+    """One page of approved entries, newest first."""
     return GuestbookEntry.query.filter_by(approved=True).order_by(
         GuestbookEntry.created_at.desc()
     ).paginate(page=max(page, 1), per_page=PER_PAGE, error_out=False)
@@ -70,20 +58,12 @@ def sign_guestbook(name: str, message: str, honeypot: str, form_ts: str | float 
     return 'signed', [], form_data
 
 
-@main_bp.route('/guestbook', methods=['GET', 'POST'])
+@main_bp.get('/guestbook')
 def guestbook():
-    if request.method == 'POST':
-        outcome, field_errors, form_data = sign_guestbook(
-            request.form.get('name', ''),
-            request.form.get('message', ''),
-            request.form.get(HONEYPOT_FIELD, ''),
-            request.form.get('form_ts', ''),
-            request.remote_addr,
-        )
-        if outcome == 'invalid':
-            flash('validation_error', 'error')
-            return _render(form_data, field_errors, time.time())
-        flash('signed', 'success')
-        return redirect(url_for('main.guestbook'))
-
-    return _render({}, [], time.time())
+    return page(
+        ('Guest Book', 'Libro de Visitas'),
+        ('Sign the guest book — leave a note, say hi, or share your thoughts on AstronautMarkus.dev.',
+         'Firma el libro de visitas — deja una nota, saluda o comparte tus impresiones sobre AstronautMarkus.dev.'),
+        ('guest book, guestbook, comments, Marcos Reyes, AstronautMarkus',
+         'libro de visitas, guestbook, comentarios, Marcos Reyes, AstronautMarkus'),
+    )

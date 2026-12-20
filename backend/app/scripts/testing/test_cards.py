@@ -41,9 +41,10 @@ def test_cards():
 
     assert client.get('/card/project/999999999.svg').status_code == 404
     print('[OK]   missing project → 404')
-    page = client.get('/widgets')
-    assert page.status_code == 200 and b'/card/stats.svg' in page.data, 'widgets page'
-    print('[OK]   /widgets')
+    # The /widgets page (Vue) lists the cards from /api/v1/widgets.
+    page = client.get('/api/v1/widgets')
+    assert page.status_code == 200 and b'/card/stats.svg' in page.data, 'widgets API'
+    print('[OK]   /api/v1/widgets')
 
 
 if __name__ == '__main__':

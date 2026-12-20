@@ -4,11 +4,11 @@ Personal website of Marcos Reyes (AstronautMarkus). This README documents the **
 
 ## What this version is
 
-A personal website in a dark Frutiger Aero style (late 2000s portal look: black glass, glossy buttons, Oxylite icons) backed by a Flask application with its own admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
+A personal website in a dark Frutiger Aero style (late 2000s portal look: black glass, glossy buttons, Oxylite icons): a Vue single-page app on a Flask JSON API, with a Flask/Jinja admin panel. It is bilingual (English and Spanish) and runs on a single Linux server behind a reverse proxy.
 
 ## Stack
 
-- Python 3, Flask, Jinja2
+- Python 3, Flask (JSON API, admin panel in Jinja2)
 - SQLAlchemy + Flask-Migrate (Alembic), MySQL / MariaDB (PyMySQL)
 - Flask-Login for admin authentication
 - Flask-Mail for contact notifications and autoresponses
@@ -19,7 +19,7 @@ A personal website in a dark Frutiger Aero style (late 2000s portal look: black 
 - Cloudflare Turnstile for anti-spam
 - Google Gemini for AI suggestions in the admin
 - RenderCV / Typst for CV generation, ReportLab for PDF reports
-- Plain HTML, CSS and JavaScript on the frontend (no frontend framework)
+- Vue 3 + TypeScript (Vite, Vue Router, vue-i18n) on the frontend
 
 ## Features
 
@@ -64,18 +64,21 @@ backend/
     services/          AI, backups, GitHub, YouTube, RenderCV, feeds
     storage/           Local and S3 storage drivers
     middleware/        Visit tracking
-    templates/         Jinja2 templates (English and Spanish)
+    routes/api/        JSON API under /api/v1, used by the Vue app
+    spa.py             Serves frontend/dist with each page's SEO tags
+    templates/         Jinja2: admin, login, error, email, SVG card and SEO head templates
     scripts/           Database setup, sync, data export, user creation, tests
 frontend/
   src/                 Vue 3 + TypeScript app
-  public/static/       CSS, JS, images, icons: served at /static by Vite, read by Flask too
+  public/static/       Images, icons, admin CSS/JS: served at /static (Vite in dev, Flask in production)
+  dist/                Production build (npm run build), served by Flask; not in git
 cron/                  Hourly sync job (YouTube, GitHub)
 systemd/               Gunicorn service unit
 ```
 
 ## Running locally
 
-The site is being split into a Flask backend (`backend/`, JSON API under `/api/v1`) and a Vue 3 + TypeScript frontend (`frontend/`). Pages not yet migrated are still served by Flask's Jinja templates.
+The site is a Flask backend (`backend/`, JSON API under `/api/v1`, admin panel) and a Vue 3 + TypeScript frontend (`frontend/`).
 
 ```
 python -m venv .venv                       # at the repo root
@@ -87,11 +90,12 @@ cp backend/.env.example backend/.env       # fill in the values
 python dev.py                              # Flask on :5001 + Vite on :5173 -> open http://127.0.0.1:5173
 ```
 
-`dev.py` installs the frontend's npm packages on first run, prefixes each server's output, and stops both on Ctrl+C. Use `--only back` or `--only front` to run one side. Both servers listen on `0.0.0.0` by default, so other devices on the LAN can open the site (the script prints the address); Flask runs in debug mode, so pass `--host 127.0.0.1` on networks you don't trust. Vite serves `/static` itself from `frontend/public/static` (Flask's `static_folder` points there too) and proxies `/api`, `/media`, `/admin`, `/login` and the other Flask-only paths to the backend, so everything is served from one origin in development.
+`dev.py` installs the frontend's npm packages on first run, prefixes each server's output, and stops both on Ctrl+C. Use `--only back` or `--only front` to run one side. Both servers listen on `0.0.0.0` by default, so other devices on the LAN can open the site (the script prints the address); Flask runs in debug mode, so pass `--host 127.0.0.1` on networks you don't trust. Vite serves `/static` itself from `frontend/public/static` (Flask's `static_folder` points there too) and proxies `/api`, `/media`, `/admin`, `/auth` and the other Flask-only paths to the backend, so everything is served from one origin in development.
 
 ## Deployment
 
 - The app lives in `/var/www/astronautmarkus.dev` and runs with Gunicorn on `127.0.0.1:5016` through [systemd/astronautmarkus_daemon.service](systemd/astronautmarkus_daemon.service).
+- Build the frontend on every deploy: `cd frontend && npm ci && npm run build`. Flask serves `frontend/dist`: every public page route answers with its `index.html`, with the page's title, description, Open Graph and canonical tags filled in for crawlers and link previews (`backend/app/spa.py`), and `/assets/` with long-lived caching. Without a build the pages answer 503 with instructions.
 - External data is synced every hour by [cron/astronautmarkus_sync](cron/astronautmarkus_sync), which runs `app/scripts/sync.py`.
 - A reverse proxy sits in front of Gunicorn (ProxyFix is configured for two proxy hops).
 

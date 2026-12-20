@@ -1,9 +1,11 @@
 from app.routes.main import main_bp
-from app import render_localized_template
-from app.models.models import PortfolioProject
+from app.spa import page
 
 
 @main_bp.route('/widgets')
 def widgets():
-    projects = PortfolioProject.query.order_by(PortfolioProject.created_at.desc()).all()
-    return render_localized_template('main/widgets.html', projects=projects)
+    return page(
+        'Widgets',
+        ('Live SVG cards with AstronautMarkus.Dev data to drop into a GitHub README or any web page.',
+         'Tarjetas SVG en vivo con datos de AstronautMarkus.Dev para pegar en un README de GitHub o cualquier web.'),
+    )

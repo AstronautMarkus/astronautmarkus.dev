@@ -10,7 +10,7 @@ def _is_valid_request_for_visit_register() -> bool:
 	if request.method != 'GET':
 		return False
 
-	if request.endpoint and request.endpoint == 'static':
+	if request.endpoint in ('static', 'spa.asset'):
 		return False
 
 	# Feed readers (FeedBurner, Feedly, ...) and crawlers poll these on a schedule; that's not a visit.

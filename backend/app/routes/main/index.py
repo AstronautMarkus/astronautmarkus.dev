@@ -1,7 +1,7 @@
 from datetime import date
 
 from app.routes.main import main_bp
-from app.i18n import render_localized_template
+from app.spa import page
 from app.utils import today
 from app import db
 from app.models.models import BlogPost, GuestbookEntry, PortfolioProject, SyncedSnapshot
@@ -14,7 +14,7 @@ MONSTERS_PER_DAY = 0.5  # guess: one can every other day
 
 
 def home_data() -> dict:
-    """Everything the home page shows; shared by the Jinja page and /api/v1/home."""
+    """Everything the home page shows, for /api/v1/home."""
     projects = (
         PortfolioProject.query
         .order_by(PortfolioProject.created_at.desc())
@@ -56,4 +56,12 @@ def home_data() -> dict:
 
 @main_bp.route('/')
 def home():
-    return render_localized_template('main/home.html', **home_data())
+    return page(
+        ('Home', 'Inicio'),
+        ('Full-cycle software developer portfolio and blog — web, mobile, and desktop projects, technical '
+         'articles, and dev experiments by AstronautMarkus.',
+         'Portafolio y blog de un desarrollador de software full-cycle — proyectos web, móviles y de escritorio, '
+         'artículos técnicos y experimentos de desarrollo de AstronautMarkus.'),
+        ('AstronautMarkus, full-cycle developer, portfolio, blog, python, flask, react, linux',
+         'AstronautMarkus, desarrollador full-cycle, portafolio, blog, python, flask, react, linux'),
+    )

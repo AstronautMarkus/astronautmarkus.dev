@@ -13,8 +13,8 @@ except Exception:  # tzdata missing on slim images: UTC only shifts the day chan
     SITE_TZ = timezone.utc
 
 
-# Static assets live in the frontend (Vite serves frontend/public at the site root,
-# so /static/... is the same URL for Vue and for Flask's Jinja pages and admin).
+# Static assets live in the frontend: Vite serves frontend/public at the site root in
+# development, Flask serves this folder as /static in production (Vue, admin, login).
 STATIC_DIR = Path(__file__).resolve().parents[2] / 'frontend' / 'public' / 'static'
 
 

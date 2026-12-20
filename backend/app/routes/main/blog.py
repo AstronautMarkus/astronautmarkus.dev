@@ -2,7 +2,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 
-from flask import abort, current_app, render_template, request, url_for
+from flask import current_app, render_template, request, url_for
 from markupsafe import Markup, escape
 from sqlalchemy import or_
 
@@ -11,10 +11,10 @@ from app.i18n import (
     DEFAULT_LANGUAGE,
     SUPPORTED_LANGUAGES,
     get_current_language,
-    render_localized_template,
 )
-from app.models.models import BlogCategory, BlogPost, BlogPostView, BlogTag
+from app.models.models import BlogCategory, BlogPost, BlogPostView
 from app.routes.main import main_bp
+from app.spa import media_url, page
 from app.storage import storage
 from app.utils import expand_media_shorthand, render_markdown
 
@@ -102,68 +102,26 @@ def _blog_stats() -> dict:
     return {'total_posts': published.count(), 'latest_post_at': latest.created_at if latest else None}
 
 
+BLOG_DESCRIPTION = (
+    'Development notes, system deep-dives, and the occasional rant — AstronautMarkus.dev',
+    'Notas de desarrollo, análisis profundos de sistemas y alguna que otra queja — AstronautMarkus.dev',
+)
+BLOG_KEYWORDS = (
+    'blog, development, tech, python, flask, devops, linux, networking',
+    'blog, desarrollo, tecnología, python, flask, devops, linux, redes',
+)
+
+
 @main_bp.get('/blog/')
 def blog_list():
-    page       = request.args.get('page', 1, type=int)
-    cat_id     = request.args.get('cat', None, type=int)
-    tag_id     = request.args.get('tag', None, type=int)
-    term       = request.args.get('q', '').strip()[:100]
-
-    q = _search(BlogPost.query.filter_by(published=True), term)
-    if cat_id:
-        q = q.filter_by(category_id=cat_id)
-    if tag_id:
-        q = q.filter(BlogPost.tags.any(BlogTag.id == tag_id))
-
-    pagination = (
-        q.order_by(BlogPost.created_at.desc())
-         .paginate(page=page, per_page=PER_PAGE, error_out=False)
-    )
-
-    categories = BlogCategory.query.order_by(BlogCategory.name).all()
-
-    return render_localized_template(
-        'main/blog_list.html',
-        pagination=pagination,
-        posts=pagination.items,
-        categories=categories,
-        current_cat=cat_id,
-        current_tag=tag_id,
-        current_category=None,
-        search=term,
-        **_blog_stats(),
-        pagination_endpoint='main.blog_list',
-        pagination_kwargs={'cat': cat_id, 'tag': tag_id, 'q': term or None},
-    )
+    return page('Blog', BLOG_DESCRIPTION, BLOG_KEYWORDS)
 
 
 @main_bp.get('/blog/category/<slug>')
 def blog_category_detail(slug):
     category = BlogCategory.query.filter_by(slug=slug).first_or_404()
-    page      = request.args.get('page', 1, type=int)
-    term      = request.args.get('q', '').strip()[:100]
-
-    pagination = (
-        _search(BlogPost.query.filter_by(published=True, category_id=category.id), term)
-        .order_by(BlogPost.created_at.desc())
-        .paginate(page=page, per_page=PER_PAGE, error_out=False)
-    )
-
-    categories = BlogCategory.query.order_by(BlogCategory.name).all()
-
-    return render_localized_template(
-        'main/blog_list.html',
-        pagination=pagination,
-        posts=pagination.items,
-        categories=categories,
-        current_cat=category.id,
-        current_tag=None,
-        current_category=category,
-        search=term,
-        **_blog_stats(),
-        pagination_endpoint='main.blog_category_detail',
-        pagination_kwargs={'slug': category.slug, 'q': term or None},
-    )
+    use_es = get_current_language() == 'es' and category.has_es and category.name_es
+    return page(f'Blog · {category.name_es if use_es else category.name}', BLOG_DESCRIPTION, BLOG_KEYWORDS)
 
 
 RSS_ITEM_LIMIT = 20
@@ -240,18 +198,15 @@ def blog_rss():
 
 @main_bp.get('/blog/<slug>')
 def blog_post_detail(slug):
+    # Views are counted by /api/v1/blog/<slug>, which the page calls.
     post = BlogPost.query.filter_by(slug=slug, published=True).first_or_404()
-
-    _register_post_view(post)
-
     lang = get_current_language()
-    title, description, md_path = _localized_fields(post, lang)
-    content_html = _render_post_content(post, md_path, lang)
-
-    return render_localized_template(
-        'main/blog_post.html',
-        post=post,
-        title=title,
-        description=description,
-        content_html=content_html,
+    title, description, _ = _localized_fields(post, lang)
+    category = post.category.name + ', ' if post.category else ''
+    return page(
+        title,
+        description or title,
+        category + ('blog, desarrollo, AstronautMarkus.dev' if lang == 'es' else 'blog, development, AstronautMarkus.dev'),
+        og_type='article',
+        image=media_url(post.cover_image_path),
     )

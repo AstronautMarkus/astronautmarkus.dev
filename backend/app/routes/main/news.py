@@ -4,8 +4,8 @@ UPDATES and FEATURED are the single source for both the news page and the
 home page (which shows only the newest update and the featured list).
 Add a new update at the top of UPDATES.
 """
-from app.i18n import render_localized_template
 from app.routes.main import main_bp
+from app.spa import page
 
 # tag -> (css class in home.css, English label, Spanish label)
 TAGS = {
@@ -204,13 +204,8 @@ SHIRO_SCREENSHOTS = (
 
 @main_bp.route('/news')
 def news():
-    return render_localized_template(
-        'main/news.html',
-        updates=UPDATES,
-        tags=TAGS,
-        featured=FEATURED,
-        payday_screenshots=PAYDAY_SCREENSHOTS,
-        payday_screenshots_dir=PAYDAY_SCREENSHOTS_DIR,
-        shiro_screenshots=SHIRO_SCREENSHOTS,
-        shiro_screenshots_dir=SHIRO_SCREENSHOTS_DIR,
+    return page(
+        ('News', 'Novedades'),
+        ('Every AstronautMarkus.Dev update and featured project, in one place.',
+         'Todas las actualizaciones y proyectos destacados de AstronautMarkus.Dev, en un solo lugar.'),
     )

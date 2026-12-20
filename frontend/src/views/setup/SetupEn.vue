@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Generated from templates/main/setup.html; English copy of the page.
+// Converted from the old Jinja page (main/setup.html); English copy of the page.
 import AppLink from '@/components/AppLink.vue'
 import { useCdn } from '@/composables/useCdn'
 import { icon } from '@/utils/assets'

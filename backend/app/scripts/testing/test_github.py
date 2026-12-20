@@ -87,10 +87,11 @@ def test_streaks():
     print('[OK]   streaks')
 
 
-def test_render():
+def test_api():
+    """What /api/v1/home and /api/v1/about send the Vue pages (which draw the chart)."""
     app = create_app()
-    from app.routes.main.about import about_me
-    from app.routes.main.index import home
+    from app.routes.api.about import about
+    from app.routes.api.home import home
 
     # Hostile snapshot inside a transaction that is rolled back, never committed.
     with app.test_request_context('/'):
@@ -99,14 +100,17 @@ def test_render():
         db.session.add(snapshot)
         db.session.flush()
         try:
-            for name, view in (('home', home), ('about', about_me)):
-                html = view()
-                assert 'class="gh-days"' in html, f'{name}: chart missing'
-                assert 'grid-row-start: 5' in html, f'{name}: first partial week not offset'
-                assert '<script>alert' not in html, f'{name}: description not escaped'
-                print(f'[OK]   {name} renders the chart')
-            assert 'payday-bank' in about_me() and '75.0%' in about_me()
-            print('[OK]   about renders languages and pinned repos')
+            for name, view in (('home', home), ('about', about)):
+                github = view().get_json()['github']
+                assert github['weeks'], f'{name}: chart missing'
+                assert github['weeks'][0][0][0] == '2026-01-01', f'{name}: first partial week not kept'
+                print(f'[OK]   {name} sends the chart')
+            github = about().get_json()['github']
+            assert github['pinned'][0]['name'] == 'payday-bank'
+            # sent as data; Vue escapes it when rendering
+            assert github['pinned'][0]['description'] == HOSTILE
+            assert github['languages'][0]['pct'] == 75.0, github['languages']
+            print('[OK]   about sends languages and pinned repos')
         finally:
             db.session.rollback()
 
@@ -114,4 +118,4 @@ def test_render():
 if __name__ == '__main__':
     test_streaks()
     test_parse()
-    test_render()
+    test_api()

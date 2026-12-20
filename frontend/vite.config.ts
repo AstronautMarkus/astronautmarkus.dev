@@ -16,8 +16,7 @@ const BACKEND_PATHS = [
   '/sitemap.xml',
   '/robots.txt',
   '/cv',
-  '/login',
-  '/logout',
+  '/auth',
   '/admin',
 ]
 
@@ -29,6 +28,11 @@ export default defineConfig(({ mode }) => {
     plugins: [vue()],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
+    build: {
+      // public/ only holds static/, which Flask serves itself in production
+      // (backend/app/utils.py STATIC_DIR): dist/ is just index.html and assets/.
+      copyPublicDir: false,
     },
     server: {
       port: Number(env.FRONTEND_PORT || 5173),

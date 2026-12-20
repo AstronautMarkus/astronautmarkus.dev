@@ -5,14 +5,14 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
 
-from flask import current_app, flash, redirect, render_template, request, url_for
+from flask import current_app
 from flask_mail import Message
 
 from app import db, mail
 from app.emails import render_email, template_for
-from app.i18n import get_current_language, render_localized_template
 from app.models.models import BlockedSender, ContactMessage, ContactSubmissionLog
 from app.routes.contact import contact_bp
+from app.spa import page
 
 _EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 
@@ -140,7 +140,7 @@ def _check_rate_limit_and_maybe_ban(email: str, ip: str | None) -> bool:
     return False
 
 
-# ─── Submission (Jinja page and API) ──────────────────────────────────────────
+# ─── Submission (/api/v1/contact) ───────────────────────────────────────────
 
 def contact_enabled() -> bool:
     return bool(current_app.config.get('CONTACT_FORM_ENABLED', True))
@@ -212,41 +212,14 @@ def submit_contact(fields: dict, honeypot: str, form_ts, turnstile_token: str, i
 
 
 # ─── Route ────────────────────────────────────────────────────────────────────
+# The form is sent to /api/v1/contact (app/routes/api/contact.py).
 
-@contact_bp.route('/contact', methods=['GET', 'POST'])
+@contact_bp.get('/contact')
 def contact():
-    lang = get_current_language()
-    turnstile_site_key = current_app.config.get('TURNSTILE_SITE_KEY', '')
-
-    def render(field_errors=(), form_data=None, turnstile_error=False, **extra):
-        return render_localized_template(
-            'main/contact.html',
-            field_errors=list(field_errors),
-            form_data=form_data or {},
-            turnstile_site_key=turnstile_site_key,
-            turnstile_error=turnstile_error,
-            form_ts=time.time(),
-            **extra,
-        )
-
-    if not contact_enabled():
-        return render(form_disabled=True)
-
-    if request.method == 'POST':
-        outcome, field_errors, form_data = submit_contact(
-            request.form,
-            request.form.get(HONEYPOT_FIELD, ''),
-            request.form.get('form_ts', ''),
-            request.form.get('cf-turnstile-response', ''),
-            request.remote_addr,
-            lang,
-        )
-        if outcome == 'invalid':
-            flash('validation_error', 'error')
-            return render(field_errors, form_data)
-        if outcome == 'turnstile':
-            return render(form_data=form_data, turnstile_error=True)
-        flash('sent', 'success')
-        return redirect(url_for('contact.contact'))
-
-    return render()
+    return page(
+        ('Contact', 'Contacto'),
+        ('Get in touch with Marcos Reyes — send a message about projects, collaboration, or anything else.',
+         'Ponte en contacto con Marcos Reyes — envíame un mensaje sobre proyectos, colaboraciones o lo que quieras.'),
+        ('contact, Marcos Reyes, AstronautMarkus, hire, email',
+         'contacto, Marcos Reyes, AstronautMarkus, contratar, correo'),
+    )

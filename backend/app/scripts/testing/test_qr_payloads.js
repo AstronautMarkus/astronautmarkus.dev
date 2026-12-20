@@ -1,5 +1,5 @@
-// Checks the text each QR type encodes, in both copies of the builders: the Vue
-// app's frontend/src/utils/qrPayload.ts and the Jinja page's static qr_generator.js.
+// Checks the text each QR type encodes: the builders in the Vue app's
+// frontend/src/utils/qrPayload.ts.
 // Run (from backend/, after `npm install` in frontend/): node app/scripts/testing/test_qr_payloads.js
 const assert = require('assert');
 const fs = require('fs');
@@ -8,9 +8,9 @@ const vm = require('vm');
 
 const FRONTEND = path.resolve(__dirname, '../../../../frontend');
 
-// Both files are loaded as plain scripts with a CommonJS `module`: the frontend
-// package is "type": "module", and this Node has no TypeScript support, so the
-// .ts file goes through the TypeScript compiler the frontend already installs.
+// Loaded as a plain script with a CommonJS `module`: the frontend package is
+// "type": "module", and this Node has no TypeScript support, so the .ts file
+// goes through the TypeScript compiler the frontend already installs.
 function load(source) {
     const module = { exports: {} };
     vm.runInNewContext(source, { module, exports: module.exports, TextEncoder, encodeURIComponent });
@@ -27,7 +27,6 @@ function fromTypeScript(file) {
 
 const copies = {
     'qrPayload.ts': fromTypeScript(path.join(FRONTEND, 'src/utils/qrPayload.ts')).BUILDERS,
-    'qr_generator.js': load(fs.readFileSync(path.join(FRONTEND, 'public/static/js/qr_generator.js'), 'utf8')).BUILDERS,
 };
 
 for (const [name, BUILDERS] of Object.entries(copies)) {

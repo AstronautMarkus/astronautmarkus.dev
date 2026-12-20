@@ -8,12 +8,10 @@ when CDN_URL is unset): real photos from Wikimedia Commons, resized to
 900 px and converted to WebP, each credited below as its license asks.
 Swap any month for your own photo by uploading it and changing its credit.
 """
-import calendar as pycal
-
 from flask import abort, request
 
-from app.i18n import render_localized_template
 from app.routes.main import main_bp
+from app.spa import page
 from app.utils import today
 
 MONTH_NAMES = (
@@ -151,17 +149,11 @@ def pinup_of_month():
 
 @main_bp.route('/calendar')
 def workshop_calendar():
-    now = today()
-    month = request.args.get('m', now.month, type=int)
+    month = request.args.get('m', today().month, type=int)
     if not 1 <= month <= 12:
         abort(404)
-    weeks = pycal.Calendar(firstweekday=0).monthdayscalendar(now.year, month)
-    return render_localized_template(
-        'main/workshop_calendar.html',
-        year=now.year,
-        current=pinup(month),
-        weeks=weeks,
-        holidays={d for m, d in HOLIDAYS if m == month},
-        today_day=now.day if month == now.month else None,
-        months=[pinup(m) for m in range(1, 13)],
+    return page(
+        tuple(f'{thing} · {name}' for thing, name in zip(('Sensual Things', 'Cosas Sensuales'), MONTH_NAMES[month - 1])),
+        ('A workshop wall calendar of sensual things: one piece of hardware a month.',
+         'Un calendario de taller con cosas sensuales: una pieza de hardware por mes.'),
     )

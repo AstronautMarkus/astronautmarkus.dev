@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Generated from templates/main/about_es.html; Spanish copy of the page.
+// Converted from the old Jinja page (main/about_es.html); Spanish copy of the page.
 import type { AboutData } from '@/api/types'
 import GithubCard from '@/components/github/GithubCard.vue'
 import GithubCardSkeleton from '@/components/github/GithubCardSkeleton.vue'

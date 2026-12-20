@@ -1,7 +1,6 @@
 <script setup lang="ts">
-// A link that stays inside the SPA when the target page has moved to Vue, and
-// does a full page load otherwise (Jinja pages, Flask files). So links work
-// unchanged while pages migrate one by one.
+// A link that stays inside the SPA when the target is a Vue route, and does a
+// full page load otherwise (Flask files and pages: /cv, /blog/rss.xml, /admin...).
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 

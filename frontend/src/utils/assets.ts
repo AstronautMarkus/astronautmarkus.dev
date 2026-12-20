@@ -1,5 +1,5 @@
-// URLs of files in public/static: Vite serves them in dev and copies them to
-// dist/ on build; Flask reads the same folder for its Jinja pages.
+// URLs of files in public/static: Vite serves them in dev, Flask in production
+// (they are not copied to dist/, see vite.config.ts).
 
 export const staticUrl = (path: string): string => `/static/${path.replace(/^\/+/, '')}`
 

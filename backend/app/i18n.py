@@ -49,15 +49,14 @@ def render_localized_template(template_name: str, **context):
 
 # ── Admin dashboard UI strings ──────────────────────────────────────────
 #
-# The public site localizes by duplicating whole templates (see
-# `localized_template_name` above) because its pages are long-form prose
-# that genuinely differs per language. The admin dashboard is the opposite
+# The public pages (now in Vue) and the login and error pages localize by
+# duplicating whole templates (see `localized_template_name` above) because
+# their text genuinely differs per language. The admin dashboard is the opposite
 # case — ~24 templates of short, heavily-repeated UI chrome (buttons,
 # table headers, flash messages) — so duplicating files would mean keeping
 # two copies of every table row in sync forever. Instead each template
 # stays a single file and pulls short strings from this dict via `t()`,
-# the same style already used for date formatting in `_dtfmt` and for
-# `age_geek` in `main/profile.py`.
+# the same style already used for date formatting in `_dtfmt`.
 ADMIN_STRINGS = {
     # ── Common / shared across many pages ──
     'common.actions': {'en': 'Actions', 'es': 'Acciones'},
