@@ -955,7 +955,11 @@ hr {
     width: 24%;
     transform: translateY(-50%) rotate(-6deg);
     filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.6));
-    pointer-events: none;
+}
+
+/* no transition on purpose: it just snaps bigger */
+.psp:hover {
+    transform: translateY(-50%) rotate(-6deg) scale(1.12);
 }
 
 .psp-body {
