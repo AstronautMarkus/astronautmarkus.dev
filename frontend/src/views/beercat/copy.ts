@@ -195,18 +195,6 @@ const en: typeof es = {
     ],
     stack: 'Stack',
   },
-  faq: {
-    title: 'FAQ',
-    items: [
-      { q: 'How much does a project cost?', a: 'It depends on what you need. The quote is free and in writing, detailing what is included, before any work starts.' },
-      { q: 'Do you work with small businesses?', a: 'Yes. With businesses of every size, from 5 to 500 users, fitting the solution to where your business is.' },
-      { q: 'Do you work outside Santiago?', a: 'Yes. Remote support for all of Chile at no extra cost, and on-site support in the Santiago Metropolitan Region.' },
-      { q: 'Is hosting included?', a: 'For web development projects, yes: hosting and maintenance included, so you never have to think about servers.' },
-      { q: 'What if something breaks at night or on a weekend?', a: 'There is 24/7 remote emergency support, outside office hours too.' },
-      { q: 'Can I follow my project’s progress?', a: 'Yes. Every client gets the BeerCat portal: quotes, stages, activity and milestone payments with Webpay.' },
-      { q: 'Can you modernize a system we already have?', a: 'Yes. We bring existing software to the web, wired to your current databases, without losing data.' },
-    ],
-  },
   cta: {
     title: 'Let’s talk about your project',
     text: 'Tell us what you need and we will send you a free quote within 24 hours.',
