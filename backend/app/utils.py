@@ -1,4 +1,6 @@
 import re
+from pathlib import Path
+
 from markupsafe import Markup
 from datetime import date, datetime, timezone
 
@@ -9,6 +11,11 @@ try:
     SITE_TZ = ZoneInfo('America/Santiago')
 except Exception:  # tzdata missing on slim images: UTC only shifts the day change by hours
     SITE_TZ = timezone.utc
+
+
+# Static assets live in the frontend (Vite serves frontend/public at the site root,
+# so /static/... is the same URL for Vue and for Flask's Jinja pages and admin).
+STATIC_DIR = Path(__file__).resolve().parents[2] / 'frontend' / 'public' / 'static'
 
 
 def today() -> date:

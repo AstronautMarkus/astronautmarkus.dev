@@ -5,10 +5,11 @@ import { LEGACY_PAGE_PATHS } from './legacy-routes.ts'
 
 // Everything the Flask backend still serves goes through the dev proxy, so the
 // browser sees one origin: no CORS, and Flask-Login's session cookie just works.
+// /static is not here: it lives in public/static, which Vite serves itself
+// (and Flask reads from the same folder for the Jinja pages and admin).
 const BACKEND_PATHS = [
   '/api',
   '/media',
-  '/static',
   '/card',
   '/visitor-counter',
   '/blog/rss.xml',

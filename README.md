@@ -37,7 +37,7 @@ Public site:
 - MySpace-style profile page
 - Beercat project page
 - Extras: PDF generator, QR generator (client-side only, nothing stored or proxied), embeddable SVG widget cards
-- One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `static/css/tokens.css` and `static/css/styles.css`
+- One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `frontend/public/static/css/tokens.css` and `styles.css`
 - Localized 404 / 500 pages, SEO meta tags, Open Graph, sitemap and robots.txt
 
 Admin panel:
@@ -65,8 +65,10 @@ backend/
     storage/           Local and S3 storage drivers
     middleware/        Visit tracking
     templates/         Jinja2 templates (English and Spanish)
-    static/            CSS, JS, images, icons
     scripts/           Database setup, sync, data export, user creation, tests
+frontend/
+  src/                 Vue 3 + TypeScript app
+  public/static/       CSS, JS, images, icons: served at /static by Vite, read by Flask too
 cron/                  Hourly sync job (YouTube, GitHub)
 systemd/               Gunicorn service unit
 ```
@@ -85,7 +87,7 @@ cp backend/.env.example backend/.env       # fill in the values
 python dev.py                              # Flask on :5001 + Vite on :5173 -> open http://127.0.0.1:5173
 ```
 
-`dev.py` installs the frontend's npm packages on first run, prefixes each server's output, and stops both on Ctrl+C. Use `--only back` or `--only front` to run one side. Vite proxies `/api`, `/media`, `/static`, `/admin`, `/login` and the other Flask-only paths to the backend, so everything is served from one origin in development.
+`dev.py` installs the frontend's npm packages on first run, prefixes each server's output, and stops both on Ctrl+C. Use `--only back` or `--only front` to run one side. Vite serves `/static` itself from `frontend/public/static` (Flask's `static_folder` points there too) and proxies `/api`, `/media`, `/admin`, `/login` and the other Flask-only paths to the backend, so everything is served from one origin in development.
 
 ## Deployment
 
@@ -97,9 +99,9 @@ python dev.py                              # Flask on :5001 + Vite on :5173 -> o
 
 Heavy page assets (images for home, about, setup, homelab, the header banner, the page background (`images/background.jpg`), the Sensual Things calendar photos (`images/sensual_stuff/01.webp` to `12.webp`) and email banners) are served from an AWS CloudFront distribution instead of the Flask server.
 
-- The CDN mirrors the `static/` folder with the same relative paths, e.g. `static/images/banner.png` lives at `https://dxxxx.cloudfront.net/images/banner.png`.
+- The CDN mirrors the `frontend/public/static/` folder with the same relative paths, e.g. `static/images/banner.png` lives at `https://dxxxx.cloudfront.net/images/banner.png`.
 - Templates use the `cdn_url('images/...')` helper ([app/utils.py](backend/app/utils.py)). When `CDN_URL` is set in `.env`, it returns the CloudFront URL; when it is empty, it falls back to the local `/static` path, so development works without the CDN.
-- New assets must be uploaded to the CloudFront origin with the same path they have in `static/`, otherwise they will 404 in production.
+- New assets must be uploaded to the CloudFront origin with the same path they have in `frontend/public/static/`, otherwise they will 404 in production.
 
 ## License
 

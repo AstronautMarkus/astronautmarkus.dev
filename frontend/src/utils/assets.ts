@@ -1,5 +1,5 @@
-// URLs of files Flask serves from backend/app/static (same paths in dev, via
-// the Vite proxy, and in production).
+// URLs of files in public/static: Vite serves them in dev and copies them to
+// dist/ on build; Flask reads the same folder for its Jinja pages.
 
 export const staticUrl = (path: string): string => `/static/${path.replace(/^\/+/, '')}`
 

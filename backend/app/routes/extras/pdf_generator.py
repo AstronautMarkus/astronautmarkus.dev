@@ -2,7 +2,7 @@ import os
 from io import BytesIO
 from datetime import datetime
 
-from flask import current_app, request, send_file
+from flask import request, send_file
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import cm
 from reportlab.lib import colors
@@ -24,6 +24,7 @@ from random import randint, uniform, choice
 
 from app.routes.extras import extras_bp
 from app.i18n import get_current_language, render_localized_template
+from app.utils import STATIC_DIR
 
 # ─── Colour palette ───────────────────────────────────────────────────────────
 NAVY  = colors.HexColor('#1a1a2e')
@@ -499,11 +500,7 @@ def _build_heavy(buf: BytesIO, lang: str) -> None:
     date_str = datetime.now().strftime('%B %d, %Y') if lang == 'en' \
         else datetime.now().strftime('%d de %B de %Y')
 
-    try:
-        root_path = current_app.root_path
-    except Exception:
-        root_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-    tux_path = os.path.join(root_path, 'static', 'images', 'tux.png')
+    tux_path = str(STATIC_DIR / 'images' / 'tux.png')
 
     doc = SimpleDocTemplate(
         buf,

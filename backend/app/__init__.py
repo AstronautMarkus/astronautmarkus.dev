@@ -20,7 +20,7 @@ from werkzeug.routing import RequestRedirect as _WerkzeugRedirect
 from werkzeug.exceptions import NotFound as _WerkzeugNotFound
 
 from app.storage import storage
-from app.utils import safe_redirect_target, cdn_url, storage_url
+from app.utils import STATIC_DIR, safe_redirect_target, cdn_url, storage_url
 
 # Header art (under static/images/, or CDN_URL/images/ when set)
 BANNER_IMAGE = 'hello-banner.jpg'
@@ -33,7 +33,7 @@ mail           = Mail()
 login_manager  = LoginManager()
 
 def create_app():
-	app = Flask(__name__)
+	app = Flask(__name__, static_folder=STATIC_DIR)
 	app.config.from_object(Config)
 
 	db.init_app(app)
