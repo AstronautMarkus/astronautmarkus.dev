@@ -72,6 +72,7 @@ frontend/
   src/                 Vue 3 + TypeScript app
   public/static/       Images, icons, admin CSS/JS: served at /static (Vite in dev, Flask in production)
   dist/                Production build (npm run build), served by Flask; not in git
+caddy/                 Caddy site: static files direct, the rest to Gunicorn
 cron/                  Hourly sync job (YouTube, GitHub)
 systemd/               Gunicorn service unit
 ```
@@ -97,7 +98,7 @@ python dev.py                              # Flask on :5001 + Vite on :5173 -> o
 - The app lives in `/var/www/astronautmarkus.dev` and runs with Gunicorn on `127.0.0.1:5016` through [systemd/astronautmarkus_daemon.service](systemd/astronautmarkus_daemon.service).
 - Build the frontend on every deploy: `cd frontend && npm ci && npm run build`. Flask serves `frontend/dist`: every public page route answers with its `index.html`, with the page's title, description, Open Graph and canonical tags filled in for crawlers and link previews (`backend/app/spa.py`), and `/assets/` with long-lived caching. Without a build the pages answer 503 with instructions.
 - External data is synced every hour by [cron/astronautmarkus_sync](cron/astronautmarkus_sync), which runs `app/scripts/sync.py`.
-- A reverse proxy sits in front of Gunicorn (ProxyFix is configured for two proxy hops).
+- A reverse proxy sits in front of Gunicorn. [caddy/astronautmarkus.dev.caddy](caddy/astronautmarkus.dev.caddy) is the site for Caddy: it serves `/assets/` (from `frontend/dist`) and `/static/` itself and proxies everything else to Gunicorn; install steps are in the file. `PROXY_HOPS` in `backend/.env` must match the number of proxies (1 for Caddy alone, 2 for Caddy -> Apache, the default), or Flask reads the wrong visitor IP and scheme.
 
 ### CloudFront assets
 
