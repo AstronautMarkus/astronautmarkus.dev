@@ -1,10 +1,9 @@
 <script setup lang="ts">
-// /beercat (was main/beercat*.html): static copy; its images are local static files.
+// /beercat (was main/beercat*.html): one body for both languages, text in copy.ts.
 import StaticPage from '@/components/StaticPage.vue'
 import '@/styles/pages/home.css'
 import '@/styles/pages/beercat.css'
-import BeercatEn from './BeercatEn.vue'
-import BeercatEs from './BeercatEs.vue'
+import BeercatBody from './BeercatBody.vue'
 
 const meta = {
   en: {
@@ -21,5 +20,5 @@ const meta = {
 </script>
 
 <template>
-  <StaticPage :bodies="{ en: BeercatEn, es: BeercatEs }" :meta="meta" card="welcome-card" :cdn="false" />
+  <StaticPage :bodies="{ en: BeercatBody, es: BeercatBody }" :meta="meta" card="welcome-card" :cdn="false" />
 </template>
