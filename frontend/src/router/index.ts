@@ -55,6 +55,23 @@ export const router = createRouter({
           meta: { section: 'portfolio', reader: true },
         },
         {
+          path: 'gallery/',
+          name: 'gallery',
+          component: () => import('@/views/gallery/GalleryView.vue'),
+          meta: { section: 'gallery' },
+        },
+        {
+          path: 'videos/',
+          name: 'videos',
+          component: () => import('@/views/videos/VideosView.vue'),
+        },
+        {
+          path: 'news',
+          name: 'news',
+          component: () => import('@/views/news/NewsView.vue'),
+          meta: { reader: true },
+        },
+        {
           path: ':pathMatch(.*)*',
           name: 'not-found',
           component: () => import('@/views/NotFoundView.vue'),

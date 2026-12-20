@@ -4,12 +4,9 @@
 export const LEGACY_PAGE_PATHS = [
   '/lang',
   '/about-me',
-  '/gallery',
   '/contact',
-  '/news',
   '/homelab',
   '/setup',
-  '/videos',
   '/guestbook',
   '/beercat',
   '/calendar',

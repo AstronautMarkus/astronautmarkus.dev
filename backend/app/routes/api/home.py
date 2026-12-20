@@ -6,30 +6,11 @@ from flask import jsonify
 from app.i18n import get_current_language
 from app.routes.main.index import home_data
 from . import api_bp
+from .news import update_json
 from .serializers import guestbook_entry, pair, post_link, project_card
 
 UPDATE_CHANGES_SHOWN = 5
 GUESTBOOK_EXCERPT = 140
-
-
-def _update(update: dict, tags: dict, lang: str) -> dict:
-    changes = update['changes']
-    return {
-        'id': update['id'],
-        'version': update['version'],
-        'icon': update['icon'],
-        'intro': pair(lang, update['intro']),
-        'changes': [
-            {
-                'tag': tag,
-                'tagClass': tags[tag][0],
-                'tagLabel': tags[tag][2 if lang == 'es' else 1],
-                'text': es if lang == 'es' else en,
-            }
-            for tag, en, es in changes[:UPDATE_CHANGES_SHOWN]
-        ],
-        'moreCount': max(len(changes) - UPDATE_CHANGES_SHOWN, 0),
-    }
 
 
 def _featured(item: dict, lang: str) -> dict:
@@ -69,6 +50,6 @@ def home():
             'monsterCans': d['monster_cans'],
         },
         'github': _github(d['github']),
-        'update': _update(d['updates'][0], d['tags'], lang),
+        'update': update_json(d['updates'][0], lang, limit=UPDATE_CHANGES_SHOWN),
         'featured': [_featured(f, lang) for f in d['featured']],
     })

@@ -172,3 +172,34 @@ export interface PortfolioProjectDetail extends PortfolioProject {
   hasEs: boolean
   images: string[]
 }
+
+export interface GalleryPhoto {
+  slug: string
+  title: string
+  description: string | null
+  imageUrl: string
+}
+
+export interface YoutubeVideo {
+  id: string
+  title: string
+  description: string | null
+  publishedAt: string
+  viewCount: number
+  url: string
+  thumbnailUrl: string
+}
+
+export interface Screenshot {
+  url: string
+  label: string
+}
+
+export interface NewsData {
+  updates: SiteUpdate[]
+  media: {
+    qrCode: string
+    shiro: { cover: string; screenshots: Screenshot[] }
+    payday: { cover: string; screenshots: Screenshot[] }
+  }
+}
