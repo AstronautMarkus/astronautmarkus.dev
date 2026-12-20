@@ -985,6 +985,24 @@ hr {
     object-fit: cover;
 }
 
+/* TV static between GIFs: grey SVG noise jumping around in steps, plus scanlines */
+.psp-static {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.6 0 0 0 -0.8  2.6 0 0 0 -0.8  2.6 0 0 0 -0.8  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23fff' filter='url(%23n)'/%3E%3C/svg%3E"),
+        #1a1a1a;
+    animation: psp-static 0.24s steps(1) infinite;
+}
+
+@keyframes psp-static {
+    0% { background-position: 0 0, 0 0; }
+    25% { background-position: 0 1px, -53px 37px; }
+    50% { background-position: 0 2px, 41px -66px; }
+    75% { background-position: 0 1px, -78px -21px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .psp-screen img {
         display: none;
