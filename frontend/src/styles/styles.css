@@ -428,6 +428,9 @@ a:hover {
         max-height: calc(100vh - 24px);
         overflow-y: auto;
         scrollbar-width: none;
+        /* room inside the scroll box for the pictures' hover scale and tilt */
+        margin: 0 -10px;
+        padding: 0 10px;
     }
 
     .sidebar::-webkit-scrollbar,
@@ -538,10 +541,6 @@ a:hover {
 .announcement-link {
     display: block;
     border-radius: var(--radius-card);
-}
-
-.announcement-link:hover {
-    transform: translateY(-2px);
 }
 
 .announcement-image {
@@ -894,7 +893,6 @@ hr {
 .pinup-mini:hover {
     color: #1b1b1b;
     text-decoration: none;
-    transform: rotate(0deg) scale(1.02);
     box-shadow: 0 10px 18px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(63, 180, 240, 0.55);
 }
 
@@ -949,10 +947,6 @@ hr {
     font-size: 8.5px;
     font-style: italic;
     text-align: center;
-}
-
-.agustin-image:hover{
-    transform: scale(1.02);
 }
 
 /* ── Banner: a PSP right of the wordmark playing a random GIF (PspWidget.vue) ──
@@ -1027,4 +1021,28 @@ hr {
     .psp {
         display: none;
     }
+}
+
+/* Y2K objects standing in the side columns: a PS2, a CRT and a server
+   (static/images/desk/, credits in its CREDITS.txt) */
+.sidebar-objects {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.sidebar-objects img {
+    display: block;
+    height: auto;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* the side columns' pictures share one hover: no transition, like the
+   PSP, they just snap bigger and tilt */
+.announcement-link:hover,
+.agustin-image:hover,
+.pinup-mini:hover,
+.sidebar-objects img:hover {
+    transform: rotate(-3deg) scale(1.05);
 }

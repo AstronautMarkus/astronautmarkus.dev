@@ -1,0 +1,14 @@
+Y2K objects in the side columns (DefaultLayout, .sidebar-objects)
+-----------------------------------------------------------------
+Modifications for all: transparent edges trimmed, resized, saved as WebP.
+
+ps2-fat.webp     "PS2-Fat-Console-Set.png" by Evan-Amos, public domain,
+                 https://commons.wikimedia.org/wiki/File:PS2-Fat-Console-Set.png
+
+crt-monitor.webp   objects_32.png
+hp-server.webp     objects_78.png
+                 from the Frutiger Aero Archive's "Objects" PNG resources,
+                 https://frutigeraeroarchive.org/resources/objects
+                 The archive collects them from old ads and product renders;
+                 no license is stated and the products and logos belong to
+                 their makers.

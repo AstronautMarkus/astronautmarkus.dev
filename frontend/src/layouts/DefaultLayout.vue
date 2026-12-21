@@ -94,6 +94,7 @@ const onMenuClick = (event: MouseEvent): void => {
 }
 
 const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
+
 </script>
 
 <template>
@@ -172,6 +173,10 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
 
         <img :src="staticUrl('images/announces/agustin.webp')" class="agustin-image" alt="Agustín" />
 
+        <div class="sidebar-objects" aria-hidden="true">
+          <img :src="staticUrl('images/desk/ps2-fat.webp')" alt="" width="150" height="183" loading="lazy" />
+        </div>
+
         <button type="button" class="sound-button" @mouseenter="sfx('12.mp3')" @click="soundOn = !soundOn; sfx('13.mp3')">
           <img :src="icon(soundOn ? 'sound.svg' : 'sound_mute.svg')" alt="" class="nav-icon" />{{
             $t(soundOn ? 'layout.soundOn' : 'layout.soundOff')
@@ -212,6 +217,11 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
         </div>
 
         <PinupWidget />
+
+        <div class="sidebar-objects" aria-hidden="true">
+          <img :src="staticUrl('images/desk/crt-monitor.webp')" alt="" width="120" height="127" loading="lazy" />
+          <img :src="staticUrl('images/desk/hp-server.webp')" alt="" width="72" height="100" loading="lazy" />
+        </div>
       </aside>
     </div>
 
