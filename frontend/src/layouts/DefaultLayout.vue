@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The site shell, a copy of backend/app/templates/base/base.html: top strip,
+// The site shell (once templates/base/base.html): top strip,
 // banner, main nav, explore sidebar, content, projects sidebar and footer.
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'

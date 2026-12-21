@@ -216,33 +216,19 @@ def create_app():
 	app.jinja_env.globals['t'] = translate
 
 	# ── Template globals ──────────────────────────────────────────
-	def _cv_url():
-		from app.models.models import CvFile
-		cv = (
-			CvFile.query
-			.filter_by(language=get_current_language())
-			.order_by(CvFile.uploaded_at.desc())
-			.first()
-		)
-		return url_for('main.cv') if cv else None
-
+	# No database queries here: they run for every template, the 500 page included.
 	@app.context_processor
 	def inject_globals():
-		from app.routes.main.workshop import pinup_of_month
-
 		def icon(name):
 			return url_for('static', filename=f'images/icons/{name}')
 
 		return {
-			'current_year': datetime.now().year,
 			'current_lang': get_current_language(),
 			'icon': icon,
+			# spa/head.html (the SPA and /agustin)
 			'banner_url': static_url(f'images/{BANNER_IMAGE}'),
 			'background_url': static_url(f'images/{BACKGROUND_IMAGE}'),
 			'storage_url': storage_url,
-			'cv_url': _cv_url(),
-			# this month's hardware pin-up, for the sidebar calendar
-			'pinup': pinup_of_month(),
 		}
 
 	# ── Error handlers ────────────────────────────────────────────
@@ -269,7 +255,7 @@ def create_app():
 
 	@app.errorhandler(500)
 	def internal_server_error(e):
-		# The failed request may have left the session mid-transaction; the 500 page queries the DB (cv_url).
+		# The failed request may have left the session mid-transaction: roll back before anything else uses it.
 		db.session.rollback()
 		if is_api_request():
 			return api_error('Internal server error.', 500)

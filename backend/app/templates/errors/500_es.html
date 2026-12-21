@@ -1,47 +1,66 @@
-{% extends "base/base.html" %}
+<!DOCTYPE html>
+{#- La página 500 en español; 500.html es la versión en inglés. A Y2K blue screen (css/y2k.css), outside the Vue
+    app and with no database queries, so it still renders when whatever broke the request is still broken. -#}
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>500 - Error interno del servidor | AstronautMarkus.Dev</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/y2k.css') }}">
+</head>
+<body class="y2k-error">
+<div class="page">
+    <div class="tape" aria-hidden="true"></div>
 
-{% block title %}500 - Error Interno del Servidor{% endblock %}
-{% block description %}Error interno del servidor — AstronautMarkus.dev{% endblock %}
-{% block robots %}noindex, follow{% endblock %}
+    <span class="burst burst--left" aria-hidden="true">¡UPS!</span>
+    <span class="burst burst--right" aria-hidden="true">¡SE<br>QUEMÓ!</span>
+    <span class="burst burst--bottom" aria-hidden="true">¿ERROR<br>404?<br>¡NO, 500!</span>
 
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/errors.css') }}">
-{% endblock %}
-
-{% block content %}
-{#- Same dialog as the Vue 404 (frontend/src/views/NotFoundView.vue), in red. -#}
-<section class="nf" aria-labelledby="nf-title">
-    <div class="nf-titlebar">
-        <img src="{{ icon('computer_error.svg') }}" alt="" class="nav-icon">
-        <span>Error 500</span>
-        <span class="nf-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="hero">
+        <img src="{{ url_for('static', filename='images/masthead/tux.webp') }}" alt="" width="97" height="84">
+        <p class="wordart wordart--fire" aria-hidden="true">500</p>
+        <img src="{{ url_for('static', filename='images/masthead/murasa.webp') }}" alt="" width="62" height="84">
     </div>
+    <h1 class="shout">&#9888; ERROR INTERNO DEL SERVIDOR &#9888;</h1>
+    <p class="ticker"><span>*** Houston, tenemos un problema *** El servidor se tropezó con un cable *** No eres tú, soy yo *** La tripulación ya fue notificada ***</span></p>
+    <hr class="rainbow">
 
-    <div class="nf-sky nf-sky--danger">
-        <div class="nf-hero" aria-hidden="true">
-            <img src="{{ url_for('static', filename='images/tux-240.webp') }}" alt="" class="nf-tux nf-tux--down" width="120" height="120">
-            <span class="nf-code nf-code--danger">500</span>
+    <section class="win win--wide" aria-labelledby="error-title">
+        <div class="win-title">
+            <img src="{{ icon('computer_error.svg') }}" alt="">
+            <span id="error-title">AstronautMarkus.exe</span>
+            <i class="win-x" aria-hidden="true">x</i>
         </div>
-
-        <h1 id="nf-title" class="nf-title nf-title--danger">Error Interno del Servidor</h1>
-        <p class="nf-lead">Houston, tenemos un problema mayor. Algo falló de nuestro lado, no del tuyo. La tripulación ya fue notificada y está revisando el problema.</p>
-
-        <p class="nf-path">Intentaste acceder a: <code>{{ request.path }}</code></p>
-
-        <div class="nf-actions">
-            <a href="{{ request.full_path.rstrip('?') }}" class="aero-btn">&#x21bb; Reintentar</a>
-            <a href="{{ url_for('main.home') }}" class="aero-btn"><img src="{{ icon('house.svg') }}" alt="" class="nav-icon">Volver al Inicio</a>
-            <a href="{{ url_for('contact.contact') }}" class="aero-btn"><img src="{{ icon('email.svg') }}" alt="" class="nav-icon">Contáctame</a>
+        <div class="win-body">
+            <div class="win-msg">
+                <img src="{{ icon('computer_error.svg') }}" alt="">
+                <div>
+                    <p class="bsod">Se ha producido una excepción fatal 500 en <code>{{ request.path }}</code>. La solicitud actual será terminada.</p>
+                    <ul class="steps">
+                        <li>Presiona <b>Reintentar</b>: muchas veces es un tropiezo puntual.</li>
+                        <li>Presiona <b>Inicio</b> para volver: el resto del sitio quizás funcione.</li>
+                        <li>¿Sigue roto? Avísale al webmaster en <b>Contacto</b>.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="win-actions">
+                <a href="{{ request.full_path.rstrip('?') }}" class="btn98"><img src="{{ icon('arrow_refresh.svg') }}" alt="">Reintentar</a>
+                <a href="{{ url_for('main.home') }}" class="btn98"><img src="{{ icon('house.svg') }}" alt="">Inicio</a>
+                <a href="{{ url_for('contact.contact') }}" class="btn98"><img src="{{ icon('email.svg') }}" alt="">Contacto</a>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <div class="nf-suggest">
-        <p class="nf-suggest-title">Mientras tanto</p>
-        <ul class="nf-steps">
-            <li>Espera unos segundos y vuelve a intentarlo: muchas veces es un tropiezo puntual.</li>
-            <li>Si sigue pasando, el resto del sitio puede que funcione: vuelve al inicio.</li>
-            <li>¿Sigue roto? Avísame desde la página de contacto.</li>
-        </ul>
-    </div>
-</section>
-{% endblock %}
+    <footer class="footer">
+        <p class="cursor">Presione cualquier tecla para continuar </p>
+        <div class="badges">
+            <img src="{{ url_for('static', filename='images/buttons/best-1024.gif') }}" alt="Se ve mejor a 1024x768">
+            <img src="{{ url_for('static', filename='images/buttons/apache.gif') }}" alt="Powered by Apache">
+            <img src="{{ url_for('static', filename='images/buttons/coffee.gif') }}" alt="Funciona con café">
+        </div>
+    </footer>
+</div>
+</body>
+</html>

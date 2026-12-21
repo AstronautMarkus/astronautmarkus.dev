@@ -95,7 +95,7 @@
     --scroll-track: #0c0f0d;
 
     /* surfaces and art */
-    /* --scene-photo (the backdrop photo) is set in base.html from
+    /* --scene-photo (the backdrop photo) is set in spa/head.html and App.vue from
        BACKGROUND_IMAGE in app/__init__.py, under static/images/ like the banner */
     /* not `fixed`: background-attachment: fixed repaints the whole box on
        every scroll frame. The page backdrop pins its own layer instead

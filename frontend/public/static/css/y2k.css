@@ -1,0 +1,342 @@
+/* ── /auth/login and the 500 page: a chaotic Y2K home page ─────────────
+   Pages of their own (templates/auth/login*.html, errors/500*.html),
+   outside the Vue app, like /agustin: a CSS starfield, construction tape,
+   a WordArt title, Windows 98 dialogs, "NEW!" starbursts, an LED strip,
+   88x31 buttons and Comic Sans. No images are needed for the page to work,
+   so the 500 page still holds up when the rest of the site does not.
+   Nothing moves: the chaos is all layout. */
+
+html { scrollbar-color: #ff00cc #1a0033; }
+
+::selection { background: #ff00cc; color: #ffff00; }
+
+a { color: #00ffff; }
+a:visited { color: #ff99ff; }
+a:hover { color: #ffff00; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #ffffff;
+    font: 16px 'Times New Roman', Times, serif;
+    /* a tiled starfield, no image */
+    background-color: #0a0020;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1px 1px at 140px 80px, #ffff99, transparent),
+        radial-gradient(2px 2px at 90px 160px, #ffffff, transparent),
+        radial-gradient(1px 1px at 180px 190px, #99ffff, transparent),
+        radial-gradient(1px 1px at 60px 110px, #ff99ff, transparent),
+        radial-gradient(ellipse at top, #3a0066, transparent 60%);
+    background-size: 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 100% 100%;
+}
+
+body.y2k-error {
+    /* the 500 page: a blue-screen sky */
+    background-color: #0000aa;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 90px 160px, #aaaaff, transparent),
+        radial-gradient(1px 1px at 160px 70px, #ffffff, transparent),
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+    background-size: 200px 200px, 200px 200px, 200px 200px, 100% 3px;
+}
+
+.page {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 16px 28px;
+}
+
+/* ── chrome ─────────────────────────────────────────────────────────── */
+
+.tape {
+    height: 18px;
+    margin: 0 -16px;
+    background: repeating-linear-gradient(-45deg, #ffd400 0 16px, #111111 16px 32px);
+    box-shadow: 0 2px 0 #000000;
+}
+
+.langs {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin: 8px 0 0;
+}
+
+.langs a,
+.langs b,
+.btn98 {
+    padding: 3px 12px;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    background: #c0c0c0;
+    color: #000000;
+    font: 12px Tahoma, Verdana, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.langs a:hover,
+.btn98:hover { background: #d4d0c8; color: #000000; }
+
+.langs b,
+.btn98:active {
+    border-color: #404040 #ffffff #ffffff #404040;
+    background: #e0e0e0;
+}
+
+.langs b { font-weight: bold; }
+
+.btn98 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 16px;
+    font-size: 13px;
+}
+
+.btn98:visited { color: #000000; }
+
+.btn98 img { width: 16px; height: 16px; }
+
+/* ── title ──────────────────────────────────────────────────────────── */
+
+.hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px 0 0;
+}
+
+.hero img {
+    height: 84px;
+    width: auto;
+    filter: drop-shadow(3px 3px 0 #000000);
+}
+
+/* WordArt: a rainbow fill, a black outline and a hard shadow, tilted back */
+.wordart {
+    margin: 0;
+    font: bold 58px/1 'Comic Sans MS', 'Chalkboard SE', cursive;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #ff0000, #ff9900 20%, #ffff00 40%, #00ff66 60%, #00ccff 80%, #cc00ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1.5px #000000;
+    filter: drop-shadow(4px 4px 0 #000000);
+    transform: perspective(300px) rotateX(12deg);
+}
+
+.wordart--fire {
+    font-size: 110px;
+    background: linear-gradient(180deg, #ffff66, #ffcc00 35%, #ff6600 65%, #cc0000);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.shout {
+    margin: 10px 0 0;
+    text-align: center;
+    color: #ffff00;
+    font: bold 18px 'Comic Sans MS', 'Chalkboard SE', cursive;
+    text-shadow: 2px 2px 0 #ff0000;
+}
+
+.ticker {
+    overflow: hidden;
+    margin: 14px auto 0;
+    padding: 4px 0;
+    border: 2px solid;
+    border-color: #404040 #ffffff #ffffff #404040;
+    background: #000000;
+    color: #39ff14;
+    font: bold 15px 'Courier New', Courier, monospace;
+    text-shadow: 0 0 4px rgba(57, 255, 20, 0.8);
+    text-align: center;
+}
+
+/* "NEW!" stickers slapped on the page */
+.burst {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    background: #ff0033;
+    color: #ffff00;
+    font: bold 13px/1.1 'Comic Sans MS', 'Chalkboard SE', cursive;
+    text-align: center;
+    text-shadow: 1px 1px 0 #000000;
+    clip-path: polygon(50% 0%, 59.3% 15.2%, 75% 6.7%, 75.5% 24.5%, 93.3% 25%, 84.8% 40.7%, 100% 50%, 84.8% 59.3%, 93.3% 75%, 75.5% 75.5%, 75% 93.3%, 59.3% 84.8%, 50% 100%, 40.7% 84.8%, 25% 93.3%, 24.5% 75.5%, 6.7% 75%, 15.2% 59.3%, 0% 50%, 15.2% 40.7%, 6.7% 25%, 24.5% 24.5%, 25% 6.7%, 40.7% 15.2%);
+    pointer-events: none;
+}
+
+.burst--left { top: 70px; left: -6px; transform: rotate(-16deg); }
+.burst--right { top: 250px; right: -10px; background: #00cc66; transform: rotate(14deg); }
+.burst--bottom { top: 470px; left: 4%; background: #ffcc00; color: #cc0000; transform: rotate(-8deg); }
+
+/* a rainbow rule, the 1999 <hr> */
+.rainbow {
+    height: 6px;
+    margin: 16px 0 0;
+    border: 0;
+    background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff66, #00ccff, #cc00ff, #ff0000);
+}
+
+/* ── Windows 98 dialog ──────────────────────────────────────────────── */
+
+.win {
+    max-width: 420px;
+    margin: 26px auto 0;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    background: #c0c0c0;
+    color: #000000;
+    font: 13px Tahoma, Verdana, sans-serif;
+    box-shadow: 1px 1px 0 #000000, 8px 8px 0 rgba(0, 0, 0, 0.55);
+    transform: rotate(-1.2deg);
+}
+
+.win--wide { max-width: 560px; }
+
+.win-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px 3px 6px;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.win-title img { width: 16px; height: 16px; }
+
+.win-title span { flex: 1; }
+
+.win-x {
+    width: 16px;
+    height: 14px;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    background: #c0c0c0;
+    color: #000000;
+    font: bold 10px/10px Tahoma, sans-serif;
+    text-align: center;
+}
+
+.win-body { padding: 16px 18px 18px; }
+
+.win-body p { margin: 0 0 12px; line-height: 1.45; }
+
+.win-msg {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.win-msg > img { width: 40px; height: 40px; flex: none; }
+
+.field { margin: 0 0 12px; }
+
+.field label {
+    display: block;
+    margin: 0 0 4px;
+}
+
+.field label::first-letter { text-decoration: underline; }
+
+.field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4px 6px;
+    border: 2px solid;
+    border-color: #404040 #ffffff #ffffff #404040;
+    background: #ffffff;
+    color: #000000;
+    font: 14px Tahoma, Verdana, sans-serif;
+}
+
+.field input:focus {
+    outline: 1px dotted #000000;
+    outline-offset: 2px;
+}
+
+.win-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.alert {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 14px;
+    padding: 6px 8px;
+    border: 2px solid #000000;
+    background: #ffff99;
+    color: #990000;
+    font-weight: bold;
+}
+
+.alert--notice { color: #000066; }
+
+.alert img { width: 18px; height: 18px; }
+
+.bsod {
+    margin: 0 0 12px;
+    padding: 8px 10px;
+    background: #0000aa;
+    color: #ffffff;
+    font: 13px/1.5 'Courier New', Courier, monospace;
+}
+
+.bsod code { color: #ffff00; word-break: break-all; }
+
+.steps { margin: 0 0 14px; padding-left: 18px; line-height: 1.5; }
+
+/* ── footer ─────────────────────────────────────────────────────────── */
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    font: 13px 'Comic Sans MS', 'Chalkboard SE', cursive;
+}
+
+.footer p { margin: 8px 0; }
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.badges img { width: 88px; height: 31px; image-rendering: pixelated; }
+
+.counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.counter img { height: 28px; width: auto; }
+
+.cursor::after { content: '_'; }
+
+@media (max-width: 560px) {
+    .wordart { font-size: 40px; }
+    .wordart--fire { font-size: 80px; }
+    .hero img { height: 56px; }
+    .burst { width: 76px; height: 76px; font-size: 11px; }
+    .burst--right { top: 200px; }
+    .burst--bottom { display: none; }
+}
+

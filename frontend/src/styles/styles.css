@@ -886,7 +886,7 @@ hr {
     }
 }
 
-/* ── Sidebar: this month's workshop calendar page (main/_pinup_widget.html) ── */
+/* ── Sidebar: this month's workshop calendar page (DefaultLayout.vue) ── */
 .pinup-mini {
     position: relative;
     display: block;

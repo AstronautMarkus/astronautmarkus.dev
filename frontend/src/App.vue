@@ -3,7 +3,7 @@ import { watchEffect } from 'vue'
 import { useSite } from '@/composables/useSite'
 
 // tokens.css builds the page backdrop and banner from these two variables;
-// base.html set them in a <style> on :root, so they go on <html> here too.
+// spa/head.html sets them in a <style> on :root, so they go on <html> here too.
 const site = useSite()
 watchEffect(() => {
   const s = site.data.value

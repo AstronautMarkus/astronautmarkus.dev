@@ -1,55 +1,79 @@
-{% extends "base/base.html" %}
+<!DOCTYPE html>
+{#- /auth/login in English; login_es.html is the Spanish one. A Y2K page of its own (css/y2k.css), outside the Vue app. -#}
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | AstronautMarkus.Dev</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/y2k.css') }}">
+</head>
+<body>
+<div class="page">
+    <div class="tape" aria-hidden="true"></div>
+    <p class="langs"><b>English</b> <a href="/lang/es?next={{ request.path }}">Español</a></p>
 
-{% block title %}Login{% endblock %}
-{% block description %}Admin sign-in for AstronautMarkus.dev.{% endblock %}
-{% block robots %}noindex, nofollow{% endblock %}
+    <span class="burst burst--left" aria-hidden="true">TOP<br>SECRET!</span>
+    <span class="burst burst--right" aria-hidden="true">NO<br>ENTRY!</span>
+    <span class="burst burst--bottom" aria-hidden="true">HOT<br>STUFF!</span>
 
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
-{% endblock %}
+    <div class="hero">
+        <img src="{{ url_for('static', filename='images/masthead/tux.webp') }}" alt="" width="97" height="84">
+        <h1 class="wordart">ADMIN ZONE</h1>
+        <img src="{{ url_for('static', filename='images/masthead/murasa.webp') }}" alt="" width="62" height="84">
+    </div>
+    <p class="shout">&#9888; RESTRICTED AREA &#9888;</p>
+    <p class="ticker"><span>*** Authorized personnel only *** Intruders will be reported to Agustín the cat *** Welcome back, webmaster! ***</span></p>
+    <hr class="rainbow">
 
-{% block content %}
-<div id="login-wrap">
-    <section class="welcome-card">
-        <div class="card-header login-banner-title">
-            <img src="{{ icon('administrator.svg') }}" class="icon" alt="">
-            <img src="{{ icon('bullet_arrow_right.svg') }}" alt="" class="nav-icon"> Login
+    <section class="win" aria-labelledby="login-title">
+        <div class="win-title">
+            <img src="{{ icon('administrator.svg') }}" alt="">
+            <span id="login-title">login.exe</span>
+            <i class="win-x" aria-hidden="true">x</i>
         </div>
-        <div class="login-card-body">
-            <p class="login-subtitle">
-                Restricted area. Sign in with your admin credentials to continue.
-            </p>
+        <div class="win-body">
+            <p>Type your webmaster name and password to enter the control panel.</p>
 
             {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
             {% set category, message = messages[0] %}
-            <p class="login-error{% if category != 'error' %} login-notice{% endif %}">
-                {% if category == 'error' %}
-                Invalid username or password.
-                {% else %}
-                You must be logged in to access this page.
-                {% endif %}
+            <p class="alert{% if category != 'error' %} alert--notice{% endif %}" role="alert">
+                <img src="{{ icon('warning.svg') }}" alt="">
+                {% if category == 'error' %}Invalid username or password.{% else %}You must be logged in to access this page.{% endif %}
             </p>
             {% endif %}
             {% endwith %}
 
-            <form method="POST" action="{{ url_for('auth.login') }}">
-                <div class="form-group">
+            <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next')) }}">
+                <div class="field">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" autocomplete="username"
-                        placeholder="Enter your username"
-                        required>
+                    <input type="text" id="username" name="username" autocomplete="username" required autofocus>
                 </div>
-                <div class="form-group">
+                <div class="field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password"
-                        placeholder="Enter your password"
-                        required>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
                 </div>
-                <button type="submit" class="login-btn">Sign In</button>
+                <div class="win-actions">
+                    <button type="submit" class="btn98">OK</button>
+                    <a href="{{ url_for('main.home') }}" class="btn98">Cancel</a>
+                </div>
             </form>
         </div>
     </section>
+
+    <footer class="footer">
+        <p>Not the webmaster? <a href="{{ url_for('main.home') }}">Go back to AstronautMarkus.dev</a></p>
+        <p class="counter">You are visitor <img src="{{ url_for('utils.visitor_counter') }}" alt=""></p>
+        <div class="badges">
+            <img src="{{ url_for('static', filename='images/buttons/best-1024.gif') }}" alt="Best viewed at 1024x768">
+            <img src="{{ url_for('static', filename='images/buttons/linux-now.gif') }}" alt="Linux Now!">
+            <img src="{{ url_for('static', filename='images/buttons/debian.gif') }}" alt="Powered by Debian">
+            <img src="{{ url_for('static', filename='images/buttons/coffee.gif') }}" alt="Fueled by coffee">
+        </div>
+        <p>Best viewed with Netscape Navigator 4.0 at 800x600 &middot; Under construction since 1999</p>
+    </footer>
 </div>
-{% endblock %}
+</body>
+</html>

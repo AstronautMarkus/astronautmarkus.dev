@@ -1,7 +1,7 @@
 """Sensual Things: a workshop wall calendar where every month stars a piece of hardware.
 
 MONTHS holds one sensual thing per month; the right sidebar shows the current
-one (see pinup_of_month, used in app/__init__.py) and /calendar shows the
+one (see pinup_of_month, used by /api/v1/site) and /calendar shows the
 whole wall calendar. Photos live in
 static/images/sensual_stuff/MM.webp: real photos from Wikimedia Commons, resized to
 900 px and converted to WebP, each credited below as its license asks.

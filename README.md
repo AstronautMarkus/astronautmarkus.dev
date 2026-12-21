@@ -36,7 +36,7 @@ Public site:
 - MySpace-style profile page
 - Beercat project page
 - Extras: PDF generator, QR generator (client-side only, nothing stored or proxied), embeddable SVG widget cards
-- One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `frontend/public/static/css/tokens.css` and `styles.css`
+- One look: dark Frutiger Aero (black glass, glossy buttons, red, green and blue accents over a background photo), defined in `frontend/src/styles/tokens.css` and `styles.css`
 - Localized 404 / 500 pages, SEO meta tags, Open Graph, sitemap and robots.txt
 
 Admin panel:
