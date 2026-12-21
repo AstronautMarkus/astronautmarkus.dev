@@ -10,58 +10,65 @@
 </head>
 <body>
 <div class="page">
-    <p class="langs"><a href="/lang/en?next=/agustin">English</a> | <b>Español</b></p>
+    <p class="langs"><a href="/lang/en?next=/agustin">English</a> <b>Español</b></p>
 
     <h1 class="title">
-        <img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">Agustin<img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">
+        <img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">Agustín<img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">
     </h1>
-    <p class="marquee"><span>~*~ ¡Bienvenid@s a la página de Agustin! ~*~ Miau miau ~*~ Gracias por tu visita ~*~</span></p>
+    <p class="marquee"><span>Mi gato, el gato "BeerCat", la leyenda viviente: Agustín</span></p>
     <hr class="pebbles">
 
     <div class="intro">
         <ul class="menu">
-            <li><a href="#quien">¿Quién es Agustin?</a></li>
+            <li><a href="#quien">¿Quién es Agustín?</a></li>
             <li><a href="#historia">Su historia</a></li>
-            <li><a href="#manias">Sus mañas</a></li>
+            <li><a href="#accidente">Su primer accidente</a></li>
+            <li><a href="#destierro">El destierro de la casa</a></li>
             <li><a href="#fotos">Fotos</a></li>
             <li><a href="/guestbook">Firma mi libro de visitas</a></li>
             <li><a href="/">Volver a AstronautMarkus.dev</a></li>
         </ul>
         <figure class="hero">
-            <img src="{{ url_for('static', filename='images/announces/agustin.webp') }}" alt="Agustin" width="200" height="200">
+            <img src="{{ url_for('static', filename='images/announces/agustin.webp') }}" alt="Agustín" width="200" height="200">
             <figcaption>Miau~ ¡aquí estoy!</figcaption>
         </figure>
     </div>
 
     <hr class="pebbles">
 
-    {#- Los [corchetes] son para reemplazar con la historia real de Agustin. -#}
     <div class="box" id="quien">
-        <h2>¿Quién es Agustin?</h2>
+        <h2>¿Quién es Agustín?</h2>
         <table class="facts">
-            <tr><th scope="row">Nombre</th><td>Agustin</td></tr>
+            <tr><th scope="row">Nombre</th><td>Agustín "Ratón Cola"</td></tr>
             <tr><th scope="row">Especie</th><td>Gato</td></tr>
-            <tr><th scope="row">Color</th><td>Gris</td></tr>
-            <tr><th scope="row">Edad</th><td>[¿?]</td></tr>
-            <tr><th scope="row">Comida favorita</th><td>[¿?]</td></tr>
-            <tr><th scope="row">Pasatiempo</th><td>Dormir</td></tr>
+            <tr><th scope="row">Color</th><td>Gris, con pecho y patas blancas, y cola rayada</td></tr>
+            <tr><th scope="row">Edad</th><td><span id="agustin-age"></span> años</td></tr>
+            <tr><th scope="row">Comida favorita</th><td>Lentejas, carne y atún</td></tr>
+            <tr><th scope="row">Pasatiempo</th><td>Dormir y sentarse en mis cosas (o en mis piernas)</td></tr>
         </table>
     </div>
 
     <div class="box" id="historia">
         <h2>Su historia</h2>
-        <p>[Cómo llegó Agustin a la casa: dónde lo encontraste, qué edad tenía, cómo fue el primer día.]</p>
-        <p>[Por qué se llama Agustin.]</p>
-        <p>[Lo que lo hace único.]</p>
+        <p>Todo comenzó alrededor de noviembre de 2017. En ese tiempo teníamos una gatita, digámosle "Negrita". Nos habíamos mudado a otra casa en el mismo sector y fue una semana pesada; un día, ya en la casa nueva, ella se perdió y no la volvimos a ver nunca más. Fue un momento triste y nos quedamos sin ninguna mascota.</p>
+        <p>Un día apareció en Facebook un anuncio de adopción de gatitos en el mismo sector donde vivíamos. Fue a verlos mi madre (yo no estaba), y ahí se encontró con un gatito gris, de pecho y patas blancas y cola rayada. Era muy pequeño y estaba muy asustado. Mi madre lo llevó a la casa, y así comenzó nuestra historia con Agustín.</p>
+        <p>Al principio no tenía nombre. De la nada, a mi hermana se le ocurrió "Agustín" y, como no me tomaban mucho en cuenta, me ignoraron y quedó así: Agustín. Con el tiempo llegó otra gata, una negra, y de alguna manera mi hermana se quedó con ella y yo con Agustín. El resto es historia.</p>
+        <p>Este gato es el único que está contigo en las buenas y en las malas, el único que te acompaña cuando estás triste y el único que te hace compañía cuando estás solo. Es un gato muy especial y lo quiero mucho.</p>
     </div>
 
-    <div class="box" id="manias">
-        <h2>Sus mañas</h2>
-        <ul class="paws">
-            <li>[Dónde le gusta dormir]</li>
-            <li>[A qué hora pide comida]</li>
-            <li>[Qué bota de la mesa]</li>
-        </ul>
+    <div class="box" id="accidente">
+        <h2>Su primer accidente</h2>
+        <p>Una vez, en época de celo, salió a la calle y se perdió durante varios días. Afortunadamente, lo encontramos y lo trajimos de vuelta a la casa.</p>
+        <p>En esos días tuvo un accidente: se cayó desde cierta altura, se golpeó una mejilla y se fracturó el hueso.</p>
+        <p>Necesitó una cirugía para reparar el daño, pero con el tiempo se recuperó sin secuelas.</p>
+    </div>
+
+    <div class="box" id="destierro">
+        <h2>El destierro de la casa</h2>
+        <p>En esa misma época de celo, este cabrón empezó a causar problemas en la casa.</p>
+        <p>Se subía a la mesa, "marcaba territorio" orinando en los sillones y en otros lugares indebidos, e incluso fue tan, pero tan hábil, que aprendió a destapar las ollas de la cocina.</p>
+        <p>Así que mi madre decidió que ya no podía vivir dentro de la casa y lo desterró a la terraza. Desde entonces vivió ahí, sin permiso para entrar.</p>
+        <p>Hasta que... en 2026 lo rescaté del destierro, y ahora vive conmigo.</p>
     </div>
 
     <div class="box" id="fotos">
@@ -69,8 +76,8 @@
         {#- Fotos en frontend/public/static/images/agustin/. Cuando haya, cambia el aviso por:
         <div class="gallery">
             <figure>
-                <a href="{{ url_for('static', filename='images/agustin/foto.jpg') }}"><img src="{{ url_for('static', filename='images/agustin/foto.jpg') }}" alt="Agustin de bebé" loading="lazy"></a>
-                <figcaption>Agustin de bebé</figcaption>
+                <a href="{{ url_for('static', filename='images/agustin/foto.jpg') }}"><img src="{{ url_for('static', filename='images/agustin/foto.jpg') }}" alt="Agustín de bebé" loading="lazy"></a>
+                <figcaption>Agustín de bebé</figcaption>
             </figure>
         </div>
         -#}
@@ -85,5 +92,18 @@
         <p>Hecha con cariño y Bloc de notas · <a href="/">AstronautMarkus.dev</a></p>
     </footer>
 </div>
+
+<script>
+
+    const today = new Date();
+    const agustin_year = 2017;
+    const agustin_month = 11;
+
+    // getMonth() counts from 0 (November is 10)
+    const agustin_age = today.getFullYear() - agustin_year - (today.getMonth() + 1 < agustin_month ? 1 : 0);
+
+    document.getElementById('agustin-age').textContent = agustin_age;
+
+</script>
 </body>
 </html>

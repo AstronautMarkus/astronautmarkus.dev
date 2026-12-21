@@ -10,58 +10,65 @@
 </head>
 <body>
 <div class="page">
-    <p class="langs"><b>English</b> | <a href="/lang/es?next=/agustin">Español</a></p>
+    <p class="langs"><b>English</b> <a href="/lang/es?next=/agustin">Español</a></p>
 
     <h1 class="title">
-        <img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">Agustin<img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">
+        <img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">Agustín<img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">
     </h1>
-    <p class="marquee"><span>~*~ Welcome to Agustin's home page! ~*~ Meow meow ~*~ Thanks for visiting ~*~</span></p>
+    <p class="marquee"><span>My cat, the "BeerCat" cat, the living legend: Agustín</span></p>
     <hr class="pebbles">
 
     <div class="intro">
         <ul class="menu">
-            <li><a href="#quien">Who is Agustin?</a></li>
+            <li><a href="#quien">Who is Agustín?</a></li>
             <li><a href="#historia">His story</a></li>
-            <li><a href="#manias">His quirks</a></li>
+            <li><a href="#accidente">His first accident</a></li>
+            <li><a href="#destierro">Banished from the house</a></li>
             <li><a href="#fotos">Photos</a></li>
             <li><a href="/guestbook">Sign my guestbook</a></li>
             <li><a href="/">Back to AstronautMarkus.dev</a></li>
         </ul>
         <figure class="hero">
-            <img src="{{ url_for('static', filename='images/announces/agustin.webp') }}" alt="Agustin" width="200" height="200">
+            <img src="{{ url_for('static', filename='images/announces/agustin.webp') }}" alt="Agustín" width="200" height="200">
             <figcaption>Meow~ here I am!</figcaption>
         </figure>
     </div>
 
     <hr class="pebbles">
 
-    {#- The [brackets] are placeholders for Agustin's real story. -#}
     <div class="box" id="quien">
-        <h2>Who is Agustin?</h2>
+        <h2>Who is Agustín?</h2>
         <table class="facts">
-            <tr><th scope="row">Name</th><td>Agustin</td></tr>
+            <tr><th scope="row">Name</th><td>Agustín "Ratón Cola" (Mouse Tail)</td></tr>
             <tr><th scope="row">Species</th><td>Cat</td></tr>
-            <tr><th scope="row">Color</th><td>Grey</td></tr>
-            <tr><th scope="row">Age</th><td>[?]</td></tr>
-            <tr><th scope="row">Favorite food</th><td>[?]</td></tr>
-            <tr><th scope="row">Hobby</th><td>Sleeping</td></tr>
+            <tr><th scope="row">Color</th><td>Grey, with a white chest and paws, and a striped tail</td></tr>
+            <tr><th scope="row">Age</th><td><span id="agustin-age"></span> years</td></tr>
+            <tr><th scope="row">Favorite food</th><td>Lentils, meat and tuna</td></tr>
+            <tr><th scope="row">Hobby</th><td>Sleeping and sitting on my stuff (or on my lap)</td></tr>
         </table>
     </div>
 
     <div class="box" id="historia">
         <h2>His story</h2>
-        <p>[How Agustin came home: where you found him, how old he was, what the first day was like.]</p>
-        <p>[Why his name is Agustin.]</p>
-        <p>[What makes him special.]</p>
+        <p>It all started around November 2017. Back then we had a little cat, let's call her "Negrita". We had just moved to another house in the same neighborhood and it was a rough week; one day, already in the new house, she got lost and we never saw her again. It was a sad time, and we were left without any pets.</p>
+        <p>One day an ad for kitten adoptions showed up on Facebook, in the same neighborhood where we lived. My mom went to see them (I wasn't there), and that's where she found a little grey kitten with a white chest and paws and a striped tail. He was very small and very scared. My mom brought him home, and that's how our story with Agustín began.</p>
+        <p>At first he had no name. Out of nowhere, my sister came up with "Agustín" and, since nobody really listened to me, they ignored me and it stuck: Agustín. Later on another cat arrived, a black one, and somehow my sister ended up with her and I ended up with Agustín. The rest is history.</p>
+        <p>This cat is the only one who's with you through thick and thin, the only one who stays by your side when you're sad and the only one who keeps you company when you're alone. He's a very special cat and I love him very much.</p>
     </div>
 
-    <div class="box" id="manias">
-        <h2>His quirks</h2>
-        <ul class="paws">
-            <li>[Where he likes to sleep]</li>
-            <li>[When he asks for food]</li>
-            <li>[What he knocks off the table]</li>
-        </ul>
+    <div class="box" id="accidente">
+        <h2>His first accident</h2>
+        <p>Once, during mating season, he went out into the street and was lost for several days. Fortunately, we found him and brought him back home.</p>
+        <p>Around that time he had an accident: he fell from a fair height, hit one cheek and broke the bone.</p>
+        <p>He needed surgery to repair the damage, but over time he recovered with no lasting effects.</p>
+    </div>
+
+    <div class="box" id="destierro">
+        <h2>Banished from the house</h2>
+        <p>During that same mating season, this little bastard started causing trouble at home.</p>
+        <p>He'd climb onto the table, "mark his territory" by peeing on the couches and other places he shouldn't, and he even got so, so clever that he learned to take the lids off the kitchen pots.</p>
+        <p>So my mom decided he couldn't live inside the house anymore and banished him to the terrace. From then on he lived out there, not allowed back in.</p>
+        <p>Until... in 2026 I rescued him from exile, and now he lives with me.</p>
     </div>
 
     <div class="box" id="fotos">
@@ -69,8 +76,8 @@
         {#- Photos go in frontend/public/static/images/agustin/. Once there are some, swap the notice for:
         <div class="gallery">
             <figure>
-                <a href="{{ url_for('static', filename='images/agustin/photo.jpg') }}"><img src="{{ url_for('static', filename='images/agustin/photo.jpg') }}" alt="Baby Agustin" loading="lazy"></a>
-                <figcaption>Baby Agustin</figcaption>
+                <a href="{{ url_for('static', filename='images/agustin/photo.jpg') }}"><img src="{{ url_for('static', filename='images/agustin/photo.jpg') }}" alt="Baby Agustín" loading="lazy"></a>
+                <figcaption>Baby Agustín</figcaption>
             </figure>
         </div>
         -#}
@@ -85,5 +92,18 @@
         <p>Made with love and Notepad · <a href="/">AstronautMarkus.dev</a></p>
     </footer>
 </div>
+
+<script>
+
+    const today = new Date();
+    const agustin_year = 2017;
+    const agustin_month = 11;
+
+    // getMonth() counts from 0 (November is 10)
+    const agustin_age = today.getFullYear() - agustin_year - (today.getMonth() + 1 < agustin_month ? 1 : 0);
+
+    document.getElementById('agustin-age').textContent = agustin_age;
+
+</script>
 </body>
 </html>

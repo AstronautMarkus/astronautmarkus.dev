@@ -49,7 +49,7 @@ export default {
     setup: 'Setup',
     videos: 'Videos',
     guestbook: 'Libro de Visitas',
-    agustin: 'Agustin (mi gato)',
+    agustin: 'Agustín (mi gato)',
     rss: 'RSS del Blog',
   },
   notFound: {

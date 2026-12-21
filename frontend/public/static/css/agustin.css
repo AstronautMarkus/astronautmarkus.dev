@@ -1,9 +1,18 @@
 /* ── /agustin: a 1999 home page (templates/main/agustin*.html) ─────────
    A page of its own, outside the site's layout and styles: the low-res
    sky wallpaper (images/agustin/sky.jpg, from frutigeraeroarchive.org),
-   800x600-era width, paw bullets, a pebble rule, Comic Sans headings and
-   the browser's own blue links. The only motion is the marquee, off with
-   reduced motion. */
+   800x600-era width, Windows 98 buttons, a WordArt title, an LED ticker,
+   paw bullets, a pebble rule and Comic Sans headings. Text always sits on
+   a solid panel: the sky goes from deep blue to white. The only motion is
+   the ticker, off with reduced motion. */
+
+html { scrollbar-color: #6f9fe0 #dbe9ff; }
+
+::selection { background: #3a7bd5; color: #ffffff; }
+
+a { color: #0000ee; }
+a:visited { color: #551a8b; }
+a:hover { color: #0099ff; }
 
 body {
     margin: 0;
@@ -28,9 +37,29 @@ body::before {
 }
 
 .langs {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
     margin: 0;
-    font: 12px Verdana, Geneva, sans-serif;
-    text-align: right;
+}
+
+.langs a,
+.langs b {
+    padding: 3px 10px;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    background: #c0c0c0;
+    color: #000000;
+    font: 11px Tahoma, Verdana, sans-serif;
+    text-decoration: none;
+}
+
+.langs a:hover { background: #d4d0c8; }
+
+.langs b {
+    border-color: #404040 #ffffff #ffffff #404040;
+    background: #e0e0e0;
+    font-weight: bold;
 }
 
 .title {
@@ -39,18 +68,24 @@ body::before {
     justify-content: center;
     gap: 10px;
     margin: 12px 0 0;
-    color: #1a5fb4;
-    font: bold 40px 'Comic Sans MS', 'Chalkboard SE', cursive;
-    text-shadow: 2px 2px 0 #ffffff;
+    color: #ffffff;
+    font: bold 44px 'Comic Sans MS', 'Chalkboard SE', cursive;
+    text-shadow:
+        -2px -2px 0 #1a3f8f, 2px -2px 0 #1a3f8f, -2px 2px 0 #1a3f8f, 2px 2px 0 #1a3f8f,
+        5px 5px 0 #6ec8ff;
 }
 
 .marquee {
     overflow: hidden;
     max-width: 480px;
-    margin: 10px auto 0;
-    color: #c2188a;
-    font: bold 14px 'Comic Sans MS', 'Chalkboard SE', cursive;
-    text-shadow: 1px 1px 0 #ffffff;
+    margin: 14px auto 0;
+    padding: 4px 0;
+    border: 2px solid;
+    border-color: #404040 #ffffff #ffffff #404040;
+    background: #000000;
+    color: #4fc8ff;
+    font: bold 15px 'Courier New', Courier, monospace;
+    text-shadow: 0 0 4px rgba(79, 200, 255, 0.8);
     white-space: nowrap;
 }
 
@@ -75,7 +110,7 @@ body::before {
     height: 14px;
     margin: 18px auto;
     border: 0;
-    background: radial-gradient(ellipse 9px 6px at 50% 50%, #e2ded8, #8a857e 75%, #4f4b46 95%, transparent 100%) 0 0 / 20px 14px repeat-x;
+    background: radial-gradient(ellipse 9px 6px at 50% 50%, #e2ded8, #8a857e 75%, #4f4b46 95%, transparent 100%) 0 0 / 20px 14px round;
 }
 
 .intro {
@@ -89,8 +124,8 @@ body::before {
 .menu {
     margin: 0;
     padding: 0;
-    border: 1px solid #9cb8d8;
-    background: rgba(255, 255, 255, 0.45);
+    border: 2px ridge #9cb8d8;
+    background: rgba(255, 255, 255, 0.85);
     list-style: none;
 }
 
@@ -102,11 +137,13 @@ body::before {
 
 .menu li:last-child { border-bottom: 0; }
 
+.menu li:hover { background-color: #dbe9ff; }
+
 .hero {
     margin: 0;
     padding: 6px;
-    border: 1px solid #9cb8d8;
-    background: rgba(255, 255, 255, 0.45);
+    border: 2px ridge #9cb8d8;
+    background: rgba(255, 255, 255, 0.85);
     text-align: center;
 }
 
@@ -118,10 +155,9 @@ body::before {
 
 .hero figcaption {
     margin-top: 8px;
-    color: #e00000;
+    color: #1a4fa0;
     font-size: 22px;
     font-weight: bold;
-    text-shadow: 1px 1px 0 #ffffff;
 }
 
 .box {
@@ -133,7 +169,9 @@ body::before {
 }
 
 .box h2 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 2px dotted #9cb8d8;
     color: #1a4fa0;
     font: bold 20px 'Comic Sans MS', 'Chalkboard SE', cursive;
 }
@@ -153,7 +191,7 @@ body::before {
     text-align: left;
 }
 
-.facts th { background: #ffffcc; }
+.facts th { background: #dbe9ff; }
 
 .paws {
     margin: 0;
@@ -189,6 +227,11 @@ body::before {
 }
 
 footer {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    border: 2px ridge #9cb8d8;
+    background: rgba(255, 255, 255, 0.85);
     color: #000080;
     font: 11px Verdana, Geneva, sans-serif;
     text-align: center;

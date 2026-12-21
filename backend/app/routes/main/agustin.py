@@ -10,10 +10,10 @@ def agustin():
     """Agustin (my cat): a page of its own, not the Vue app. A 1999 home page with its
     own layout, so the sidebar link is a full page load out of the site shell."""
     meta = PageMeta(
-        title=localized(('Agustin (my cat)', 'Agustin (mi gato)')),
+        title=localized(('Agustín (my cat)', 'Agustín (mi gato)')),
         description=localized((
-            "The story of Agustin, AstronautMarkus's cat, with photos. Made like it's 1999.",
-            'La historia de Agustin, el gato de AstronautMarkus, con fotos. Hecha como en 1999.',
+            "The story of Agustín, AstronautMarkus's cat, with photos. Made like it's 1999.",
+            'La historia de Agustín, el gato de AstronautMarkus, con fotos. Hecha como en 1999.',
         )),
         image=url_for('static', filename='images/announces/agustin.webp', _external=True),
         image_size=(500, 500),
