@@ -118,7 +118,10 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
     <header class="masthead">
       <AppLink class="logo-area" to="/">
         <span class="logo-title">AstronautMarkus<span class="logo-tld">.Dev</span></span>
-        <span class="logo-subtitle">Endless Seeker</span>
+        <span class="logo-subtitle"
+          ><img :src="staticUrl('images/masthead/tux.webp')" class="logo-mascot" alt="" width="51" height="44" />Endless
+          Seeker<img :src="staticUrl('images/masthead/murasa.webp')" class="logo-mascot" alt="" width="33" height="44"
+        /></span>
       </AppLink>
       <PspWidget />
     </header>

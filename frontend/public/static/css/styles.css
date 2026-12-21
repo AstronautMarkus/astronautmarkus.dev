@@ -244,11 +244,21 @@ a:hover {
 }
 
 .logo-subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-top: 2px;
     font-family: var(--font-chrome);
     font-size: 15px;
     color: #ffffff;
     text-shadow: 0 0 2px #000000, 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+/* Tux on the left of the subtitle, Murasa on the right pointing back at it */
+.logo-mascot {
+    height: 44px;
+    width: auto;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
 }
 
 /* ── Main nav: a row of glossy black buttons ───────────────────────────── */
