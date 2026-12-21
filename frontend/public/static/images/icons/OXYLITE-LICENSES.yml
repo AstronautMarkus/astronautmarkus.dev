@@ -355,6 +355,23 @@
       - file: network-workgroup.svgz
         url: https://github.com/KDE/oxygen-icons
         license: LGPL-3.0-or-later
+# sound.svg
+- status/audio-volume-high.svg:
+    license: LGPL-3.0
+    based_on:
+      - file: audio-volume.svg
+        url: https://github.com/GNOME/adwaita-icon-theme/tree/gnome-3-13/src/fullcolor
+        license: LGPL-3.0
+# sound_mute.svg
+- status/audio-volume-muted.svg:
+    license: LGPL-3.0
+    based_on:
+      - file: audio-volume.svg
+        url: https://github.com/GNOME/adwaita-icon-theme/tree/gnome-3-13/src/fullcolor
+        license: LGPL-3.0
+      - file: application-exit.svgz
+        url: https://github.com/KDE/oxygen-icons
+        license: LGPL-3.0-or-later
 # three_tags.svg
 - actions/tag.svg:
     license: LGPL-3.0-or-later

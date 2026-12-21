@@ -18,6 +18,8 @@ export default {
     poweredBy: 'POWERED BY',
     playlist: 'My playlist on Spotify',
     visitorCounter: 'Visitor Counter',
+    soundOn: 'Sound ON',
+    soundOff: 'Sound OFF',
     imageViewer: 'Image viewer',
     beercat: {
       before: 'Learn more on its ',

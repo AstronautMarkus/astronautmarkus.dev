@@ -14,6 +14,7 @@ const LINKBACK = `<a href="https://astronautmarkus.dev"><img src="${OWN}" width=
 const buttons: { file: string; label: string; href: string | null }[] = [
   { file: 'astronautmarkus.png', label: 'AstronautMarkus.Dev', href: '/' },
   { file: 'debian.gif', label: 'Powered by Debian', href: 'https://www.debian.org/' },
+  { file: 'apache.gif', label: 'Powered by Apache', href: 'https://httpd.apache.org/' },
   { file: 'linux-now.gif', label: 'Linux Now!', href: 'https://kernel.org/' },
   { file: 'mysql.gif', label: 'MySQL', href: 'https://www.mysql.com/' },
   { file: 'darwin.gif', label: 'Powered by Darwin', href: 'https://github.com/apple-oss-distributions/xnu' },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The site shell, a copy of backend/app/templates/base/base.html: top strip,
 // banner, main nav, explore sidebar, content, projects sidebar and footer.
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import type { Lang } from '@/api/types'
 import AppLink from '@/components/AppLink.vue'
@@ -63,6 +63,36 @@ const onPageEnter = (): void => {
   readerPane.value = Boolean(route.meta.reader)
 }
 
+// Explore menu sounds: on by default, the choice kept across reloads.
+const readSoundOn = (): boolean => {
+  try {
+    return localStorage.getItem('sound') !== 'off'
+  } catch {
+    return true // storage blocked (cookies off): keep the default
+  }
+}
+const soundOn = ref(readSoundOn())
+watch(soundOn, (on) => {
+  try {
+    localStorage.setItem('sound', on ? 'on' : 'off')
+  } catch {}
+})
+const sfx = (file: string): void => {
+  if (!soundOn.value) return
+  const audio = new Audio(staticUrl(`sounds/${file}`))
+  audio.volume = 0.3
+  // browsers block audio until the first click or key press: a hover before that stays silent
+  audio.play().catch(() => {})
+}
+// Delegated, so the Extras toggle inside NavDropdown and its links sound too.
+const onMenuHover = (event: MouseEvent): void => {
+  const link = (event.target as Element).closest('a')
+  if (link && !link.contains(event.relatedTarget as Node | null)) sfx('12.mp3')
+}
+const onMenuClick = (event: MouseEvent): void => {
+  if ((event.target as Element).closest('a')) sfx('13.mp3')
+}
+
 const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
 </script>
 
@@ -92,7 +122,7 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
       <PspWidget />
     </header>
 
-    <nav class="main-nav" :aria-label="$t('layout.mainNav')">
+    <nav class="main-nav" :aria-label="$t('layout.mainNav')" @mouseover="onMenuHover" @click="onMenuClick">
       <AppLink
         v-for="item in mainNav"
         :key="item.section"
@@ -113,7 +143,7 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
           <div class="panel-header">
             <img :src="icon('shop_network.svg')" alt="" class="nav-icon" />{{ $t('layout.explore') }}
           </div>
-          <ul class="menu-list">
+          <ul class="menu-list" @mouseover="onMenuHover" @click="onMenuClick">
             <li v-for="item in explore" :key="item.to">
               <AppLink :to="item.to"><img :src="icon(item.icon)" alt="" class="nav-icon" />{{ $t(item.label) }}</AppLink>
             </li>
@@ -141,6 +171,12 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
         />
 
         <img :src="staticUrl('images/announces/agustin.webp')" class="agustin-image" alt="Agustín" />
+
+        <button type="button" class="sound-button" @mouseenter="sfx('12.mp3')" @click="soundOn = !soundOn; sfx('13.mp3')">
+          <img :src="icon(soundOn ? 'sound.svg' : 'sound_mute.svg')" alt="" class="nav-icon" />{{
+            $t(soundOn ? 'layout.soundOn' : 'layout.soundOff')
+          }}
+        </button>
       </aside>
 
       <main id="main" class="main-content" :class="{ 'main-content--reader': readerPane }">
@@ -185,6 +221,7 @@ const year = computed(() => site.data.value?.year ?? new Date().getFullYear())
         >{{ $t('layout.poweredBy') }}: <a href="https://vuejs.org/" target="_blank">Vue</a>,
         <a href="https://flask.palletsprojects.com/" target="_blank">Flask</a>,
         <a href="https://caddyserver.com/" target="_blank">Caddy</a>,
+        <a href="https://httpd.apache.org/" target="_blank">Apache2</a>,
         <a href="https://aws.amazon.com/" target="_blank">AWS</a>,
         <a href="https://www.debian.org/" target="_blank">Debian 13</a></span
       >
