@@ -17,7 +17,7 @@ defineProps<{ data: AboutData | null }>()
       <img :src="icon('bullet_arrow_right.svg')" alt="" class="nav-icon"> Sobre Mí
     </div>
     <div class="about-card-body profile-body">
-      <div class="profile-photo" style="background-image: url('/static/images/home/profile.jpg')"></div>
+      <div class="profile-photo" style="background-image: url('/static/images/home/profile.webp')"></div>
       <div class="bio-text">
         <p>
           Mi nombre es <strong>Marcos Andrés Alberto Reyes Martínez</strong> — un poco largo para una tarjeta de

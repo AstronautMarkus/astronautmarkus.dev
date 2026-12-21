@@ -23,9 +23,9 @@ from app.storage import storage
 from app.utils import STATIC_DIR, safe_redirect_target, static_url, storage_url
 
 # Header art (under static/images/)
-BANNER_IMAGE = 'hello-banner.jpg'
+BANNER_IMAGE = 'hello-banner.webp'
 # Page backdrop photo (under static/images/)
-BACKGROUND_IMAGE = 'metalheart_179.jpg'
+BACKGROUND_IMAGE = 'metalheart_179.webp'
 
 db             = SQLAlchemy()
 migrate        = Migrate()

@@ -7,13 +7,13 @@ import { staticUrl } from '@/utils/assets'
 
 // files in public/static/images/psp/: add one there and list it here
 const GIFS = [
-  'cat-licking.gif',
-  'frutiger-aero-frutiger-laugh.gif',
-  'frutiger-aero.gif',
-  'fumo-fumofumo.gif',
-  'master-chief-new-year-new-me.gif',
-  'reimu-tohou.gif',
-  'windows-7.gif',
+  'cat-licking.webp',
+  'frutiger-aero-frutiger-laugh.webp',
+  'frutiger-aero.webp',
+  'fumo-fumofumo.webp',
+  'master-chief-new-year-new-me.webp',
+  'reimu-tohou.webp',
+  'windows-7.webp',
 ].map((name) => staticUrl(`images/psp/${name}`))
 
 const CHANNEL_MS = 8000

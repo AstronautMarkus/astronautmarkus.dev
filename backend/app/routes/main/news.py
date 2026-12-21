@@ -193,12 +193,12 @@ PAYDAY_SCREENSHOTS = (
 SHIRO_SCREENSHOTS_DIR = 'images/home/shiro-lq'
 # (filename, English label, Spanish label), in gallery order
 SHIRO_SCREENSHOTS = (
-    ('index.png', 'Home', 'Inicio'),
-    ('videos.png', 'Videos', 'Videos'),
-    ('list_videos.png', 'Video Library', 'Videoteca'),
-    ('end_videos.png', 'Video Library (cont.)', 'Videoteca (cont.)'),
-    ('mods.png', 'Mods', 'Mods'),
-    ('allies.png', 'Channel Alliance', 'Alianza de canales'),
+    ('index.webp', 'Home', 'Inicio'),
+    ('videos.webp', 'Videos', 'Videos'),
+    ('list_videos.webp', 'Video Library', 'Videoteca'),
+    ('end_videos.webp', 'Video Library (cont.)', 'Videoteca (cont.)'),
+    ('mods.webp', 'Mods', 'Mods'),
+    ('allies.webp', 'Channel Alliance', 'Alianza de canales'),
 )
 
 

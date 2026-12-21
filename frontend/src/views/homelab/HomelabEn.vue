@@ -11,7 +11,7 @@ import { icon } from '@/utils/assets'
     </div>
     <div class="homelab-card-body homelab-hero">
       <div class="homelab-hero-photo-wrap">
-        <img src="/static/images/homelab/rack-hero.jpg" class="homelab-hero-photo modal-image" data-modal-group="homelab" alt="Home server rack">
+        <img src="/static/images/homelab/rack-hero.webp" class="homelab-hero-photo modal-image" data-modal-group="homelab" alt="Home server rack">
       </div>
       <div class="homelab-hero-text">
         <p>
@@ -93,7 +93,7 @@ import { icon } from '@/utils/assets'
     <div class="homelab-grid">
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/entel-wan.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Huawei HG8145X6 ONT router">
+        <img src="/static/images/homelab/entel-wan.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Huawei HG8145X6 ONT router">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('information.svg')" class="icon" alt="">
@@ -111,7 +111,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/mundo-wan.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="FiberHome HG5853SF ONT">
+        <img src="/static/images/homelab/mundo-wan.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="FiberHome HG5853SF ONT">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('information.svg')" class="icon" alt="">
@@ -130,7 +130,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/fortigate-60d.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="FortiGate 60D firewall">
+        <img src="/static/images/homelab/fortigate-60d.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="FortiGate 60D firewall">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('prohibition_button.svg')" class="icon" alt="">
@@ -149,7 +149,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/switch.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="24-port rackmount gigabit switch">
+        <img src="/static/images/homelab/switch.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="24-port rackmount gigabit switch">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -167,7 +167,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/cisco-1042n.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Cisco AIR-LAP1042N access point">
+        <img src="/static/images/homelab/cisco-1042n.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Cisco AIR-LAP1042N access point">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('information.svg')" class="icon" alt="">
@@ -186,7 +186,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/enterasys.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Enterasys B5G124-48P2 48-port PoE switch">
+        <img src="/static/images/homelab/enterasys.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Enterasys B5G124-48P2 48-port PoE switch">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -204,7 +204,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/thinkcentre.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Lenovo ThinkCentre small desktop tower">
+        <img src="/static/images/homelab/thinkcentre.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Lenovo ThinkCentre small desktop tower">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -223,7 +223,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/bestia.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Desktop tower case for the lab server">
+        <img src="/static/images/homelab/bestia.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Desktop tower case for the lab server">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('servers.svg')" class="icon" alt="">
@@ -241,7 +241,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/dl360.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="HP ProLiant DL360 rack server">
+        <img src="/static/images/homelab/dl360.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="HP ProLiant DL360 rack server">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('servers.svg')" class="icon" alt="">
@@ -259,7 +259,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/raspberry-pi.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Raspberry Pi 4 board">
+        <img src="/static/images/homelab/raspberry-pi.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Raspberry Pi 4 board">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('linux.svg')" class="icon" alt="">
@@ -277,7 +277,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/switch5.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Small 5-port gigabit switch">
+        <img src="/static/images/homelab/switch5.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Small 5-port gigabit switch">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -295,7 +295,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/patch-panel.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Bedroom network patch panel">
+        <img src="/static/images/homelab/patch-panel.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Bedroom network patch panel">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('category.svg')" class="icon" alt="">
@@ -313,7 +313,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/huawei-ax2.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Huawei AX2 WiFi 6 router in access point mode">
+        <img src="/static/images/homelab/huawei-ax2.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Huawei AX2 WiFi 6 router in access point mode">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('information.svg')" class="icon" alt="">
@@ -331,7 +331,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/switch-25.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="2.5G switch for the upper floor">
+        <img src="/static/images/homelab/switch-25.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="2.5G switch for the upper floor">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -349,7 +349,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/10g.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="10G SFP+ transceiver for network backbone">
+        <img src="/static/images/homelab/10g.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="10G SFP+ transceiver for network backbone">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -366,7 +366,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/zero2w.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Raspberry Pi Zero 2 W board">
+        <img src="/static/images/homelab/zero2w.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Raspberry Pi Zero 2 W board">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('linux.svg')" class="icon" alt="">
@@ -384,7 +384,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/x270.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="ThinkPad X270 running FreePBX">
+        <img src="/static/images/homelab/x270.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="ThinkPad X270 running FreePBX">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('servers.svg')" class="icon" alt="">
@@ -402,7 +402,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/7911.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Cisco 7911 IP phone">
+        <img src="/static/images/homelab/7911.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Cisco 7911 IP phone">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('toolbox.svg')" class="icon" alt="">
@@ -420,7 +420,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="homelab-item">
-        <img src="/static/images/homelab/spa504g.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Cisco SPA504G IP phone">
+        <img src="/static/images/homelab/spa504g.webp" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Cisco SPA504G IP phone">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('toolbox.svg')" class="icon" alt="">
@@ -446,7 +446,7 @@ import { icon } from '@/utils/assets'
     <div class="homelab-card-body">
       <div class="power-grid">
         <div class="power-box">
-          <img src="/static/images/homelab/ups.jpg" class="power-box-photo modal-image" data-modal-group="homelab" alt="Hikvision UPS">
+          <img src="/static/images/homelab/ups.webp" class="power-box-photo modal-image" data-modal-group="homelab" alt="Hikvision UPS">
           <div class="power-box-body">
             <div class="power-box-title">
               <img :src="icon('wrench.svg')" class="icon" alt="">
@@ -459,7 +459,7 @@ import { icon } from '@/utils/assets'
           </div>
         </div>
         <div class="power-box">
-          <img src="/static/images/homelab/ups12.jpg" class="power-box-photo modal-image" data-modal-group="homelab" alt="12V UPS for cameras">
+          <img src="/static/images/homelab/ups12.webp" class="power-box-photo modal-image" data-modal-group="homelab" alt="12V UPS for cameras">
           <div class="power-box-body">
             <div class="power-box-title">
               <img :src="icon('wrench.svg')" class="icon" alt="">

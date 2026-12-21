@@ -24,7 +24,7 @@ def today() -> date:
 
 
 def static_url(filename: str) -> str:
-    """URL of a file under static/ (frontend/public/static), e.g. 'images/banner.png'."""
+    """URL of a file under static/ (frontend/public/static), e.g. 'images/banner.jpg'."""
     return url_for('static', filename=filename)
 
 

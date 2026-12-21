@@ -12,7 +12,7 @@ import { icon } from '@/utils/assets'
     </div>
     <div class="setup-card-body setup-hero">
       <div class="setup-hero-photo-wrap">
-        <img src="/static/images/setup/the-setup.jpg" class="setup-hero-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/the-setup.webp" class="setup-hero-photo modal-image" data-modal-group="setup"
           alt="El setup">
       </div>
       <div class="setup-hero-text">
@@ -38,7 +38,7 @@ import { icon } from '@/utils/assets'
     <div class="setup-grid">
 
       <div class="setup-item">
-        <img src="/static/images/setup/mac-mini-m1.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/mac-mini-m1.webp" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Mac Mini M1">
         <div class="setup-item-body">
           <div class="setup-item-title">
@@ -57,7 +57,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="setup-item">
-        <img src="/static/images/setup/samsung-monitor.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/samsung-monitor.webp" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Monitor Samsung ViewFinity S7">
         <div class="setup-item-body">
           <div class="setup-item-title">
@@ -75,7 +75,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="setup-item">
-        <img src="/static/images/setup/macbook-neo.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/macbook-neo.webp" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Laptop de trabajo MacBook Neo">
         <div class="setup-item-body">
           <div class="setup-item-title">
@@ -94,7 +94,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="setup-item">
-        <img src="/static/images/setup/ajazz-keyboard.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/ajazz-keyboard.webp" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Teclado mecánico Ajazz AK820 Pro">
         <div class="setup-item-body">
           <div class="setup-item-title">
@@ -113,7 +113,7 @@ import { icon } from '@/utils/assets'
       </div>
 
       <div class="setup-item">
-        <img src="/static/images/setup/g502.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/g502.webp" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Mouse Logitech G502 KDA Edition">
         <div class="setup-item-body">
           <div class="setup-item-title">

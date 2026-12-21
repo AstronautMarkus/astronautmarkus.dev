@@ -55,7 +55,7 @@ def news():
         'media': {
             'qrCode': static_url('images/home/qr-generator.svg'),
             'shiro': {
-                'cover': static_url(f'{SHIRO_SCREENSHOTS_DIR}/index.png'),
+                'cover': static_url(f'{SHIRO_SCREENSHOTS_DIR}/index.webp'),
                 'screenshots': [
                     {'url': static_url(f'{SHIRO_SCREENSHOTS_DIR}/{shot}'), 'label': es if lang == 'es' else en}
                     for shot, en, es in SHIRO_SCREENSHOTS
