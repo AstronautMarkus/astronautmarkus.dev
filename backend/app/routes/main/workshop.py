@@ -2,11 +2,10 @@
 
 MONTHS holds one sensual thing per month; the right sidebar shows the current
 one (see pinup_of_month, used in app/__init__.py) and /calendar shows the
-whole wall calendar. Photos are served from the CDN as
-images/sensual_stuff/MM.webp (see cdn_url; /static/images/sensual_stuff/
-when CDN_URL is unset): real photos from Wikimedia Commons, resized to
+whole wall calendar. Photos live in
+static/images/sensual_stuff/MM.webp: real photos from Wikimedia Commons, resized to
 900 px and converted to WebP, each credited below as its license asks.
-Swap any month for your own photo by uploading it and changing its credit.
+Swap any month for your own photo by replacing its file and changing its credit.
 """
 from flask import abort, request
 

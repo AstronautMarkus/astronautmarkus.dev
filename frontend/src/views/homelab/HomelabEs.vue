@@ -1,10 +1,7 @@
 <script setup lang="ts">
 // Converted from the old Jinja page (main/homelab_es.html); Spanish copy of the page.
 import HomelabTopology from './topology/HomelabTopology.vue'
-import { useCdn } from '@/composables/useCdn'
 import { icon } from '@/utils/assets'
-
-const { cdn } = useCdn()
 </script>
 
 <template>
@@ -14,7 +11,7 @@ const { cdn } = useCdn()
     </div>
     <div class="homelab-card-body homelab-hero">
       <div class="homelab-hero-photo-wrap">
-        <img :src="cdn('images/homelab/rack-hero.jpg')" class="homelab-hero-photo modal-image" data-modal-group="homelab" alt="Rack de servidores casero">
+        <img src="/static/images/homelab/rack-hero.jpg" class="homelab-hero-photo modal-image" data-modal-group="homelab" alt="Rack de servidores casero">
       </div>
       <div class="homelab-hero-text">
         <p>
@@ -96,7 +93,7 @@ const { cdn } = useCdn()
     <div class="homelab-grid">
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/entel-wan.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Router ONT Huawei HG8145X6">
+        <img src="/static/images/homelab/entel-wan.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Router ONT Huawei HG8145X6">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('information.svg')" class="icon" alt="">
@@ -114,7 +111,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/mundo-wan.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="ONT FiberHome HG5853SF">
+        <img src="/static/images/homelab/mundo-wan.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="ONT FiberHome HG5853SF">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('information.svg')" class="icon" alt="">
@@ -133,7 +130,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/fortigate-60d.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Firewall FortiGate 60D">
+        <img src="/static/images/homelab/fortigate-60d.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Firewall FortiGate 60D">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('prohibition_button.svg')" class="icon" alt="">
@@ -152,7 +149,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/switch.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch gigabit de 24 puertos para rack">
+        <img src="/static/images/homelab/switch.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch gigabit de 24 puertos para rack">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -170,7 +167,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/cisco-1042n.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Access point Cisco AIR-LAP1042N">
+        <img src="/static/images/homelab/cisco-1042n.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Access point Cisco AIR-LAP1042N">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('information.svg')" class="icon" alt="">
@@ -189,7 +186,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/enterasys.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch PoE de 48 puertos Enterasys B5G124-48P2">
+        <img src="/static/images/homelab/enterasys.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch PoE de 48 puertos Enterasys B5G124-48P2">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -208,7 +205,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/thinkcentre.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Torre de escritorio pequeña Lenovo ThinkCentre">
+        <img src="/static/images/homelab/thinkcentre.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Torre de escritorio pequeña Lenovo ThinkCentre">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -227,7 +224,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/bestia.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Gabinete de torre para el servidor de lab">
+        <img src="/static/images/homelab/bestia.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Gabinete de torre para el servidor de lab">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('servers.svg')" class="icon" alt="">
@@ -245,7 +242,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/dl360.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Servidor de rack HP ProLiant DL360">
+        <img src="/static/images/homelab/dl360.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Servidor de rack HP ProLiant DL360">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('servers.svg')" class="icon" alt="">
@@ -263,7 +260,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/raspberry-pi.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Placa Raspberry Pi 4">
+        <img src="/static/images/homelab/raspberry-pi.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Placa Raspberry Pi 4">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('linux.svg')" class="icon" alt="">
@@ -281,7 +278,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/switch5.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch chico gigabit de 5 puertos">
+        <img src="/static/images/homelab/switch5.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch chico gigabit de 5 puertos">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -299,7 +296,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/patch-panel.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Patch panel de red en la habitación">
+        <img src="/static/images/homelab/patch-panel.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Patch panel de red en la habitación">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('category.svg')" class="icon" alt="">
@@ -318,7 +315,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/huawei-ax2.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Router WiFi 6 Huawei AX2 en modo access point">
+        <img src="/static/images/homelab/huawei-ax2.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Router WiFi 6 Huawei AX2 en modo access point">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('information.svg')" class="icon" alt="">
@@ -336,7 +333,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/switch-25.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch de 2.5G para la planta alta">
+        <img src="/static/images/homelab/switch-25.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Switch de 2.5G para la planta alta">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -354,7 +351,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/10g.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Transceptor SFP+ 10G para backbone de red">
+        <img src="/static/images/homelab/10g.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Transceptor SFP+ 10G para backbone de red">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('share.svg')" class="icon" alt="">
@@ -371,7 +368,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/zero2w.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Placa Raspberry Pi Zero 2 W">
+        <img src="/static/images/homelab/zero2w.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Placa Raspberry Pi Zero 2 W">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('linux.svg')" class="icon" alt="">
@@ -389,7 +386,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/x270.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="ThinkPad X270 corriendo FreePBX">
+        <img src="/static/images/homelab/x270.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="ThinkPad X270 corriendo FreePBX">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('servers.svg')" class="icon" alt="">
@@ -407,7 +404,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/7911.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Teléfono IP Cisco 7911">
+        <img src="/static/images/homelab/7911.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Teléfono IP Cisco 7911">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('toolbox.svg')" class="icon" alt="">
@@ -425,7 +422,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="homelab-item">
-        <img :src="cdn('images/homelab/spa504g.jpg')" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Teléfono IP Cisco SPA504G">
+        <img src="/static/images/homelab/spa504g.jpg" class="homelab-item-photo modal-image" data-modal-group="homelab" alt="Teléfono IP Cisco SPA504G">
         <div class="homelab-item-body">
           <div class="homelab-item-title">
             <img :src="icon('toolbox.svg')" class="icon" alt="">
@@ -451,7 +448,7 @@ const { cdn } = useCdn()
     <div class="homelab-card-body">
       <div class="power-grid">
         <div class="power-box">
-          <img :src="cdn('images/homelab/ups.jpg')" class="power-box-photo modal-image" data-modal-group="homelab" alt="UPS Hikvision">
+          <img src="/static/images/homelab/ups.jpg" class="power-box-photo modal-image" data-modal-group="homelab" alt="UPS Hikvision">
           <div class="power-box-body">
             <div class="power-box-title">
               <img :src="icon('wrench.svg')" class="icon" alt="">
@@ -464,7 +461,7 @@ const { cdn } = useCdn()
           </div>
         </div>
         <div class="power-box">
-          <img :src="cdn('images/homelab/ups12.jpg')" class="power-box-photo modal-image" data-modal-group="homelab" alt="UPS de 12V para cámaras">
+          <img src="/static/images/homelab/ups12.jpg" class="power-box-photo modal-image" data-modal-group="homelab" alt="UPS de 12V para cámaras">
           <div class="power-box-body">
             <div class="power-box-title">
               <img :src="icon('wrench.svg')" class="icon" alt="">

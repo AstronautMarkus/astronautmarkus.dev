@@ -28,5 +28,5 @@ const meta = {
 </script>
 
 <template>
-  <StaticPage :bodies="{ en: AboutEn, es: AboutEs }" :meta="meta" card="about-card" :data="about.data.value" />
+  <StaticPage :bodies="{ en: AboutEn, es: AboutEs }" :meta="meta" :data="about.data.value" />
 </template>

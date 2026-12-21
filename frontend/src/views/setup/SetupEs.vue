@@ -1,10 +1,7 @@
 <script setup lang="ts">
 // Converted from the old Jinja page (main/setup_es.html); Spanish copy of the page.
 import AppLink from '@/components/AppLink.vue'
-import { useCdn } from '@/composables/useCdn'
 import { icon } from '@/utils/assets'
-
-const { cdn } = useCdn()
 </script>
 
 <template>
@@ -15,7 +12,7 @@ const { cdn } = useCdn()
     </div>
     <div class="setup-card-body setup-hero">
       <div class="setup-hero-photo-wrap">
-        <img :src="cdn('images/setup/the-setup.jpg')" class="setup-hero-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/the-setup.jpg" class="setup-hero-photo modal-image" data-modal-group="setup"
           alt="El setup">
       </div>
       <div class="setup-hero-text">
@@ -41,7 +38,7 @@ const { cdn } = useCdn()
     <div class="setup-grid">
 
       <div class="setup-item">
-        <img :src="cdn('images/setup/mac-mini-m1.jpg')" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/mac-mini-m1.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Mac Mini M1">
         <div class="setup-item-body">
           <div class="setup-item-title">
@@ -60,7 +57,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="setup-item">
-        <img :src="cdn('images/setup/samsung-monitor.jpg')" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/samsung-monitor.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Monitor Samsung ViewFinity S7">
         <div class="setup-item-body">
           <div class="setup-item-title">
@@ -78,7 +75,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="setup-item">
-        <img :src="cdn('images/setup/macbook-neo.jpg')" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/macbook-neo.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Laptop de trabajo MacBook Neo">
         <div class="setup-item-body">
           <div class="setup-item-title">
@@ -97,7 +94,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="setup-item">
-        <img :src="cdn('images/setup/ajazz-keyboard.jpg')" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/ajazz-keyboard.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Teclado mecánico Ajazz AK820 Pro">
         <div class="setup-item-body">
           <div class="setup-item-title">
@@ -116,7 +113,7 @@ const { cdn } = useCdn()
       </div>
 
       <div class="setup-item">
-        <img :src="cdn('images/setup/g502.jpg')" class="setup-item-photo modal-image" data-modal-group="setup"
+        <img src="/static/images/setup/g502.jpg" class="setup-item-photo modal-image" data-modal-group="setup"
           alt="Mouse Logitech G502 KDA Edition">
         <div class="setup-item-body">
           <div class="setup-item-title">

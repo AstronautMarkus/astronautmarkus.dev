@@ -177,7 +177,7 @@ FEATURED = (
 )
 
 PAYDAY_SCREENSHOTS_DIR = 'images/home/payday-bank'
-# Served from the CDN (see cdn_url), so they're listed here instead of read from static/
+# Under static/images/home/payday-bank/, in gallery order
 PAYDAY_SCREENSHOTS = (
     'payday-bank-01-dashboard.webp',
     'payday-bank-02-landing.webp',
@@ -191,7 +191,7 @@ PAYDAY_SCREENSHOTS = (
     'payday-bank-10-sign-up.webp',
 )
 SHIRO_SCREENSHOTS_DIR = 'images/home/shiro-lq'
-# (CDN filename, English label, Spanish label), in gallery order
+# (filename, English label, Spanish label), in gallery order
 SHIRO_SCREENSHOTS = (
     ('index.png', 'Home', 'Inicio'),
     ('videos.png', 'Videos', 'Videos'),

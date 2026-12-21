@@ -2,9 +2,9 @@
 
 The write-ups themselves are static copy in the frontend (src/content/news.ts);
 this sends what lives in app/routes/main/news.py: every update, and the
-screenshot lists, whose files are on the CDN.
+screenshot lists, whose files are under static/images/home/.
 """
-from flask import jsonify, url_for
+from flask import jsonify
 
 from app.i18n import get_current_language
 from app.routes.main.news import (
@@ -15,7 +15,7 @@ from app.routes.main.news import (
     TAGS,
     UPDATES,
 )
-from app.utils import cdn_url
+from app.utils import static_url
 from . import api_bp
 from .serializers import pair
 
@@ -53,19 +53,18 @@ def news():
     return jsonify({
         'updates': [update_json(u, lang) for u in UPDATES],
         'media': {
-            # a small SVG served from /static, not the CDN (see news.html)
-            'qrCode': url_for('static', filename='images/home/qr-generator.svg'),
+            'qrCode': static_url('images/home/qr-generator.svg'),
             'shiro': {
-                'cover': cdn_url(f'{SHIRO_SCREENSHOTS_DIR}/index.png'),
+                'cover': static_url(f'{SHIRO_SCREENSHOTS_DIR}/index.png'),
                 'screenshots': [
-                    {'url': cdn_url(f'{SHIRO_SCREENSHOTS_DIR}/{shot}'), 'label': es if lang == 'es' else en}
+                    {'url': static_url(f'{SHIRO_SCREENSHOTS_DIR}/{shot}'), 'label': es if lang == 'es' else en}
                     for shot, en, es in SHIRO_SCREENSHOTS
                 ],
             },
             'payday': {
-                'cover': cdn_url(f'images/home/payday-bank-cover-{lang}.webp'),
+                'cover': static_url(f'images/home/payday-bank-cover-{lang}.webp'),
                 'screenshots': [
-                    {'url': cdn_url(f'{PAYDAY_SCREENSHOTS_DIR}/{shot}'), 'label': _payday_name(shot)}
+                    {'url': static_url(f'{PAYDAY_SCREENSHOTS_DIR}/{shot}'), 'label': _payday_name(shot)}
                     for shot in PAYDAY_SCREENSHOTS
                 ],
             },

@@ -23,12 +23,9 @@ def today() -> date:
     return datetime.now(SITE_TZ).date()
 
 
-def cdn_url(filename: str, external: bool = False) -> str:
-    """URL of a static/ file: from CDN_URL (same relative path) when set, else /static."""
-    base = current_app.config.get('CDN_URL')
-    if base:
-        return f'{base}/{filename}'
-    return url_for('static', filename=filename, _external=external)
+def static_url(filename: str) -> str:
+    """URL of a file under static/ (frontend/public/static), e.g. 'images/banner.png'."""
+    return url_for('static', filename=filename)
 
 
 # S3-backed files are served via temporary presigned URLs, cached

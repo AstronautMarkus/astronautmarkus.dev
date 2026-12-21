@@ -21,5 +21,5 @@ const meta = {
 </script>
 
 <template>
-  <StaticPage :bodies="{ en: PdfEn, es: PdfEs }" :meta="meta" card="pdfgen-card" :cdn="false" />
+  <StaticPage :bodies="{ en: PdfEn, es: PdfEs }" :meta="meta" />
 </template>

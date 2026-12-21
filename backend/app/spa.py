@@ -83,7 +83,7 @@ def media_url(file_path: str | None) -> str | None:
 
 def render_spa(meta: PageMeta, status: int = 200):
     from app import BACKGROUND_IMAGE, BANNER_IMAGE
-    from app.utils import cdn_url
+    from app.utils import static_url
 
     html = _index_html()
     if html is None:
@@ -99,8 +99,8 @@ def render_spa(meta: PageMeta, status: int = 200):
         keywords=meta.keywords or DEFAULT_KEYWORDS,
         image=meta.image or url_for('static', filename='images/og.jpg', _external=True),
         image_size=meta.image_size if meta.image else (512, 512),
-        banner_url=cdn_url(f'images/{BANNER_IMAGE}'),
-        background_url=cdn_url(f'images/{BACKGROUND_IMAGE}'),
+        banner_url=static_url(f'images/{BANNER_IMAGE}'),
+        background_url=static_url(f'images/{BACKGROUND_IMAGE}'),
     )
     # A function as the replacement: the head is inserted as is, backslashes included.
     html = _SEO_BLOCK.sub(lambda _: head, html, count=1)

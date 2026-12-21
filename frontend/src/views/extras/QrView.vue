@@ -22,5 +22,5 @@ const meta = {
 </script>
 
 <template>
-  <StaticPage :bodies="{ en: QrEn, es: QrEs }" :meta="meta" card="pdfgen-card" :cdn="false" />
+  <StaticPage :bodies="{ en: QrEn, es: QrEs }" :meta="meta" />
 </template>

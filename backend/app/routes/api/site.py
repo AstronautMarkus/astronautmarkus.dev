@@ -5,7 +5,7 @@ from flask import current_app, jsonify, make_response, request, url_for
 from flask_login import current_user
 
 from app.i18n import LANG_COOKIE_NAME, SUPPORTED_LANGUAGES, get_current_language
-from app.utils import cdn_url
+from app.utils import static_url
 from . import api_bp
 from .errors import api_error
 from .serializers import pinup_entry
@@ -40,10 +40,8 @@ def site():
         'lang': lang,
         'languages': list(SUPPORTED_LANGUAGES),
         'year': datetime.now().year,
-        # base of cdn_url(): the CDN when set, else Flask's /static (same relative paths)
-        'cdnUrl': current_app.config.get('CDN_URL') or url_for('static', filename='').rstrip('/'),
-        'bannerUrl': cdn_url(f'images/{BANNER_IMAGE}'),
-        'backgroundUrl': cdn_url(f'images/{BACKGROUND_IMAGE}'),
+        'bannerUrl': static_url(f'images/{BANNER_IMAGE}'),
+        'backgroundUrl': static_url(f'images/{BACKGROUND_IMAGE}'),
         'visitorCounterUrl': url_for('utils.visitor_counter'),
         'cvUrl': _cv_url(lang),
         'githubUsername': current_app.config.get('GITHUB_USERNAME'),

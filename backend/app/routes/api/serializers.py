@@ -89,7 +89,7 @@ def pagination(p) -> dict:
 
 def pinup_entry(p: dict, lang: str) -> dict:
     """A month of the workshop calendar (routes/main/workshop.py pinup()), localized."""
-    from app.utils import cdn_url
+    from app.utils import static_url
 
     i = 1 if lang == 'es' else 0
     author, license_, source = p['credit']
@@ -101,6 +101,6 @@ def pinup_entry(p: dict, lang: str) -> dict:
         'stats': p['stats'][i],
         'likes': p['likes'][i],
         'dislikes': p['dislikes'][i],
-        'image': cdn_url(p['image']),
+        'image': static_url(p['image']),
         'credit': {'author': author, 'license': license_, 'url': source},
     }

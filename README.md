@@ -15,7 +15,6 @@ A personal website in a dark Frutiger Aero style (late 2000s portal look: black 
 - Gunicorn, run as a systemd service
 - Cron for hourly external data sync
 - Storage driver: local disk or S3-compatible (boto3)
-- Static images served from AWS CloudFront
 - Cloudflare Turnstile for anti-spam
 - Google Gemini for AI suggestions in the admin
 - RenderCV / Typst for CV generation, ReportLab for PDF reports
@@ -100,13 +99,12 @@ python dev.py                              # Flask on :5001 + Vite on :5173 -> o
 - External data is synced every hour by [cron/astronautmarkus_sync](cron/astronautmarkus_sync), which runs `app/scripts/sync.py`.
 - Two reverse proxies sit in front of Gunicorn. [caddy/astronautmarkus.dev.caddy](caddy/astronautmarkus.dev.caddy) is the edge Caddy: it holds TLS, redirects `www`, compresses, adds the security headers and forwards everything over HTTP to Apache on port 80. [apache/astronautmarkus.dev.conf](apache/astronautmarkus.dev.conf) is the Apache site: it serves `/assets/` (from `frontend/dist`) and `/static/` itself and proxies everything else to Gunicorn. Install steps are in each file. `PROXY_HOPS` in `backend/.env` must match the number of proxies (2 for Caddy -> Apache, the default), or Flask reads the wrong visitor IP and scheme.
 
-### CloudFront assets
+### Static assets
 
-Heavy page assets (images for home, about, setup, homelab, the header banner, the page background (`images/background.jpg`), the Sensual Things calendar photos (`images/sensual_stuff/01.webp` to `12.webp`) and email banners) are served from an AWS CloudFront distribution instead of the Flask server.
+Every page image (home, about, setup, homelab, the header banner, the page background, the Sensual Things calendar photos in `images/sensual_stuff/01.webp` to `12.webp` and the email banner) lives in `frontend/public/static/images/` and is committed with the code. Vite serves that folder in development and Apache/Flask serve it as `/static/` in production.
 
-- The CDN mirrors the `frontend/public/static/` folder with the same relative paths, e.g. `static/images/banner.png` lives at `https://dxxxx.cloudfront.net/images/banner.png`.
-- Templates use the `cdn_url('images/...')` helper ([app/utils.py](backend/app/utils.py)). When `CDN_URL` is set in `.env`, it returns the CloudFront URL; when it is empty, it falls back to the local `/static` path, so development works without the CDN.
-- New assets must be uploaded to the CloudFront origin with the same path they have in `frontend/public/static/`, otherwise they will 404 in production.
+- Vue pages link them as `/static/images/...` (or `staticUrl()` from `frontend/src/utils/assets.ts`); Flask uses `static_url('images/...')` from [app/utils.py](backend/app/utils.py).
+- To add or swap an image, drop it in `frontend/public/static/images/` and deploy.
 
 ## License
 

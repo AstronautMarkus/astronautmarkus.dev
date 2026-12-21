@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // One featured project's full write-up on /news. Screenshots and covers come
-// from the API (they live on the CDN) and skeleton until it answers.
+// from the API (files under static/images/home/) and skeleton until it answers.
 import { computed } from 'vue'
 import type { NewsData } from '@/api/types'
 import AppLink from '@/components/AppLink.vue'

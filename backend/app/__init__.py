@@ -20,11 +20,11 @@ from werkzeug.routing import RequestRedirect as _WerkzeugRedirect
 from werkzeug.exceptions import NotFound as _WerkzeugNotFound
 
 from app.storage import storage
-from app.utils import STATIC_DIR, safe_redirect_target, cdn_url, storage_url
+from app.utils import STATIC_DIR, safe_redirect_target, static_url, storage_url
 
-# Header art (under static/images/, or CDN_URL/images/ when set)
+# Header art (under static/images/)
 BANNER_IMAGE = 'hello-banner.jpg'
-# Page backdrop photo (under static/images/, or CDN_URL/images/ when set)
+# Page backdrop photo (under static/images/)
 BACKGROUND_IMAGE = 'metalheart_179.jpg'
 
 db             = SQLAlchemy()
@@ -214,7 +214,6 @@ def create_app():
 
 	app.jinja_env.filters['dtfmt'] = _dtfmt
 	app.jinja_env.globals['t'] = translate
-	app.jinja_env.globals['cdn_url'] = cdn_url
 
 	# ── Template globals ──────────────────────────────────────────
 	def _cv_url():
@@ -238,8 +237,8 @@ def create_app():
 			'current_year': datetime.now().year,
 			'current_lang': get_current_language(),
 			'icon': icon,
-			'banner_url': cdn_url(f'images/{BANNER_IMAGE}'),
-			'background_url': cdn_url(f'images/{BACKGROUND_IMAGE}'),
+			'banner_url': static_url(f'images/{BANNER_IMAGE}'),
+			'background_url': static_url(f'images/{BACKGROUND_IMAGE}'),
 			'storage_url': storage_url,
 			'cv_url': _cv_url(),
 			# this month's hardware pin-up, for the sidebar calendar

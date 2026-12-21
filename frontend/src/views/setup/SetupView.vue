@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// /setup (was main/setup*.html): static copy, photos from the CDN.
+// /setup (was main/setup*.html): static copy, photos from static/images/setup/.
 import StaticPage from '@/components/StaticPage.vue'
 import '@/styles/pages/setup.css'
 import SetupEn from './SetupEn.vue'
@@ -18,5 +18,5 @@ const meta = {
 </script>
 
 <template>
-  <StaticPage :bodies="{ en: SetupEn, es: SetupEs }" :meta="meta" card="setup-card" />
+  <StaticPage :bodies="{ en: SetupEn, es: SetupEs }" :meta="meta" />
 </template>

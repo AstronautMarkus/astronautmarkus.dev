@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // /homelab (was main/homelab*.html): static copy, the topology diagram and
-// photos from the CDN.
+// photos from static/images/homelab/.
 import StaticPage from '@/components/StaticPage.vue'
 import '@/styles/pages/homelab.css'
 import HomelabEn from './HomelabEn.vue'
@@ -21,5 +21,5 @@ const meta = {
 </script>
 
 <template>
-  <StaticPage :bodies="{ en: HomelabEn, es: HomelabEs }" :meta="meta" card="homelab-card" />
+  <StaticPage :bodies="{ en: HomelabEn, es: HomelabEs }" :meta="meta" />
 </template>

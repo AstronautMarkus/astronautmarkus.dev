@@ -23,8 +23,6 @@ export interface SiteInfo {
   visitorCounterUrl: string
   cvUrl: string | null
   githubUsername: string
-  /** base of CDN-served static files (Flask's cdn_url()): the CDN, or /static */
-  cdnUrl: string
   pinup: Pinup
   user: { authenticated: boolean }
 }

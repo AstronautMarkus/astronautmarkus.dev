@@ -96,7 +96,7 @@
 
     /* surfaces and art */
     /* --scene-photo (the backdrop photo) is set in base.html from
-       BACKGROUND_IMAGE in app/__init__.py, through the CDN like the banner */
+       BACKGROUND_IMAGE in app/__init__.py, under static/images/ like the banner */
     /* not `fixed`: background-attachment: fixed repaints the whole box on
        every scroll frame. The page backdrop pins its own layer instead
        (body::before in styles.css), which the compositor just moves. */

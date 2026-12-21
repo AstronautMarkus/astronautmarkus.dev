@@ -3,15 +3,12 @@
 import type { AboutData } from '@/api/types'
 import GithubCard from '@/components/github/GithubCard.vue'
 import GithubCardSkeleton from '@/components/github/GithubCardSkeleton.vue'
-import { useCdn } from '@/composables/useCdn'
 import { icon } from '@/utils/assets'
 import AboutSystem from './AboutSystem.vue'
 import OsJourney from './OsJourney.vue'
 import TechStack from './TechStack.vue'
 
 defineProps<{ data: AboutData | null }>()
-
-const { cdn } = useCdn()
 </script>
 
 <template>
@@ -20,7 +17,7 @@ const { cdn } = useCdn()
       <img :src="icon('bullet_arrow_right.svg')" alt="" class="nav-icon"> About Me
     </div>
     <div class="about-card-body profile-body">
-      <div class="profile-photo" :style="`background-image: url('${cdn('images/home/profile.jpg')}')`"></div>
+      <div class="profile-photo" style="background-image: url('/static/images/home/profile.jpg')"></div>
       <div class="bio-text">
         <p>
           My name is <strong>Marcos Andrés Alberto Reyes Martínez</strong> — a bit too long to fit on a business
