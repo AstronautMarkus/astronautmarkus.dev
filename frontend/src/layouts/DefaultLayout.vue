@@ -48,6 +48,7 @@ const explore = computed(() => [
   { to: '/setup', icon: 'monitor.svg', label: 'nav.setup' },
   { to: '/videos/', icon: 'rocket.svg', label: 'nav.videos' },
   { to: '/guestbook', icon: 'book_open.svg', label: 'nav.guestbook' },
+  { to: '/agustin', icon: 'paw.svg', label: 'nav.agustin' },
 ])
 
 const languages: { code: Lang; label: string; flag: string }[] = [

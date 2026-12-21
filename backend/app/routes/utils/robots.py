@@ -16,6 +16,7 @@ SITEMAP_PAGES = (
     'main.setup',
     'main.beercat',
     'main.guestbook',
+    'main.agustin',
     'contact.contact',
     'extras.pdf_generator',
     'extras.qr_generator',

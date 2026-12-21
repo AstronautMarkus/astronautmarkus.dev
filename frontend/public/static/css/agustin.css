@@ -1,0 +1,199 @@
+/* ── /agustin: a 1999 home page (templates/main/agustin*.html) ─────────
+   A page of its own, outside the site's layout and styles: the low-res
+   sky wallpaper (images/agustin/sky.jpg, from frutigeraeroarchive.org),
+   800x600-era width, paw bullets, a pebble rule, Comic Sans headings and
+   the browser's own blue links. The only motion is the marquee, off with
+   reduced motion. */
+
+body {
+    margin: 0;
+    color: #000000;
+    font: 16px 'Times New Roman', Times, serif;
+}
+
+/* the wallpaper stays put while the page scrolls, like <body bgproperties="fixed">;
+   a fixed layer, because iOS ignores background-attachment: fixed */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #2f5fc4 url('../images/agustin/sky.jpg') center / cover;
+}
+
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px 16px 24px;
+}
+
+.langs {
+    margin: 0;
+    font: 12px Verdana, Geneva, sans-serif;
+    text-align: right;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0 0;
+    color: #1a5fb4;
+    font: bold 40px 'Comic Sans MS', 'Chalkboard SE', cursive;
+    text-shadow: 2px 2px 0 #ffffff;
+}
+
+.marquee {
+    overflow: hidden;
+    max-width: 480px;
+    margin: 10px auto 0;
+    color: #c2188a;
+    font: bold 14px 'Comic Sans MS', 'Chalkboard SE', cursive;
+    text-shadow: 1px 1px 0 #ffffff;
+    white-space: nowrap;
+}
+
+.marquee span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 16s linear infinite;
+}
+
+@keyframes marquee {
+    to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee { white-space: normal; text-align: center; }
+    .marquee span { padding-left: 0; animation: none; }
+}
+
+/* a row of grey pebbles, like the old "rocks.gif" divider */
+.pebbles {
+    max-width: 480px;
+    height: 14px;
+    margin: 18px auto;
+    border: 0;
+    background: radial-gradient(ellipse 9px 6px at 50% 50%, #e2ded8, #8a857e 75%, #4f4b46 95%, transparent 100%) 0 0 / 20px 14px repeat-x;
+}
+
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
+}
+
+.menu {
+    margin: 0;
+    padding: 0;
+    border: 1px solid #9cb8d8;
+    background: rgba(255, 255, 255, 0.45);
+    list-style: none;
+}
+
+.menu li {
+    padding: 8px 14px 8px 30px;
+    border-bottom: 1px solid #9cb8d8;
+    background: url('../images/icons/paw.svg') 8px center / 16px no-repeat;
+}
+
+.menu li:last-child { border-bottom: 0; }
+
+.hero {
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #9cb8d8;
+    background: rgba(255, 255, 255, 0.45);
+    text-align: center;
+}
+
+.hero img {
+    display: block;
+    border: 3px ridge #c0c0c0;
+    background: #ffffff;
+}
+
+.hero figcaption {
+    margin-top: 8px;
+    color: #e00000;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 #ffffff;
+}
+
+.box {
+    max-width: 560px;
+    margin: 0 auto 16px;
+    padding: 12px 16px;
+    border: 2px ridge #9cb8d8;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.box h2 {
+    margin: 0 0 8px;
+    color: #1a4fa0;
+    font: bold 20px 'Comic Sans MS', 'Chalkboard SE', cursive;
+}
+
+.box p { margin: 0 0 8px; line-height: 1.4; }
+.box p:last-child { margin-bottom: 0; }
+
+.facts {
+    border: 2px outset #c0c0c0;
+    background: #ffffff;
+}
+
+.facts th,
+.facts td {
+    padding: 3px 10px;
+    border: 1px inset #c0c0c0;
+    text-align: left;
+}
+
+.facts th { background: #ffffcc; }
+
+.paws {
+    margin: 0;
+    padding-left: 26px;
+    list-style-image: url('../images/icons/paw.svg');
+}
+
+.paws li { margin-bottom: 4px; }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.gallery figure { margin: 0; text-align: center; font-size: 14px; }
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 3px ridge #c0c0c0;
+}
+
+/* yellow and black tape round the "under construction" notice */
+.construction {
+    padding: 12px;
+    border: 6px solid;
+    border-image: repeating-linear-gradient(45deg, #ffcc00 0 10px, #111111 10px 20px) 6;
+    background: #ffffe0;
+    font-weight: bold;
+    text-align: center;
+}
+
+footer {
+    color: #000080;
+    font: 11px Verdana, Geneva, sans-serif;
+    text-align: center;
+}
+
+footer p { margin: 4px 0; }
+
+footer .counter { vertical-align: middle; }

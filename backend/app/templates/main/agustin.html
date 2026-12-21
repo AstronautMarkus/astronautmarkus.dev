@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+{#- /agustin in English; agustin_es.html is the Spanish one. A page of its own, outside the site's layout. -#}
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include 'spa/head.html' %}
+    <link rel="icon" href="{{ icon('paw.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/agustin.css') }}">
+</head>
+<body>
+<div class="page">
+    <p class="langs"><b>English</b> | <a href="/lang/es?next=/agustin">Español</a></p>
+
+    <h1 class="title">
+        <img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">Agustin<img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">
+    </h1>
+    <p class="marquee"><span>~*~ Welcome to Agustin's home page! ~*~ Meow meow ~*~ Thanks for visiting ~*~</span></p>
+    <hr class="pebbles">
+
+    <div class="intro">
+        <ul class="menu">
+            <li><a href="#quien">Who is Agustin?</a></li>
+            <li><a href="#historia">His story</a></li>
+            <li><a href="#manias">His quirks</a></li>
+            <li><a href="#fotos">Photos</a></li>
+            <li><a href="/guestbook">Sign my guestbook</a></li>
+            <li><a href="/">Back to AstronautMarkus.dev</a></li>
+        </ul>
+        <figure class="hero">
+            <img src="{{ url_for('static', filename='images/announces/agustin.webp') }}" alt="Agustin" width="200" height="200">
+            <figcaption>Meow~ here I am!</figcaption>
+        </figure>
+    </div>
+
+    <hr class="pebbles">
+
+    {#- The [brackets] are placeholders for Agustin's real story. -#}
+    <div class="box" id="quien">
+        <h2>Who is Agustin?</h2>
+        <table class="facts">
+            <tr><th scope="row">Name</th><td>Agustin</td></tr>
+            <tr><th scope="row">Species</th><td>Cat</td></tr>
+            <tr><th scope="row">Color</th><td>Grey</td></tr>
+            <tr><th scope="row">Age</th><td>[?]</td></tr>
+            <tr><th scope="row">Favorite food</th><td>[?]</td></tr>
+            <tr><th scope="row">Hobby</th><td>Sleeping</td></tr>
+        </table>
+    </div>
+
+    <div class="box" id="historia">
+        <h2>His story</h2>
+        <p>[How Agustin came home: where you found him, how old he was, what the first day was like.]</p>
+        <p>[Why his name is Agustin.]</p>
+        <p>[What makes him special.]</p>
+    </div>
+
+    <div class="box" id="manias">
+        <h2>His quirks</h2>
+        <ul class="paws">
+            <li>[Where he likes to sleep]</li>
+            <li>[When he asks for food]</li>
+            <li>[What he knocks off the table]</li>
+        </ul>
+    </div>
+
+    <div class="box" id="fotos">
+        <h2>Photos</h2>
+        {#- Photos go in frontend/public/static/images/agustin/. Once there are some, swap the notice for:
+        <div class="gallery">
+            <figure>
+                <a href="{{ url_for('static', filename='images/agustin/photo.jpg') }}"><img src="{{ url_for('static', filename='images/agustin/photo.jpg') }}" alt="Baby Agustin" loading="lazy"></a>
+                <figcaption>Baby Agustin</figcaption>
+            </figure>
+        </div>
+        -#}
+        <p class="construction">Photos under construction! Come back soon.</p>
+    </div>
+
+    <hr class="pebbles">
+
+    <footer>
+        <p>Visitors: <img src="{{ url_for('utils.visitor_counter') }}" alt="visitor counter" class="counter"></p>
+        <p>Best viewed with Netscape Navigator at 800x600</p>
+        <p>Made with love and Notepad · <a href="/">AstronautMarkus.dev</a></p>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+{#- /agustin en español; agustin.html es la versión en inglés. Página propia, sin el layout del sitio. -#}
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include 'spa/head.html' %}
+    <link rel="icon" href="{{ icon('paw.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/agustin.css') }}">
+</head>
+<body>
+<div class="page">
+    <p class="langs"><a href="/lang/en?next=/agustin">English</a> | <b>Español</b></p>
+
+    <h1 class="title">
+        <img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">Agustin<img src="{{ icon('paw.svg') }}" alt="" width="24" height="24">
+    </h1>
+    <p class="marquee"><span>~*~ ¡Bienvenid@s a la página de Agustin! ~*~ Miau miau ~*~ Gracias por tu visita ~*~</span></p>
+    <hr class="pebbles">
+
+    <div class="intro">
+        <ul class="menu">
+            <li><a href="#quien">¿Quién es Agustin?</a></li>
+            <li><a href="#historia">Su historia</a></li>
+            <li><a href="#manias">Sus mañas</a></li>
+            <li><a href="#fotos">Fotos</a></li>
+            <li><a href="/guestbook">Firma mi libro de visitas</a></li>
+            <li><a href="/">Volver a AstronautMarkus.dev</a></li>
+        </ul>
+        <figure class="hero">
+            <img src="{{ url_for('static', filename='images/announces/agustin.webp') }}" alt="Agustin" width="200" height="200">
+            <figcaption>Miau~ ¡aquí estoy!</figcaption>
+        </figure>
+    </div>
+
+    <hr class="pebbles">
+
+    {#- Los [corchetes] son para reemplazar con la historia real de Agustin. -#}
+    <div class="box" id="quien">
+        <h2>¿Quién es Agustin?</h2>
+        <table class="facts">
+            <tr><th scope="row">Nombre</th><td>Agustin</td></tr>
+            <tr><th scope="row">Especie</th><td>Gato</td></tr>
+            <tr><th scope="row">Color</th><td>Gris</td></tr>
+            <tr><th scope="row">Edad</th><td>[¿?]</td></tr>
+            <tr><th scope="row">Comida favorita</th><td>[¿?]</td></tr>
+            <tr><th scope="row">Pasatiempo</th><td>Dormir</td></tr>
+        </table>
+    </div>
+
+    <div class="box" id="historia">
+        <h2>Su historia</h2>
+        <p>[Cómo llegó Agustin a la casa: dónde lo encontraste, qué edad tenía, cómo fue el primer día.]</p>
+        <p>[Por qué se llama Agustin.]</p>
+        <p>[Lo que lo hace único.]</p>
+    </div>
+
+    <div class="box" id="manias">
+        <h2>Sus mañas</h2>
+        <ul class="paws">
+            <li>[Dónde le gusta dormir]</li>
+            <li>[A qué hora pide comida]</li>
+            <li>[Qué bota de la mesa]</li>
+        </ul>
+    </div>
+
+    <div class="box" id="fotos">
+        <h2>Fotos</h2>
+        {#- Fotos en frontend/public/static/images/agustin/. Cuando haya, cambia el aviso por:
+        <div class="gallery">
+            <figure>
+                <a href="{{ url_for('static', filename='images/agustin/foto.jpg') }}"><img src="{{ url_for('static', filename='images/agustin/foto.jpg') }}" alt="Agustin de bebé" loading="lazy"></a>
+                <figcaption>Agustin de bebé</figcaption>
+            </figure>
+        </div>
+        -#}
+        <p class="construction">¡Fotos en construcción! Vuelve pronto.</p>
+    </div>
+
+    <hr class="pebbles">
+
+    <footer>
+        <p>Visitas: <img src="{{ url_for('utils.visitor_counter') }}" alt="contador de visitas" class="counter"></p>
+        <p>Esta página se ve mejor en Netscape Navigator a 800x600</p>
+        <p>Hecha con cariño y Bloc de notas · <a href="/">AstronautMarkus.dev</a></p>
+    </footer>
+</div>
+</body>
+</html>

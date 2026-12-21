@@ -29,3 +29,4 @@ apple.svg        Apple logo (white), Wikimedia Commons, public domain,
 ubuntu.png       the Ubuntu logo is a trademark of Canonical Ltd.
 flag_chile.png, flag_usa.png, beer.png, cobol.webp
                  the site's original pixel icons.
+paw.svg          drawn for this site.

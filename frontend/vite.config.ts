@@ -18,6 +18,7 @@ const BACKEND_PATHS = [
   '/cv',
   '/auth',
   '/admin',
+  '/agustin',
 ]
 
 export default defineConfig(({ mode }) => {
