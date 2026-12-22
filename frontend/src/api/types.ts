@@ -79,6 +79,7 @@ export interface FeaturedProject {
 export interface HomeData {
   projects: ProjectCard[]
   latestPosts: PostLink[]
+  latestBlogs: PostSummary[]
   guestbook: GuestbookEntry[]
   counters: { yearsCoding: number; coffeeCups: number; monsterCans: number }
   github: GithubSnapshot | null

@@ -6,6 +6,7 @@ from flask import jsonify
 from app.i18n import get_current_language
 from app.routes.main.index import home_data
 from . import api_bp
+from .blog import _post_summary
 from .news import update_json
 from .serializers import github_snapshot, guestbook_entry, pair, post_link, project_card
 
@@ -31,6 +32,7 @@ def home():
     return jsonify({
         'projects': [project_card(p, lang) for p in d['projects']],
         'latestPosts': [post_link(p, lang) for p in d['latest_posts']],
+        'latestBlogs': [_post_summary(p, lang) for p in d['latest_posts']],
         'guestbook': [guestbook_entry(e, GUESTBOOK_EXCERPT) for e in d['guestbook_entries']],
         'counters': {
             'yearsCoding': d['years_coding'],

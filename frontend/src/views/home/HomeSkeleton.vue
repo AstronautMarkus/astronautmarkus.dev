@@ -6,6 +6,18 @@ import { SkeletonBlock, SkeletonLine, SkeletonText } from '@/components/skeleton
 
 <template>
   <div aria-hidden="true">
+    <!-- latest blogs -->
+    <section class="welcome-card">
+      <div class="card-header"><SkeletonLine width="120px" /></div>
+      <div class="latest-projects">
+        <div v-for="n in 4" :key="n" class="latest-project">
+          <SkeletonBlock aspect-ratio="16 / 10" />
+          <SkeletonLine width="75%" />
+          <SkeletonLine width="50%" />
+        </div>
+      </div>
+    </section>
+
     <!-- rap sheet -->
     <section class="welcome-card alert-card stats-card">
       <div class="card-header alert-header"><SkeletonLine width="120px" /></div>

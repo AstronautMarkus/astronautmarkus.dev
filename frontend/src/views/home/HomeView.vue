@@ -11,6 +11,7 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import { homeCopy } from '@/content/home'
 import '@/styles/pages/home.css'
 import '@/styles/pages/github.css'
+import HomeBlogs from './HomeBlogs.vue'
 import HomeButtons from './HomeButtons.vue'
 import HomeFeatured from './HomeFeatured.vue'
 import HomeGuestbook from './HomeGuestbook.vue'
@@ -34,6 +35,7 @@ usePageMeta(() => copy.value.meta)
   <LoadState :state="home">
     <template #skeleton><HomeSkeleton /></template>
     <template #default="{ data }">
+      <HomeBlogs :posts="data.latestBlogs" :copy="copy" :lang="lang" />
       <HomeStats :data="data" :copy="copy" :lang="lang" />
       <HomeProjects :projects="data.projects" :copy="copy" />
       <HomeFeatured :featured="data.featured" :copy="copy" />

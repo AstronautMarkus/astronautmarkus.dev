@@ -40,6 +40,7 @@ export interface HomeCopy {
     less: string
     more: string
   }
+  blogs: { header: string; more: string }
   projects: { header: string; more: string }
   featured: { header: string; details: string; more: string }
   posts: { header: string; more: string }
@@ -98,6 +99,7 @@ const en: HomeCopy = {
     less: 'Less',
     more: 'More',
   },
+  blogs: { header: 'Latest Blogs', more: 'Whole blog' },
   projects: { header: 'Latest Projects', more: 'Whole portfolio' },
   featured: { header: 'Featured Projects', details: 'Details', more: 'All featured projects' },
   posts: { header: 'Check the Latest Posts', more: 'More News' },
@@ -164,6 +166,7 @@ const es: HomeCopy = {
     less: 'Menos',
     more: 'Más',
   },
+  blogs: { header: 'Últimos Blogs', more: 'Todo el blog' },
   projects: { header: 'Últimos Proyectos', more: 'Todo el portafolio' },
   featured: { header: 'Proyectos Destacados', details: 'Detalles', more: 'Todos los proyectos destacados' },
   posts: { header: 'Revisa los últimos posts', more: 'Ver Más' },
